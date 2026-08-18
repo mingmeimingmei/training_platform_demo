@@ -411,57 +411,56 @@
 <footer>陈美璇 · 培训运营 / 数字化 · 本系统为在线演示版，正式版已在企业内网实际运营</footer>
 
 <script>
-/* ================= 数据生成（全部虚构） ================= */
-const TYPES = ['CISP', 'CISP-PTE', 'CISAW', 'PMP', '软考高级'];
-const DEPTS = ['综合部', '技术一部', '技术二部', '交付部', '市场部'];
-const SURNAMES = ['张','李','王','刘','陈','杨','赵','黄','周','吴','徐','孙','胡','朱','高','林','何','郭','马','罗'];
-const GIVEN = ['伟','芳','娜','敏','静','磊','军','洋','勇','艳','杰','娟','涛','明','超','秀英','霞','平','刚','桂英'];
+/* ================= 数据生成（全部虚构，ES5 全兼容） ================= */
+var TYPES = ['CISP', 'CISP-PTE', 'CISAW', 'PMP', '软考高级'];
+var DEPTS = ['综合部', '技术一部', '技术二部', '交付部', '市场部'];
+var SURNAMES = ['张','李','王','刘','陈','杨','赵','黄','周','吴','徐','孙','胡','朱','高','林','何','郭','马','罗'];
+var GIVEN = ['伟','芳','娜','敏','静','磊','军','洋','勇','艳','杰','娟','涛','明','超','秀英','霞','平','刚','桂英'];
 
-// 固定伪随机（保证每次打开数据一致）
-let seed = 20260818;
+var seed = 20260818;
 function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmt(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
-const DATA = [];
-for (let i = 0; i < 86; i++) {
-  const offsetDays = Math.floor(rnd() * 430) - 60;  // -60 ~ +370 天
-  const d = new Date(); d.setHours(0,0,0,0);
-  d.setDate(d.getDate() + offsetDays);
-  const issue = new Date(d); issue.setFullYear(issue.getFullYear() - 3);
+var DATA = [];
+for (var gi = 0; gi < 86; gi++) {
+  var offsetDays = Math.floor(rnd() * 430) - 60;
+  var gd = new Date(); gd.setHours(0,0,0,0);
+  gd.setDate(gd.getDate() + offsetDays);
+  var gissue = new Date(gd); gissue.setFullYear(gissue.getFullYear() - 3);
   DATA.push({
-    name: SURNAMES[Math.floor(rnd()*SURNAMES.length)] + GIVEN[Math.floor(rnd()*GIVEN.length)],
-    type: TYPES[Math.floor(rnd()*TYPES.length)],
-    dept: DEPTS[Math.floor(rnd()*DEPTS.length)],
-    certNo: 'NO.' + (10000 + Math.floor(rnd()*89999)),
-    issueDate: fmt(issue),
-    expiry: d,
+    name: SURNAMES[Math.floor(rnd() * SURNAMES.length)] + GIVEN[Math.floor(rnd() * GIVEN.length)],
+    type: TYPES[Math.floor(rnd() * TYPES.length)],
+    dept: DEPTS[Math.floor(rnd() * DEPTS.length)],
+    certNo: 'NO.' + (10000 + Math.floor(rnd() * 89999)),
+    issueDate: fmt(gissue),
+    expiry: gd,
     renewed: false
   });
 }
 
-function fmt(d) { return d.toISOString().slice(0,10); }
-
 /* ================= 状态计算 ================= */
-let simDate = new Date(); simDate.setHours(0,0,0,0);
-let offset = 0;
-let sortKey = 'expiry', sortAsc = true;
-let currentCert = null;
+var simDate = new Date(); simDate.setHours(0,0,0,0);
+var offset = 0;
+var sortKey = 'expiry', sortAsc = true;
+var currentCert = null;
 
 function daysLeft(c) { return Math.ceil((c.expiry - simDate) / 86400000); }
 function level(c) {
-  const d = daysLeft(c);
+  var d = daysLeft(c);
   if (d < 0) return 'expired';
   if (d <= 30) return 'red';
   if (d <= 60) return 'orange';
   if (d <= 90) return 'yellow';
   return 'green';
 }
-const LV_TXT = { expired:'已过期', red:'紧急', orange:'催办', yellow:'提醒', green:'正常' };
+var LV_TXT = { expired: '已过期', red: '紧急', orange: '催办', yellow: '提醒', green: '正常' };
 
 /* ================= 渲染 ================= */
 function render() {
-  document.getElementById('today-label').textContent = fmt(simDate) + (offset ? '（模拟）' : '');
-  const counts = { red:0, orange:0, yellow:0, green:0, expired:0 };
-  DATA.forEach(c => counts[level(c)]++);
+  document.getElementById('today-label').innerHTML = fmt(simDate) + (offset ? '（模拟）' : '');
+  var counts = { red: 0, orange: 0, yellow: 0, green: 0, expired: 0 };
+  for (var i = 0; i < DATA.length; i++) counts[level(DATA[i])]++;
   animate('k-total', DATA.length);
   animate('k-red', counts.red);
   animate('k-orange', counts.orange);
@@ -474,162 +473,189 @@ function render() {
 }
 
 function animate(id, target) {
-  const el = document.getElementById(id);
-  const start = parseInt(el.textContent) || 0;
-  const t0 = performance.now();
-  function step(t) {
-    const p = Math.min((t - t0) / 400, 1);
-    el.textContent = Math.round(start + (target - start) * p);
-    if (p < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
+  var el = document.getElementById(id);
+  var start = parseInt(el.innerHTML, 10) || 0;
+  var t0 = new Date().getTime();
+  (function step() {
+    var p = Math.min((new Date().getTime() - t0) / 400, 1);
+    el.innerHTML = Math.round(start + (target - start) * p);
+    if (p < 1) setTimeout(step, 30);
+  })();
 }
 
-/* --- 趋势柱状图（纯 div 百分比，全浏览器兼容） --- */
+/* --- 趋势柱状图：纯 div + 像素高度，全浏览器兼容 --- */
 function renderTrend() {
-  const months = [];
-  const cur = new Date(simDate); cur.setDate(1);
-  for (let i = 0; i < 12; i++) {
-    const m = new Date(cur); m.setMonth(m.getMonth() + i);
-    months.push({ key: m.getFullYear() + '-' + String(m.getMonth()+1).padStart(2,'0'),
-                  label: (m.getMonth()+1) + '月', count: 0 });
+  var months = [];
+  var cur = new Date(simDate); cur.setDate(1);
+  for (var i = 0; i < 12; i++) {
+    var m = new Date(cur); m.setMonth(m.getMonth() + i);
+    months.push({ key: m.getFullYear() + '-' + pad2(m.getMonth() + 1), label: (m.getMonth() + 1) + '月', count: 0 });
   }
-  DATA.forEach(c => {
-    const k = c.expiry.getFullYear() + '-' + String(c.expiry.getMonth()+1).padStart(2,'0');
-    const m = months.find(x => x.key === k);
-    if (m) m.count++;
-  });
-  const max = Math.max.apply(null, months.map(m => m.count).concat([1]));
-  document.getElementById('trend-chart').innerHTML =
-    '<div class="trend-bars">' + months.map(function(m, i) {
-      const cls = i < 3 ? 't-red' : (i < 6 ? 't-orange' : '');
-      const h = Math.max(m.count / max * 100, 2);
-      return `<div class="trend-col" title="${m.key}：到期 ${m.count} 本">
-        <span class="trend-num">${m.count || ''}</span>
-        <div class="trend-bar ${cls}" style="height:${h}%"></div>
-        <span class="trend-lbl">${m.label}</span></div>`;
-    }).join('') + '</div>';
+  for (var j = 0; j < DATA.length; j++) {
+    var c = DATA[j];
+    var k = c.expiry.getFullYear() + '-' + pad2(c.expiry.getMonth() + 1);
+    for (var x = 0; x < months.length; x++) { if (months[x].key === k) { months[x].count++; break; } }
+  }
+  var max = 1;
+  for (var y = 0; y < months.length; y++) { if (months[y].count > max) max = months[y].count; }
+  var html = '<div class="trend-bars">';
+  for (var z = 0; z < months.length; z++) {
+    var mm = months[z];
+    var cls = z < 3 ? ' t-red' : (z < 6 ? ' t-orange' : '');
+    var hp = Math.max(Math.round(mm.count / max * 145), 3);
+    html += '<div class="trend-col" title="' + mm.key + '：到期 ' + mm.count + ' 本">'
+      + '<span class="trend-num">' + (mm.count || '') + '</span>'
+      + '<div class="trend-bar' + cls + '" style="height:' + hp + 'px"></div>'
+      + '<span class="trend-lbl">' + mm.label + '</span></div>';
+  }
+  html += '</div>';
+  document.getElementById('trend-chart').innerHTML = html;
 }
 
-/* --- 类型分布甜甜圈（SVG 圆弧，全浏览器兼容） --- */
-const TYPE_COLORS = { 'CISP':'#1a5276', 'CISP-PTE':'#2563eb', 'CISAW':'#0ea5e9', 'PMP':'#f59e0b', '软考高级':'#10b981' };
+/* --- 类型分布：SVG 圆弧 --- */
+var TYPE_COLORS = { 'CISP': '#1a5276', 'CISP-PTE': '#2563eb', 'CISAW': '#0ea5e9', 'PMP': '#f59e0b', '软考高级': '#10b981' };
 function renderDonut() {
-  const counts = {};
-  TYPES.forEach(t => counts[t] = 0);
-  DATA.forEach(c => counts[c.type]++);
-  const total = DATA.length;
-  const R = 57, CIRC = 2 * Math.PI * R;
-  let offset = 0, circles = '';
-  TYPES.forEach(function(t) {
-    const len = counts[t] / total * CIRC;
-    if (counts[t] > 0) {
-      circles += `<circle r="${R}" cx="80" cy="80" fill="none" stroke="${TYPE_COLORS[t]}" stroke-width="26"
-        stroke-dasharray="${Math.max(len - 1.5, 0.1)} ${CIRC - len + 1.5}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)"><title>${t}：${counts[t]} 本</title></circle>`;
+  var counts = {};
+  for (var a = 0; a < TYPES.length; a++) counts[TYPES[a]] = 0;
+  for (var b = 0; b < DATA.length; b++) counts[DATA[b].type]++;
+  var total = DATA.length;
+  var R = 57, CIRC = 2 * Math.PI * R;
+  var off = 0, circles = '';
+  for (var t = 0; t < TYPES.length; t++) {
+    var ty = TYPES[t];
+    var len = counts[ty] / total * CIRC;
+    if (counts[ty] > 0) {
+      circles += '<circle r="' + R + '" cx="80" cy="80" fill="none" stroke="' + TYPE_COLORS[ty]
+        + '" stroke-width="26" stroke-dasharray="' + Math.max(len - 1.5, 0.1) + ' ' + (CIRC - len + 1.5)
+        + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 80 80)"><title>'
+        + ty + '：' + counts[ty] + ' 本</title></circle>';
     }
-    offset += len;
-  });
-  const donut = document.getElementById('donut');
-  donut.innerHTML = `<svg viewBox="0 0 160 160">${circles}</svg>
-    <div class="donut-center"><b>${total}</b><span>证书总数</span></div>`;
-  document.getElementById('donut-legend').innerHTML = TYPES.map(function(t) {
-    return `<div><span class="dot" style="background:${TYPE_COLORS[t]}"></span>${t}　<b>${counts[t]}</b> 本</div>`;
-  }).join('');
+    off += len;
+  }
+  document.getElementById('donut').innerHTML = '<svg viewBox="0 0 160 160">' + circles + '</svg>'
+    + '<div class="donut-center"><b>' + total + '</b><span>证书总数</span></div>';
+  var lg = '';
+  for (var l = 0; l < TYPES.length; l++) {
+    var tt = TYPES[l];
+    lg += '<div><span class="dot" style="background:' + TYPE_COLORS[tt] + '"></span>' + tt + '　<b>' + counts[tt] + '</b> 本</div>';
+  }
+  document.getElementById('donut-legend').innerHTML = lg;
 }
 
 /* --- 列表 --- */
 function filtered() {
-  const ft = document.getElementById('f-type').value;
-  const fd = document.getElementById('f-dept').value;
-  const fl = document.getElementById('f-level').value;
-  return DATA.filter(c =>
-    (!ft || c.type === ft) && (!fd || c.dept === fd) && (!fl || level(c) === fl)
-  );
+  var ft = document.getElementById('f-type').value;
+  var fd = document.getElementById('f-dept').value;
+  var fl = document.getElementById('f-level').value;
+  var out = [];
+  for (var i = 0; i < DATA.length; i++) {
+    var c = DATA[i];
+    if (ft && c.type !== ft) continue;
+    if (fd && c.dept !== fd) continue;
+    if (fl && level(c) !== fl) continue;
+    out.push(c);
+  }
+  return out;
 }
 function renderTable() {
-  const rows = filtered().sort((a, b) => {
-    const va = sortKey === 'expiry' ? a.expiry : String(a[sortKey]);
-    const vb = sortKey === 'expiry' ? b.expiry : String(b[sortKey]);
-    return (va < vb ? -1 : va > vb ? 1 : 0) * (sortAsc ? 1 : -1);
+  var rows = filtered();
+  rows.sort(function(a, b) {
+    var va = sortKey === 'expiry' ? a.expiry.getTime() : String(a[sortKey]);
+    var vb = sortKey === 'expiry' ? b.expiry.getTime() : String(b[sortKey]);
+    return (va < vb ? -1 : (va > vb ? 1 : 0)) * (sortAsc ? 1 : -1);
   });
-  document.getElementById('result-count').textContent = `${rows.length} 条记录`;
-  const show = rows.slice(0, 25);
-  document.getElementById('tbody').innerHTML = show.map((c, i) => {
-    const lv = level(c), d = daysLeft(c);
-    const dTxt = d < 0 ? `<span class="days-left d-expired">${Math.abs(d)} 天前</span>` :
-                 `<span class="days-left ${lv==='red'?'d-red':lv==='orange'?'d-orange':''}">${d} 天</span>`;
-    return `<tr onclick="openModal(${DATA.indexOf(c)})">
-      <td>${c.name}</td><td>${c.type}</td><td>${c.dept}</td>
-      <td style="font-variant-numeric:tabular-nums">${fmt(c.expiry)}</td>
-      <td>${dTxt}</td>
-      <td><span class="level-tag lv-${lv}">${LV_TXT[lv]}</span></td>
-      <td style="color:var(--gray)">${c.certNo}</td></tr>`;
-  }).join('');
-  document.getElementById('table-more').textContent = rows.length > 25 ? `仅显示前 25 条，共 ${rows.length} 条，可导出查看全部` : '';
+  document.getElementById('result-count').innerHTML = rows.length + ' 条记录';
+  var show = rows.slice(0, 25);
+  var html = '';
+  for (var i = 0; i < show.length; i++) {
+    var c = show[i];
+    var lv = level(c), d = daysLeft(c);
+    var dTxt = d < 0
+      ? '<span class="days-left d-expired">' + Math.abs(d) + ' 天前</span>'
+      : '<span class="days-left ' + (lv === 'red' ? 'd-red' : (lv === 'orange' ? 'd-orange' : '')) + '">' + d + ' 天</span>';
+    html += '<tr onclick="openModal(' + DATA.indexOf(c) + ')"><td>' + c.name + '</td><td>' + c.type
+      + '</td><td>' + c.dept + '</td><td style="font-variant-numeric:tabular-nums">' + fmt(c.expiry)
+      + '</td><td>' + dTxt + '</td><td><span class="level-tag lv-' + lv + '">' + LV_TXT[lv]
+      + '</span></td><td style="color:var(--gray)">' + c.certNo + '</td></tr>';
+  }
+  document.getElementById('tbody').innerHTML = html;
+  document.getElementById('table-more').innerHTML = rows.length > 25 ? '仅显示前 25 条，共 ' + rows.length + ' 条，可导出查看全部' : '';
 }
 
 /* ================= 交互 ================= */
 function fastForward() { offset += 15; simDate.setDate(simDate.getDate() + 15); render(); }
 function resetTime() { simDate = new Date(); simDate.setHours(0,0,0,0); offset = 0; render(); }
 
-document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => {
-  const k = th.dataset.sort;
-  sortAsc = sortKey === k ? !sortAsc : true;
-  sortKey = k; renderTable();
-});
+(function bindSort() {
+  var ths = document.querySelectorAll('th[data-sort]');
+  for (var i = 0; i < ths.length; i++) {
+    ths[i].onclick = function() {
+      var k = this.getAttribute('data-sort');
+      sortAsc = (sortKey === k) ? !sortAsc : true;
+      sortKey = k; renderTable();
+    };
+  }
+})();
 
 function openModal(i) {
   currentCert = DATA[i];
-  const c = currentCert, lv = level(c);
-  document.getElementById('m-name').textContent = `${c.name} · ${c.type}`;
-  document.getElementById('m-body').innerHTML = `
-    <div class="row"><span>所属部门</span><span>${c.dept}</span></div>
-    <div class="row"><span>证书编号</span><span>${c.certNo}</span></div>
-    <div class="row"><span>发证日期</span><span>${c.issueDate}</span></div>
-    <div class="row"><span>到期日期</span><span>${fmt(c.expiry)}</span></div>
-    <div class="row"><span>剩余天数</span><span>${daysLeft(c)} 天</span></div>
-    <div class="row"><span>预警等级</span><span class="level-tag lv-${lv}">${LV_TXT[lv]}</span></div>`;
-  document.getElementById('modal-mask').classList.add('show');
+  var c = currentCert, lv = level(c);
+  document.getElementById('m-name').innerHTML = c.name + ' · ' + c.type;
+  document.getElementById('m-body').innerHTML =
+    '<div class="row"><span>所属部门</span><span>' + c.dept + '</span></div>'
+    + '<div class="row"><span>证书编号</span><span>' + c.certNo + '</span></div>'
+    + '<div class="row"><span>发证日期</span><span>' + c.issueDate + '</span></div>'
+    + '<div class="row"><span>到期日期</span><span>' + fmt(c.expiry) + '</span></div>'
+    + '<div class="row"><span>剩余天数</span><span>' + daysLeft(c) + ' 天</span></div>'
+    + '<div class="row"><span>预警等级</span><span class="level-tag lv-' + lv + '">' + LV_TXT[lv] + '</span></div>';
+  document.getElementById('modal-mask').className = 'modal-mask show';
 }
-function closeModal() { document.getElementById('modal-mask').classList.remove('show'); }
+function closeModal() { document.getElementById('modal-mask').className = 'modal-mask'; }
 
 function sendRemind() {
-  toast(`已向 ${currentCert.name}（${currentCert.dept}）发送续证提醒`);
+  toast('已向 ' + currentCert.name + '（' + currentCert.dept + '）发送续证提醒');
 }
 function renewCert() {
   currentCert.expiry = new Date(currentCert.expiry);
   currentCert.expiry.setFullYear(currentCert.expiry.getFullYear() + 3);
   currentCert.renewed = true;
   closeModal(); render();
-  toast(`${currentCert.name} 的证书已续期 3 年，恢复「正常」状态`);
+  toast(currentCert.name + ' 的证书已续期 3 年，恢复「正常」状态');
 }
 
 function exportCSV() {
-  const rows = filtered().filter(c => level(c) !== 'green');
-  const csv = '\uFEFF持有人,证书类型,部门,证书编号,到期日期,剩余天数,预警等级\n' +
-    rows.map(c => `${c.name},${c.type},${c.dept},${c.certNo},${fmt(c.expiry)},${daysLeft(c)}天,${LV_TXT[level(c)]}`).join('\n');
-  const a = document.createElement('a');
+  var all = filtered();
+  var rows = [];
+  for (var i = 0; i < all.length; i++) { if (level(all[i]) !== 'green') rows.push(all[i]); }
+  var csv = '\uFEFF持有人,证书类型,部门,证书编号,到期日期,剩余天数,预警等级\n';
+  for (var j = 0; j < rows.length; j++) {
+    var c = rows[j];
+    csv += c.name + ',' + c.type + ',' + c.dept + ',' + c.certNo + ',' + fmt(c.expiry) + ',' + daysLeft(c) + '天,' + LV_TXT[level(c)] + '\n';
+  }
+  var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = `证书预警清单_${fmt(simDate)}.csv`;
+  a.download = '证书预警清单_' + fmt(simDate) + '.csv';
   a.click();
-  toast(`已导出 ${rows.length} 条预警记录（Excel 可直接打开）`);
+  toast('已导出 ' + rows.length + ' 条预警记录（Excel 可直接打开）');
 }
 
-let toastTimer;
+var toastTimer;
 function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
+  var t = document.getElementById('toast');
+  t.innerHTML = msg; t.className = 'toast show';
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  toastTimer = setTimeout(function() { t.className = 'toast'; }, 2600);
 }
 
 /* ================= 初始化 ================= */
 (function init() {
-  const ft = document.getElementById('f-type');
-  TYPES.forEach(t => ft.add(new Option(t + ' 证书', t)));
-  const fd = document.getElementById('f-dept');
-  DEPTS.forEach(d => fd.add(new Option(d, d)));
+  var ft = document.getElementById('f-type');
+  for (var i = 0; i < TYPES.length; i++) { var o = document.createElement('option'); o.innerHTML = TYPES[i] + ' 证书'; o.value = TYPES[i]; ft.appendChild(o); }
+  var fd = document.getElementById('f-dept');
+  for (var j = 0; j < DEPTS.length; j++) { var o2 = document.createElement('option'); o2.innerHTML = DEPTS[j]; o2.value = DEPTS[j]; fd.appendChild(o2); }
   render();
 })();
+
 </script>
 </body>
 </html>

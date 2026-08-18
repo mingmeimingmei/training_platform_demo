@@ -210,93 +210,108 @@
 <footer>陈美璇 · 培训运营 / 数字化 · 正式版每月用于公众号推广与内部排课，替代手动海报制作</footer>
 
 <script>
-/* ================= 虚构课程数据（固定种子，每次打开一致） ================= */
-const CATS = [
+/* ================= 虚构课程数据（固定种子，ES5 全兼容） ================= */
+var CATS = [
   { name: 'CISP 认证',    color: '#1a5276' },
   { name: 'CISP-PTE',     color: '#2563eb' },
   { name: 'CISAW',        color: '#0ea5e9' },
   { name: '安全意识培训', color: '#10b981' },
   { name: '定制内训',     color: '#f59e0b' }
 ];
-const CITIES = ['杭州', '北京', '上海', '深圳', '成都', '武汉', '南京', '西安'];
-const DUR = { 'CISP 认证': 5, 'CISP-PTE': 5, 'CISAW': 4, '安全意识培训': 1, '定制内训': 2 };
+var CITIES = ['杭州', '北京', '上海', '深圳', '成都', '武汉', '南京', '西安'];
+var DUR = { 'CISP 认证': 5, 'CISP-PTE': 5, 'CISAW': 4, '安全意识培训': 1, '定制内训': 2 };
 
-let seed = 20260901;
+var seed = 20260901;
 function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmt(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function shortCat(s) { return s.replace(' 认证', '').replace('培训', ''); }
 
-// 生成 2026-08 ~ 2027-01 六个月课程
-const COURSES = [];
-for (let mi = 0; mi < 6; mi++) {
-  const base = new Date(2026, 7 + mi, 1);
-  const daysInMonth = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
-  const n = 9 + Math.floor(rnd() * 8);           // 每月 9~16 门
-  for (let i = 0; i < n; i++) {
-    let day = 1 + Math.floor(rnd() * daysInMonth);
-    const dow = new Date(base.getFullYear(), base.getMonth(), day).getDay();
-    if (dow === 0) day = Math.min(day + 1, daysInMonth);      // 避开周日
-    if (dow === 6) day = Math.max(day - 1, 1);                // 避开周六
-    const cat = CATS[Math.floor(rnd() * CATS.length)];
-    const city = CITIES[Math.floor(rnd() * CITIES.length)];
-    const dur = DUR[cat.name];
-    const start = new Date(base.getFullYear(), base.getMonth(), day);
-    const end = new Date(start); end.setDate(end.getDate() + dur - 1);
-    const today = new Date(); today.setHours(0,0,0,0);
-    const status = start > today ? '报名中' : '已结课';
-    COURSES.push({ cat, city, dur, start, end, status });
+var COURSES = [];
+for (var mi = 0; mi < 6; mi++) {
+  var base = new Date(2026, 7 + mi, 1);
+  var daysInMonth = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+  var n = 9 + Math.floor(rnd() * 8);
+  for (var i = 0; i < n; i++) {
+    var day = 1 + Math.floor(rnd() * daysInMonth);
+    var dow = new Date(base.getFullYear(), base.getMonth(), day).getDay();
+    if (dow === 0) day = Math.min(day + 1, daysInMonth);
+    if (dow === 6) day = Math.max(day - 1, 1);
+    var cat = CATS[Math.floor(rnd() * CATS.length)];
+    var city = CITIES[Math.floor(rnd() * CITIES.length)];
+    var dur = DUR[cat.name];
+    var start = new Date(base.getFullYear(), base.getMonth(), day);
+    var end = new Date(start); end.setDate(end.getDate() + dur - 1);
+    var today = new Date(); today.setHours(0,0,0,0);
+    var status = start > today ? '报名中' : '已结课';
+    COURSES.push({ cat: cat, city: city, dur: dur, start: start, end: end, status: status });
   }
 }
 
 /* ================= 渲染 ================= */
-let viewYear, viewMonth;
+var viewYear, viewMonth;
 (function init() {
-  const now = new Date();
+  var now = new Date();
   viewYear = now.getFullYear(); viewMonth = now.getMonth();
-  document.getElementById('legend').innerHTML = CATS.map(c =>
-    `<span><i style="background:${c.color}"></i>${c.name}</span>`).join('');
+  var lg = '';
+  for (var i = 0; i < CATS.length; i++) {
+    lg += '<span><i style="background:' + CATS[i].color + '"></i>' + CATS[i].name + '</span>';
+  }
+  document.getElementById('legend').innerHTML = lg;
   render();
 })();
 
 function monthCourses(y, m) {
-  return COURSES.filter(c => c.start.getFullYear() === y && c.start.getMonth() === m)
-                .sort((a, b) => a.start - b.start);
+  var out = [];
+  for (var i = 0; i < COURSES.length; i++) {
+    var c = COURSES[i];
+    if (c.start.getFullYear() === y && c.start.getMonth() === m) out.push(c);
+  }
+  out.sort(function(a, b) { return a.start - b.start; });
+  return out;
 }
 
 function render() {
-  document.getElementById('month-title').textContent = viewYear + ' 年 ' + (viewMonth + 1) + ' 月';
-  const list = monthCourses(viewYear, viewMonth);
-  const cities = {};
-  list.forEach(c => cities[c.city] = 1);
-  const open = list.filter(c => c.status === '报名中').length;
-  document.getElementById('month-stats').textContent =
-    `开班 ${list.length} 个 · 覆盖 ${Object.keys(cities).length} 个城市 · 报名中 ${open} 个`;
+  document.getElementById('month-title').innerHTML = viewYear + ' 年 ' + (viewMonth + 1) + ' 月';
+  var list = monthCourses(viewYear, viewMonth);
+  var cityMap = {};
+  for (var lc = 0; lc < list.length; lc++) cityMap[list[lc].city] = 1;
+  var openN = 0;
+  for (var lo = 0; lo < list.length; lo++) if (list[lo].status === '报名中') openN++;
+  var cityCount = 0;
+  for (var k in cityMap) { if (cityMap.hasOwnProperty(k)) cityCount++; }
+  document.getElementById('month-stats').innerHTML =
+    '开班 ' + list.length + ' 个 · 覆盖 ' + cityCount + ' 个城市 · 报名中 ' + openN + ' 个';
 
-  const first = new Date(viewYear, viewMonth, 1);
-  let lead = (first.getDay() + 6) % 7;   // 周一为第一列
-  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-  const today = new Date(); today.setHours(0,0,0,0);
+  var lead = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+  var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  var today = new Date(); today.setHours(0,0,0,0);
 
-  let html = '<div class="cal-row">';
-  for (let i = 0; i < lead; i++) html += '<div class="cal-cell other"></div>';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const date = new Date(viewYear, viewMonth, d);
-    const dayCourses = COURSES.filter(c => c.start <= date && date <= c.end);
-    const isToday = date.getTime() === today.getTime();
-    const weekend = [0, 6].indexOf(date.getDay()) >= 0;
-    let chips = dayCourses.map((c, i) =>
-      `<span class="course-chip" style="background:${c.cat.color}" onclick="openModal(${COURSES.indexOf(c)},event)">
-        ${c.cat.name.replace(' 认证','').replace('培训','')}·${c.city}</span>`).join('');
-    let more = '';
-    if (dayCourses.length > 3) {
-      chips = dayCourses.slice(0, 2).map(c =>
-        `<span class="course-chip" style="background:${c.cat.color}" onclick="openModal(${COURSES.indexOf(c)},event)">
-          ${c.cat.name.replace(' 认证','').replace('培训','')}·${c.city}</span>`).join('');
-      more = `<span class="more-chip">还有 ${dayCourses.length - 2} 个…</span>`;
+  var html = '<div class="cal-row">';
+  for (var e = 0; e < lead; e++) html += '<div class="cal-cell other"></div>';
+  for (var d = 1; d <= daysInMonth; d++) {
+    var date = new Date(viewYear, viewMonth, d);
+    var dayCourses = [];
+    for (var ci = 0; ci < COURSES.length; ci++) {
+      var cc = COURSES[ci];
+      if (cc.start <= date && date <= cc.end) dayCourses.push(cc);
     }
-    html += `<div class="cal-cell ${isToday ? 'today' : ''}" ${weekend ? 'style="background:#fdfbfb"' : ''}
-      onclick="dayInfo(${d})"><div class="dnum">${d}</div>${chips}${more}</div>`;
+    var isToday = date.getTime() === today.getTime();
+    var weekend = date.getDay() === 0 || date.getDay() === 6;
+    var chips = '', more = '';
+    var showN = dayCourses.length;
+    if (dayCourses.length > 3) showN = 2;
+    for (var s = 0; s < showN; s++) {
+      var c2 = dayCourses[s];
+      chips += '<span class="course-chip" style="background:' + c2.cat.color
+        + '" onclick="openModal(' + COURSES.indexOf(c2) + ',event)">' + shortCat(c2.cat.name) + '·' + c2.city + '</span>';
+    }
+    if (dayCourses.length > 3) more = '<span class="more-chip">还有 ' + (dayCourses.length - 2) + ' 个…</span>';
+    html += '<div class="cal-cell' + (isToday ? ' today' : '') + '"' + (weekend ? ' style="background:#fdfbfb"' : '')
+      + ' onclick="dayInfo(' + d + ')"><div class="dnum">' + d + '</div>' + chips + more + '</div>';
   }
-  const tail = (7 - (lead + daysInMonth) % 7) % 7;
-  for (let i = 0; i < tail; i++) html += '<div class="cal-cell other"></div>';
+  var tail = (7 - (lead + daysInMonth) % 7) % 7;
+  for (var t = 0; t < tail; t++) html += '<div class="cal-cell other"></div>';
   html += '</div>';
   document.getElementById('cal-body').innerHTML = html;
 }
@@ -309,39 +324,39 @@ function changeMonth(delta) {
 }
 
 /* ================= 详情 & ics 导出 ================= */
-let currentCourse = null;
+var currentCourse = null;
 function openModal(i, e) {
   if (e) e.stopPropagation();
   currentCourse = COURSES[i];
-  const c = currentCourse;
-  document.getElementById('m-title').textContent = `${c.cat.name} · ${c.city}班`;
-  document.getElementById('m-body').innerHTML = `
-    <div class="row"><span>课程类型</span><span>${c.cat.name}</span></div>
-    <div class="row"><span>举办城市</span><span>${c.city}</span></div>
-    <div class="row"><span>开课日期</span><span>${fmt(c.start)}</span></div>
-    <div class="row"><span>课程时长</span><span>${c.dur} 天（至 ${fmt(c.end)}）</span></div>
-    <div class="row"><span>当前状态</span><span style="color:${c.status === '报名中' ? '#10b981' : '#64748b'};font-weight:600">${c.status}</span></div>`;
-  document.getElementById('modal-mask').classList.add('show');
+  var c = currentCourse;
+  document.getElementById('m-title').innerHTML = c.cat.name + ' · ' + c.city + '班';
+  document.getElementById('m-body').innerHTML =
+    '<div class="row"><span>课程类型</span><span>' + c.cat.name + '</span></div>'
+    + '<div class="row"><span>举办城市</span><span>' + c.city + '</span></div>'
+    + '<div class="row"><span>开课日期</span><span>' + fmt(c.start) + '</span></div>'
+    + '<div class="row"><span>课程时长</span><span>' + c.dur + ' 天（至 ' + fmt(c.end) + '）</span></div>'
+    + '<div class="row"><span>当前状态</span><span style="color:' + (c.status === '报名中' ? '#10b981' : '#64748b') + ';font-weight:600">' + c.status + '</span></div>';
+  document.getElementById('modal-mask').className = 'modal-mask show';
 }
 function dayInfo(d) {
-  const date = new Date(viewYear, viewMonth, d);
-  const list = COURSES.filter(c => c.start <= date && date <= c.end);
+  var date = new Date(viewYear, viewMonth, d);
+  var list = [];
+  for (var i = 0; i < COURSES.length; i++) {
+    var c = COURSES[i];
+    if (c.start <= date && date <= c.end) list.push(c);
+  }
   if (!list.length) return;
   openModal(COURSES.indexOf(list[0]));
 }
-function closeModal() { document.getElementById('modal-mask').classList.remove('show'); }
-
-function fmt(d) {
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
+function closeModal() { document.getElementById('modal-mask').className = 'modal-mask'; }
 
 function exportICS() {
-  const c = currentCourse;
-  const endExclusive = new Date(c.end); endExclusive.setDate(endExclusive.getDate() + 1);
-  const ics = [
+  var c = currentCourse;
+  var endExclusive = new Date(c.end); endExclusive.setDate(endExclusive.getDate() + 1);
+  var ics = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Training Calendar Demo//CN',
     'BEGIN:VEVENT',
-    'UID:' + Date.now() + '@training-calendar-demo',
+    'UID:' + new Date().getTime() + '@training-calendar-demo',
     'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     'DTSTART;VALUE=DATE:' + fmt(c.start).replace(/-/g, ''),
     'DTEND;VALUE=DATE:' + fmt(endExclusive).replace(/-/g, ''),
@@ -350,20 +365,21 @@ function exportICS() {
     'DESCRIPTION:培训日历系统演示 · 数据虚构',
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n');
-  const a = document.createElement('a');
+  var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
   a.download = c.cat.name + '-' + c.city + '班.ics';
   a.click();
   toast('已生成 .ics 日历文件，打开即可添加到手机/Outlook 日历');
 }
 
-let toastTimer;
+var toastTimer;
 function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
+  var t = document.getElementById('toast');
+  t.innerHTML = msg; t.className = 'toast show';
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  toastTimer = setTimeout(function() { t.className = 'toast'; }, 2800);
 }
+
 </script>
 </body>
 </html>
