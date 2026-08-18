@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>陈美璇 · 培训运营 / 数字化 — 项目案例集</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --bg: #ffffff;
+    --bg-section: #f8fafc;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  /* Cover Page */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+    color: white;
+    text-align: center;
+    padding: 60px;
+    page-break-after: always;
+  }
+
+  .cover h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .cover .subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-bottom: 48px;
+  }
+
+  .cover .meta {
+    font-size: 16px;
+    opacity: 0.8;
+    line-height: 2;
+  }
+
+  .cover .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 32px auto;
+    border-radius: 2px;
+  }
+
+  /* Page Container */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 50px;
+  }
+
+  /* Project Section */
+  .project {
+    page-break-before: always;
+    padding: 48px 0 24px;
+  }
+
+  .project:first-of-type {
+    page-break-before: auto;
+    padding-top: 0;
+  }
+
+  .project-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--primary);
+  }
+
+  .project-number {
+    background: var(--primary);
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .project-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .project-header .tech-tag {
+    font-size: 13px;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* Grid Layout */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--bg-section);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card h3 .icon {
+    font-size: 18px;
+  }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card ul li {
+    padding: 4px 0 4px 20px;
+    position: relative;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .card ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Metric Cards */
+  .metric-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .metric-card .value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .metric-card .label {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  .metric-card.accent {
+    background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+  }
+
+  .metric-card.success {
+    background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+  }
+
+  /* Screenshot */
+  .screenshot-area {
+    margin: 28px 0;
+  }
+
+  .screenshot-area h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .screenshot-grid.single {
+    grid-template-columns: 1fr;
+  }
+
+  .screenshot-grid.triple {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .screenshot-item {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .screenshot-item img {
+    width: 100%;
+    display: block;
+  }
+
+  .screenshot-item .caption {
+    background: var(--bg-section);
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Architecture / Flow */
+  .flow-box {
+    background: var(--bg-section);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 28px;
+  }
+
+  .flow-box h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+  }
+
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .flow-node {
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .flow-node.highlight {
+    background: var(--primary);
+    color: white;
+  }
+
+  .flow-arrow {
+    font-size: 20px;
+    color: var(--text-secondary);
+  }
+
+  /* Highlight Box */
+  .highlight-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  .highlight-box h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
+
+  .highlight-box p {
+    font-size: 13.5px;
+    color: #78350f;
+  }
+
+  /* Table of Contents */
+  .toc {
+    padding: 32px 0;
+    page-break-after: always;
+  }
+
+  .toc h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    gap: 16px;
+  }
+
+  .toc-item .num {
+    background: var(--primary);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .toc-item .info h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .toc-item .info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* Section Title */
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+
+  /* Summary Bar */
+  .summary-bar {
+    display: flex;
+    gap: 32px;
+    padding: 20px 24px;
+    background: var(--bg-section);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  .summary-bar .item {
+    text-align: center;
+  }
+
+  .summary-bar .item .val {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .summary-bar .item .lbl {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* Print Styles */
+  @media print {
+    body { font-size: 12px; }
+    .page { padding: 20px 30px; max-width: none; }
+    .project { page-break-before: always; }
+    .screenshot-grid { gap: 10px; }
+    .cover { min-height: auto; padding: 120px 60px; }
+    @page { margin: 0; size: A4; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <h1>项目案例集</h1>
+  <div class="divider"></div>
+  <div class="subtitle">培训运营 / 数字化 · 会自己做系统的培训运营人</div>
+  <div class="meta">
+    <p>陈美璇</p>
+    <p>培训运营经理 / 培训负责人</p>
+    <p>9 年工作经验 · 7 年+ 网络安全认证培训 · PMP · CISP · 软考高级</p>
+  </div>
+  <div style="display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap;">
+    <a href="demos/index.html" style="display:inline-block;padding:12px 32px;background:#f59e0b;border:2px solid #f59e0b;border-radius:8px;color:white;text-decoration:none;font-size:15px;font-weight:600;box-shadow:0 4px 14px rgba(245,158,11,.4);transition:all 0.2s;" onmouseover="this.style.background='#d97706';this.style.borderColor='#d97706'" onmouseout="this.style.background='#f59e0b';this.style.borderColor='#f59e0b'">▶ 进入可交互演示</a>
+    <a href="项目案例集.pdf" style="display:inline-block;padding:12px 32px;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.6);border-radius:8px;color:white;text-decoration:none;font-size:15px;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">下载 PDF 版本</a>
+  </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="page">
+  <div class="toc">
+    <h2>项目目录</h2>
+
+    <div class="toc-item">
+      <div class="num">1</div>
+      <div class="info">
+        <h3>培训管理平台</h3>
+        <p>覆盖 3,000+ 学员培训全流程的运营管理系统 · 已稳定运营 2 年+</p>
+      </div>
+    </div>
+
+    <div class="toc-item">
+      <div class="num">2</div>
+      <div class="info">
+        <h3>AI 培训助手</h3>
+        <p>大模型智能问答 · 学员咨询 24/7 自动应答，知识库运营自主维护</p>
+      </div>
+    </div>
+
+    <div class="toc-item">
+      <div class="num">3</div>
+      <div class="info">
+        <h3>证书到期智能提醒系统</h3>
+        <p>90/60/30 天分级预警 · 可视化资质管理，杜绝投标资质失效</p>
+      </div>
+    </div>
+
+    <div class="toc-item">
+      <div class="num">4</div>
+      <div class="info">
+        <h3>合同实施情况查询系统</h3>
+        <p>零部署跨部门协作工具 · 销售查询合同进度 5-10 分钟 → 5 秒</p>
+      </div>
+    </div>
+
+    <div class="toc-item">
+      <div class="num">5</div>
+      <div class="info">
+        <h3>培训日历系统</h3>
+        <p>月度培训可视化日历 · Excel 一键导入，公众号海报与手机日历一键导出</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PROJECT 1: Training Platform ==================== -->
+<div class="page">
+<div class="project">
+
+  <div class="project-header">
+    <div class="project-number">1</div>
+    <div>
+      <h2>培训管理平台</h2>
+      <span class="tech-tag">独立完成</span>
+      <span class="tech-tag">已上线运营</span>
+      <span class="tech-tag">结合实际业务</span>
+    </div>
+  </div>
+
+  <!-- Summary Metrics -->
+  <div class="grid-3">
+    <div class="metric-card">
+      <div class="value">9,689</div>
+      <div class="label">学员数据管理</div>
+    </div>
+    <div class="metric-card accent">
+      <div class="value">6x</div>
+      <div class="label">效率提升</div>
+    </div>
+    <div class="metric-card success">
+      <div class="value">42+</div>
+      <div class="label">年节省工时</div>
+    </div>
+  </div>
+
+  <!-- Problem & Solution -->
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="icon">🔍</span> 业务痛点</h3>
+      <ul>
+        <li>学员信息手工录入，单个学员处理耗时 15 分钟，易出错</li>
+        <li>报名表、证书等纸质文件无法自动识别和录入</li>
+        <li>考试报名、证书发放等流程需跨多个系统手工操作</li>
+        <li>缺乏统一数据视图，无法快速统计培训业务数据</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">💡</span> 解决方案</h3>
+      <ul>
+        <li>独立完成企业培训管理平台的全功能开发，从需求分析到上线交付</li>
+        <li>实现学员信息录入、考试报名处理、证书批量生成等核心功能</li>
+        <li>具备后台数据管理和可视化统计功能，可直接用于小型团队运营场景</li>
+        <li>结合自身培训运营经验，设计贴合实际工作的业务流程</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Architecture -->
+  <div class="flow-box">
+    <h3>系统架构</h3>
+    <div class="flow-diagram">
+      <div class="flow-node">Web 管理界面<br/>（数据看板 + 表单）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node highlight">业务逻辑层<br/>（流程自动化）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">数据库<br/>（9,000+ 学员）</div>
+    </div>
+    <div style="text-align:center; margin-top: 12px; display:flex; justify-content:center; gap:32px; flex-wrap:wrap;">
+      <span style="font-size:12px; color:var(--text-secondary);">📄 文件自动识别</span>
+      <span style="font-size:12px; color:var(--text-secondary);">🔗 第三方系统对接</span>
+      <span style="font-size:12px; color:var(--text-secondary);">📊 数据统计报表</span>
+    </div>
+  </div>
+
+  <!-- Core Features -->
+  <div class="section-title">核心功能模块</div>
+  <div class="grid-3">
+    <div class="card">
+      <h3><span class="icon">👥</span> 学员管理</h3>
+      <ul>
+        <li>9,000+ 名学员信息统一管理</li>
+        <li>报名材料自动识别录入</li>
+        <li>学员与培训项目智能关联</li>
+        <li>批量信息补全与校验</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">📝</span> 考试与题库</h3>
+      <ul>
+        <li>考试报名在线管理</li>
+        <li>第三方题库账号自动开通</li>
+        <li>成绩管理与合格判定</li>
+        <li>借考流程管理</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">🏆</span> 证书管理</h3>
+      <ul>
+        <li>证书图片自动识别录入</li>
+        <li>批量证书生成与打印</li>
+        <li>到期预警与续证提醒</li>
+        <li>证书状态全生命周期追踪</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Screenshots -->
+  <div class="screenshot-area">
+    <h3>系统截图</h3>
+    <div class="screenshot-grid">
+      <div class="screenshot-item">
+        <img src="screenshots/01_dashboard.png" alt="仪表盘">
+        <div class="caption">数据仪表盘 — 培训业务全局概览</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="screenshots/02_projects.png" alt="项目管理">
+        <div class="caption">项目管理 — 2,366 个培训项目</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="screenshots/03_students.png" alt="学员管理">
+        <div class="caption">学员管理 — 9,689 名学员数据</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="screenshots/05_cisp_exams.png" alt="考试管理">
+        <div class="caption">CISP 考试管理 — 报名与排考</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="screenshots/06_question_bank.png" alt="题库管理">
+        <div class="caption">题库管理 — 自动化账号开通</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Technical Highlights -->
+  <div class="highlight-box">
+    <h3>项目亮点</h3>
+    <p>独立完成全部开发工作。结合实际培训业务经验设计流程，不是纯技术 demo 而是真正在生产环境使用的管理系统。单个学员处理时间从 15 分钟降至 2.5 分钟，年节省 42+ 工时。</p>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PROJECT 2: AI Assistant ==================== -->
+<div class="page">
+<div class="project">
+
+  <div class="project-header">
+    <div class="project-number">2</div>
+    <div>
+      <h2>AI 培训助手</h2>
+      <span class="tech-tag">大模型集成</span>
+      <span class="tech-tag">独立完成</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="metric-card">
+      <div class="value">7</div>
+      <div class="label">FAQ 知识分类</div>
+    </div>
+    <div class="metric-card accent">
+      <div class="value">50+</div>
+      <div class="label">知识库条目</div>
+    </div>
+    <div class="metric-card success">
+      <div class="value">24/7</div>
+      <div class="label">全天候自动应答</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="icon">🔍</span> 业务痛点</h3>
+      <ul>
+        <li>培训学员反复咨询相同问题（课程安排、报名流程、证书获取等）</li>
+        <li>运营人员每天花费大量时间重复回答，影响核心工作效率</li>
+        <li>非工作时间无人响应学员咨询，影响客户满意度</li>
+        <li>知识分散在各人员手中，缺乏统一的知识库</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">💡</span> 解决方案</h3>
+      <ul>
+        <li>集成大语言模型（智谱 GLM），以培训讲师语气智能回答学员问题</li>
+        <li>构建 FAQ 知识库，支持 CRUD 管理和分类检索</li>
+        <li>Web 端单文件部署，Session 级 API Key 管理，安全便捷</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flow-box">
+    <h3>系统架构</h3>
+    <div class="flow-diagram">
+      <div class="flow-node">Web 界面<br/>（学员使用）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node highlight">AI 问答引擎<br/>+ 知识库</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node highlight">大语言模型<br/>（智能回答）</div>
+    </div>
+    <div style="text-align:center; margin-top:12px;">
+    </div>
+  </div>
+
+  <div class="section-title">核心功能</div>
+  <div class="grid-3">
+    <div class="card">
+      <h3><span class="icon">🤖</span> AI 智能问答</h3>
+      <ul>
+        <li>基于知识库 + 大模型的混合问答</li>
+        <li>以培训讲师语气回答，自然亲切</li>
+        <li>未知问题优雅降级，标注"仅供参考"</li>
+        <li>打字动画效果，体验流畅</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">📚</span> 知识库管理</h3>
+      <ul>
+        <li>7 大分类：课程、报名、考核、证书等</li>
+        <li>完整 CRUD 操作 + 关键词搜索</li>
+        <li>支持附件上传（10MB）</li>
+        <li>知识库统计与检索</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">💬</span> 多端接入</h3>
+      <ul>
+        <li>Web 前端：浏览器直接使用</li>
+        <li>一键复制回答内容</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="screenshot-area">
+    <h3>系统截图</h3>
+    <div class="screenshot-grid single">
+      <div class="screenshot-item">
+        <img src="screenshots/08_ai_assistant.png" alt="AI 培训助手">
+        <div class="caption">AI 培训助手 — 知识库驱动的智能问答界面</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>项目亮点</h3>
+    <p>独立完成智能问答系统的设计与实现。知识库内容由培训运营人员自行维护，无需技术背景。</p>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PROJECT 3: Cert Reminder ==================== -->
+<div class="page">
+<div class="project">
+
+  <div class="project-header">
+    <div class="project-number">3</div>
+    <div>
+      <h2>证书到期智能提醒系统</h2>
+      <span class="tech-tag">独立完成</span>
+      <span class="tech-tag">可视化仪表盘</span>
+      <span class="tech-tag">零部署门槛</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="metric-card">
+      <div class="value">90/60/30</div>
+      <div class="label">分级预警天数</div>
+    </div>
+    <div class="metric-card accent">
+      <div class="value">6+</div>
+      <div class="label">可视化图表</div>
+    </div>
+    <div class="metric-card success">
+      <div class="value">0</div>
+      <div class="label">部署依赖</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="icon">🔍</span> 业务痛点</h3>
+      <ul>
+        <li>企业持有大量资质证书（人员证、公司证），到期时间分散难以追踪</li>
+        <li>证书过期未续导致投标资质失效，造成直接经济损失</li>
+        <li>手工查表核对效率低，遗漏风险高</li>
+        <li>缺乏可视化视图，管理层无法快速掌握资质健康度</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">💡</span> 解决方案</h3>
+      <ul>
+        <li>可视化仪表盘，Plotly 图表实时展示证书状态分布</li>
+        <li>90/60/30 天分级预警机制，到期趋势分析</li>
+        <li>Excel 一键导入 / 手动录入，零部署门槛</li>
+        <li>投标校验功能：上传招标文件自动检测引用资质是否即将过期</li>
+        <li>多维度筛选（日期、类型、办事处）与导出功能</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title">核心功能</div>
+  <div class="grid-3">
+    <div class="card">
+      <h3><span class="icon">📊</span> 可视化仪表盘</h3>
+      <ul>
+        <li>证书状态分布饼图</li>
+        <li>办事处分布柱状图</li>
+        <li>12 个月到期趋势图</li>
+        <li>证书类型环形图</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">🔔</span> 分级预警</h3>
+      <ul>
+        <li>90 天：黄色预警提醒</li>
+        <li>60 天：橙色预警催办</li>
+        <li>30 天：红色预警紧急</li>
+        <li>预警列表导出 Excel</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">📋</span> 投标校验</h3>
+      <ul>
+        <li>上传 PDF/Word 招标文件</li>
+        <li>自动提取引用资质条目</li>
+        <li>交叉检查证书有效期</li>
+        <li>生成合规性报告</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="screenshot-area">
+    <h3>系统截图</h3>
+    <div class="screenshot-grid single">
+      <div class="screenshot-item">
+        <img src="screenshots/09_cert_dashboard.png" alt="证书到期提醒系统">
+        <div class="caption">证书到期智能提醒 — 可视化仪表盘与预警管理</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>项目亮点</h3>
+    <p>独立完成可视化资质管理平台。非技术人员双击即可启动使用，无需安装任何软件。投标校验功能直接服务于企业投标场景，自动检测资质是否合规。</p>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PROJECT 4: Query System ==================== -->
+<div class="page">
+<div class="project">
+
+  <div class="project-header">
+    <div class="project-number">4</div>
+    <div>
+      <h2>合同实施情况查询系统</h2>
+      <span class="tech-tag">独立完成</span>
+      <span class="tech-tag">在线 Demo</span>
+      <span class="tech-tag">零部署成本</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="metric-card">
+      <div class="value">60-120x</div>
+      <div class="label">效率提升</div>
+    </div>
+    <div class="metric-card accent">
+      <div class="value">5s</div>
+      <div class="label">单次查询时间</div>
+    </div>
+    <div class="metric-card success">
+      <div class="value">0</div>
+      <div class="label">部署成本</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="icon">🔍</span> 业务痛点</h3>
+      <ul>
+        <li>销售人员查合同实施进度需下载 Excel 表格手动搜索截图</li>
+        <li>单次查询耗时 5-10 分钟，跨部门沟通效率低</li>
+        <li>数据频繁更新，各人手中版本不一致</li>
+        <li>无 IT 支持，需要零部署成本的解决方案</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">💡</span> 解决方案</h3>
+      <ul>
+        <li>纯前端实现（零后端），双击 HTML 文件即用</li>
+        <li>三重查询模式：合同号、学员姓名、销售姓名</li>
+        <li>管理员 Web 界面上传 Excel/CSV 更新数据</li>
+        <li>响应式设计，PC 和移动端均适配</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="screenshot-area">
+    <h3>系统截图</h3>
+    <div class="screenshot-grid single">
+      <div class="screenshot-item">
+        <img src="screenshots/10_query_system.png" alt="合同查询系统">
+        <div class="caption">合同实施情况查询 — 纯前端跨部门协作工具</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>项目亮点 &amp; 在线 Demo</h3>
+    <p>独立完成纯前端跨部门协作工具。零部署成本，双击 HTML 文件即用，手机和电脑均可使用。已部署至 GitHub Pages，可直接访问在线 Demo体验完整功能：<strong>https://mingmeimingmei.github.io/query-system-demo/</strong></p>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== PROJECT 5: Training Calendar ==================== -->
+<div class="page">
+<div class="project">
+
+  <div class="project-header">
+    <div class="project-number">5</div>
+    <div>
+      <h2>培训日历系统</h2>
+      <span class="tech-tag">独立完成</span>
+      <span class="tech-tag">Excel 数据导入</span>
+      <span class="tech-tag">多格式导出</span>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="metric-card">
+      <div class="value">12</div>
+      <div class="label">覆盖月份</div>
+    </div>
+    <div class="metric-card accent">
+      <div class="value">3</div>
+      <div class="label">导出格式（图片/ICS/在线）</div>
+    </div>
+    <div class="metric-card success">
+      <div class="value">15+</div>
+      <div class="label">月均课程安排</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="icon">🔍</span> 业务痛点</h3>
+      <ul>
+        <li>每月需要手动制作培训开班计划海报发公众号、邮件、楼层电视</li>
+        <li>课程排期数据分散在 Excel 中，无法直观查看月度分布</li>
+        <li>课程时间变更频繁，海报需反复修改重新制作</li>
+        <li>学员无法将培训日程直接添加到手机日历</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">💡</span> 解决方案</h3>
+      <ul>
+        <li>开发可视化月度培训日历，管理后台维护课程数据，前端展示日历视图</li>
+        <li>支持 Excel 开班计划一键导入，自动解析多种中文日期格式</li>
+        <li>支持导出为高清 PNG 图片（html2canvas）和 iCalendar（.ics）日程文件</li>
+        <li>管理后台支持在线编辑课程信息（增删改），实时更新日历展示</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="flow-box">
+    <h3>技术架构</h3>
+    <div class="flow-diagram">
+      <div class="flow-node">Excel 开班计划<br/>（数据源）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node highlight">Flask 蓝图<br/>（数据解析 + API）</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">日历展示页<br/>（前端渲染）</div>
+    </div>
+    <div style="text-align:center; margin-top: 12px; display:flex; justify-content:center; gap:32px; flex-wrap:wrap;">
+      <span style="font-size:12px; color:var(--text-secondary);">📅 iCalendar 导出</span>
+      <span style="font-size:12px; color:var(--text-secondary);">🖼️ PNG 图片导出</span>
+      <span style="font-size:12px; color:var(--text-secondary);">📊 管理后台 CRUD</span>
+    </div>
+  </div>
+
+  <div class="section-title">核心功能</div>
+  <div class="grid-3">
+    <div class="card">
+      <h3><span class="icon">📅</span> 日历展示</h3>
+      <ul>
+        <li>月度网格视图，课程以色块标签展示</li>
+        <li>点击课程显示详细信息面板</li>
+        <li>月份前后导航，今日高亮</li>
+        <li>独立页面，适合微信分享</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">📥</span> Excel 导入</h3>
+      <ul>
+        <li>openpyxl 解析开班计划表</li>
+        <li>自动识别课程名称、城市、日期</li>
+        <li>支持多种中文日期格式解析</li>
+        <li>导入覆盖写入，无需手动录入</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">📤</span> 多格式导出</h3>
+      <ul>
+        <li>PNG 高清图片（html2canvas）</li>
+        <li>iCalendar .ics 日程文件</li>
+        <li>自动展开折叠内容后截图</li>
+        <li>支持 Apple/Google/Outlook 订阅</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <h3>项目亮点</h3>
+    <p>独立完成从 Excel 数据解析到多格式导出的全流程开发。中文日期解析器支持"5月25-29日"、"17-18、23-25日"、"3月27-29，4月11-12日"等多种格式。每月用于公众号推广和内部排课，替代了原先手动制作海报的工作方式。</p>
+  </div>
+
+  <div class="screenshot-area">
+    <h3>系统截图</h3>
+    <div class="screenshot-grid single">
+      <div class="screenshot-item">
+        <img src="screenshots/11_calendar.jpg" alt="培训日历系统">
+        <div class="caption">培训日历系统 — 2026年5月培训日历展示（支持导出为图片和 .ics 日程）</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="page">
+  <div class="footer">
+    <p>以上项目均由陈美璇独立完成从需求分析到开发部署的全流程</p>
+    <p>9 年工作经验 · 7 年+ 网络安全认证培训 · PMP / CISP / 软考高级 · 懂业务、能做系统的培训运营人</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开班通知函批量生成 - Demo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: #0f172a;
+    color: #f1f5f9;
+    min-height: 100vh;
+    padding: 32px;
+  }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .dim { color: #94a3b8; font-size: 14px; }
+
+  /* Steps indicator */
+  .steps-bar {
+    display: flex;
+    gap: 0;
+    margin: 24px 0;
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .step-item {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    border-right: 1px solid #334155;
+    opacity: 0.4;
+    transition: all 0.3s;
+  }
+  .step-item:last-child { border-right: none; }
+  .step-item.active { opacity: 1; background: #6366f1; }
+  .step-item.done { opacity: 0.7; background: #052e16; }
+  .step-item .num { font-size: 24px; font-weight: 700; }
+  .step-item .label { font-size: 13px; margin-top: 4px; }
+
+  /* Content area */
+  .content {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid #334155;
+    min-height: 500px;
+    position: relative;
+  }
+
+  /* Template view */
+  .template-doc {
+    background: white;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 2;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    position: relative;
+  }
+  .template-doc .title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #1e293b;
+  }
+  .template-doc .field {
+    background: #fef3c7;
+    border: 1px dashed #f59e0b;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #92400e;
+    font-weight: 500;
+  }
+  .template-doc .field.filled {
+    background: #dcfce7;
+    border-color: #10b981;
+    color: #065f46;
+  }
+
+  /* Plan data */
+  .plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .plan-table th {
+    background: #334155;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+  .plan-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #334155;
+  }
+  .plan-table tr:hover td { background: #334155; }
+  .plan-table .highlight-row td { background: #312e81; }
+
+  /* Generate button */
+  .gen-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s;
+    margin-top: 20px;
+  }
+  .gen-btn:hover { opacity: 0.9; }
+  .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Result cards */
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .result-card {
+    background: white;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .result-card .r-title {
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #4f46e5;
+  }
+  .result-card .r-filled {
+    color: #059669;
+    font-weight: 500;
+  }
+  .result-card .r-label {
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 4px;
+    background: #334155;
+    border-radius: 2px;
+    margin-top: 16px;
+    overflow: hidden;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #10b981);
+    width: 0;
+    transition: width 0.3s;
+    border-radius: 2px;
+  }
+
+  .center { text-align: center; }
+  .mt-16 { margin-top: 16px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>开班通知函批量生成</h1>
+<p class="dim">Demo 演示 — 模板 + 计划数据 → 一键生成</p>
+
+<div class="steps-bar">
+  <div class="step-item active" id="step1">
+    <div class="num">1</div>
+    <div class="label">喂模板给 AI</div>
+  </div>
+  <div class="step-item" id="step2">
+    <div class="num">2</div>
+    <div class="label">识别关键信息</div>
+  </div>
+  <div class="step-item" id="step3">
+    <div class="num">3</div>
+    <div class="label">一键批量生成</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- Step 1: Template -->
+  <div id="view1">
+    <h3 style="color:#e0e7ff; margin-bottom:16px;">把开班函模板发给 AI，让它记住格式</h3>
+    <div class="template-doc">
+      <div class="title">开班通知函</div>
+      <p>致：<span class="field">【学员姓名】</span></p>
+      <p>感谢您报名参加 <span class="field">【培训项目】</span> 培训，现将有关事项通知如下：</p>
+      <p><strong>一、培训时间</strong></p>
+      <p>培训日期：<span class="field">【开始日期】</span> 至 <span class="field">【结束日期】</span></p>
+      <p>上课时间：每天 9:00-17:00</p>
+      <p><strong>二、培训地点</strong></p>
+      <p>地点：<span class="field">【培训城市】</span> · <span class="field">【培训地址】</span></p>
+      <p><strong>三、培训内容</strong></p>
+      <p>课程：<span class="field">【课程名称】</span>（<span class="field">【课时】</span>课时）</p>
+      <p><strong>四、联系人</strong></p>
+      <p>陈老师 <span class="field">【联系电话】</span></p>
+    </div>
+    <div class="center">
+      <p class="dim mt-16">AI 已记住模板格式，黄色标记的为需要替换的字段</p>
+      <button class="gen-btn" onclick="goStep(2)">下一步：导入培训计划</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Plan Data -->
+  <div id="view2" class="hidden">
+    <h3 style="color:#e0e7ff; margin-bottom:16px;">AI 从培训计划中自动识别关键信息</h3>
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>培训项目</th>
+          <th>课程</th>
+          <th>城市</th>
+          <th>开始日期</th>
+          <th>结束日期</th>
+          <th>课时</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td>CISP 杭州一期</td><td>CISP 认证培训</td><td>杭州</td><td>2025-06-16</td><td>2025-06-20</td><td>40</td></tr>
+        <tr><td>CISP 上海二期</td><td>CISP 认证培训</td><td>上海</td><td>2025-06-23</td><td>2025-06-27</td><td>40</td></tr>
+        <tr><td>CISAW 安全集成</td><td>CISAW 安全集成方向</td><td>杭州</td><td>2025-07-07</td><td>2025-07-11</td><td>40</td></tr>
+        <tr><td>CISP 北京三期</td><td>CISP 认证培训</td><td>北京</td><td>2025-07-14</td><td>2025-07-18</td><td>40</td></tr>
+        <tr><td>CCSK 云安全</td><td>CCSK 云安全基础</td><td>线上</td><td>2025-07-21</td><td>2025-07-25</td><td>32</td></tr>
+        <tr><td>CISP 深圳四期</td><td>CISP 认证培训</td><td>深圳</td><td>2025-08-04</td><td>2025-08-08</td><td>40</td></tr>
+      </tbody>
+    </table>
+    <div class="center">
+      <p class="dim mt-16">AI 已识别 6 个培训计划中的日期、城市、课程等信息</p>
+      <button class="gen-btn" onclick="generate()">一键生成 6 份开班通知函</button>
+      <div class="progress-bar mt-16"><div class="fill" id="progress"></div></div>
+      <p class="dim mt-16" id="progressText"></p>
+    </div>
+  </div>
+
+  <!-- Step 3: Results -->
+  <div id="view3" class="hidden">
+    <h3 style="color:#10b981; margin-bottom:16px;">生成完成！6 份开班通知函</h3>
+    <div class="result-grid" id="results"></div>
+    <div class="center" style="margin-top:24px;">
+      <p style="color:#94a3b8; font-size:14px;">以上为 Demo 演示效果，实际版本支持导出 Word 文件</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const plans = [
+  { name: "CISP 杭州一期", course: "CISP 认证培训", city: "杭州", addr: "西湖区文三路 XX 号 X 号楼", start: "2025年6月16日", end: "2025年6月20日", hours: "40" },
+  { name: "CISP 上海二期", course: "CISP 认证培训", city: "上海", addr: "浦东新区张江路 XX 号", start: "2025年6月23日", end: "2025年6月27日", hours: "40" },
+  { name: "CISAW 安全集成", course: "CISAW 安全集成方向", city: "杭州", addr: "西湖区文三路 XX 号 X 号楼", start: "2025年7月7日", end: "2025年7月11日", hours: "40" },
+  { name: "CISP 北京三期", course: "CISP 认证培训", city: "北京", addr: "海淀区中关村 XX 大厦", start: "2025年7月14日", end: "2025年7月18日", hours: "40" },
+  { name: "CCSK 云安全", course: "CCSK 云安全基础", city: "线上直播", addr: "腾讯会议（链接另行通知）", start: "2025年7月21日", end: "2025年7月25日", hours: "32" },
+  { name: "CISP 深圳四期", course: "CISP 认证培训", city: "深圳", addr: "南山区科技园 XX 大厦", start: "2025年8月4日", end: "2025年8月8日", hours: "40" },
+];
+
+function goStep(n) {
+  // Update step bar
+  for (let i = 1; i <= 3; i++) {
+    const el = document.getElementById('step' + i);
+    el.className = 'step-item';
+    if (i < n) el.className = 'step-item done';
+    if (i === n) el.className = 'step-item active';
+  }
+  // Show view
+  document.getElementById('view1').className = n === 1 ? '' : 'hidden';
+  document.getElementById('view2').className = n === 2 ? '' : 'hidden';
+  document.getElementById('view3').className = n === 3 ? '' : 'hidden';
+}
+
+function generate() {
+  const bar = document.getElementById('progress');
+  const text = document.getElementById('progressText');
+  const btn = document.querySelector('.gen-btn');
+  btn.disabled = true;
+
+  const steps = [
+    [20, '正在解析模板字段...'],
+    [40, '正在匹配培训计划数据...'],
+    [60, '正在填充 CISP 杭州一期...'],
+    [70, '正在填充 CISP 上海二期...'],
+    [80, '正在填充 CISAW 安全集成...'],
+    [90, '正在生成 Word 文件...'],
+    [100, '完成！'],
+  ];
+
+  let i = 0;
+  function nextStep() {
+    if (i < steps.length) {
+      bar.style.width = steps[i][0] + '%';
+      text.textContent = steps[i][1];
+      i++;
+      setTimeout(nextStep, 400 + Math.random() * 300);
+    } else {
+      showResults();
+    }
+  }
+  nextStep();
+}
+
+function showResults() {
+  goStep(3);
+  const container = document.getElementById('results');
+  container.innerHTML = '';
+
+  plans.forEach((p, idx) => {
+    setTimeout(() => {
+      const card = document.createElement('div');
+      card.className = 'result-card';
+      card.innerHTML = `
+        <div class="r-title">${p.name}</div>
+        <p><span class="r-label">课程：</span><span class="r-filled">${p.course}</span></p>
+        <p><span class="r-label">城市：</span><span class="r-filled">${p.city}</span></p>
+        <p><span class="r-label">日期：</span><span class="r-filled">${p.start} ~ ${p.end}</span></p>
+        <p><span class="r-label">课时：</span><span class="r-filled">${p.hours} 课时</span></p>
+      `;
+      container.appendChild(card);
+    }, idx * 200);
+  });
+}
+</script>
+
+</body>
+</html>

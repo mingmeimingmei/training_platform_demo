@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 培训助手 - Demo</title>
+<style>
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f0f2f5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+  }
+
+  .header-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .header-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .header-text p {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* Chat Area */
+  .chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Messages */
+  .message {
+    display: flex;
+    gap: 10px;
+    max-width: 80%;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.bot { align-self: flex-start; }
+  .message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .bot .avatar { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+  .user .avatar { background: linear-gradient(135deg, #f59e0b, #f97316); }
+
+  .bubble {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  .bot .bubble {
+    background: white;
+    color: #1e293b;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .user .bubble {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  .typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: #94a3b8;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite;
+  }
+
+  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+  }
+
+  /* Welcome */
+  .welcome {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .welcome-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  .welcome h2 {
+    font-size: 20px;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  .welcome p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  /* Quick Tags */
+  .quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .quick-tag {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .quick-tag:hover {
+    background: #eef2ff;
+    border-color: #6366f1;
+    color: #6366f1;
+  }
+
+  /* Input Area */
+  .input-area {
+    padding: 16px 20px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .input-area input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-area input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+  }
+
+  .input-area button {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .input-area button:hover { opacity: 0.9; }
+  .input-area button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .message { max-width: 90%; }
+    .quick-tags { gap: 6px; }
+    .quick-tag { font-size: 12px; padding: 6px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🤖</div>
+  <div class="header-text">
+    <h1>AI 培训助手</h1>
+    <p>基于知识库的智能问答</p>
+  </div>
+  <div class="header-badge">Demo 演示版</div>
+</div>
+
+<div class="chat-area" id="chatArea">
+  <div class="welcome">
+    <div class="welcome-icon">👋</div>
+    <h2>你好，我是 AI 培训助手</h2>
+    <p>关于培训课程、报名、考试、证书等问题，都可以问我</p>
+    <div class="quick-tags">
+      <div class="quick-tag" onclick="ask('CISP怎么报名')">CISP怎么报名</div>
+      <div class="quick-tag" onclick="ask('考试在哪些城市可以考')">考试城市</div>
+      <div class="quick-tag" onclick="ask('CISP证书有效期多久')">证书有效期</div>
+      <div class="quick-tag" onclick="ask('培训是线上还是线下')">线上还是线下</div>
+      <div class="quick-tag" onclick="ask('CISP和CISAW有什么区别')">CISP vs CISAW</div>
+      <div class="quick-tag" onclick="ask('考试通过率多少')">考试通过率</div>
+    </div>
+  </div>
+</div>
+
+<div class="input-area">
+  <input type="text" id="input" placeholder="输入你的问题..." onkeydown="if(event.key==='Enter')send()">
+  <button id="sendBtn" onclick="send()">发送</button>
+</div>
+
+<script>
+const QA = {
+  "CISP怎么报名": `CISP 报名流程如下：
+
+1️⃣ 选择授权培训机构
+CISP 必须通过授权培训机构报名，不能个人直接报名。我们是官方授权培训机构。
+
+2️⣣ 提交报名材料
+需要提供：身份证扫描件、学历证明、两寸蓝底电子照片。
+
+3️⃣ 参加培训
+完成规定课时的培训（通常为 5 天面授或线上直播）。
+
+4️⃣ 参加考试
+培训结束后参加中国信息安全测评中心组织的统一考试。
+
+5️⃣ 获取证书
+考试结束后约 2 个月出成绩，出成绩后再等约 3 个月可以拿到证书，整个周期大约 5 个月。
+
+💡 温馨提示：报名后我们会安排专人跟进您的整个流程，不用担心搞不清楚。`,
+
+  "考试在哪些城市可以考": `CISP 考试目前覆盖以下城市：
+
+📍 常设考点：
+北京、上海、广州、深圳、杭州、南京、成都、武汉、西安
+
+📍 其他城市会根据报名人数不定期增设考点。
+
+💡 建议：提前 1-2 个月报名，这样可以选择离你最近的考点。具体考试安排以当期通知为准，我们可以帮你关注最近的考试计划。`,
+
+  "CISP证书有效期多久": `CISP 证书有效期为 **3 年**。
+
+⚠️ 注意事项：
+• 如果证书过期未续，需要重新参加培训和考试
+• 如果证书过期半年不超过一年，需要增加 500 元费用
+• 建议在证书到期前三个月开始办理维持
+
+教务老师也会在到期前发邮件提醒您，请合理安排时间。`,
+
+  "培训是线上还是线下": `我们提供两种培训方式，您可以根据情况选择：
+
+💻 线上直播培训：
+• 通过直播平台上课，可以和老师互动
+• 时间灵活，不用出差
+• 课后有录播回放，可以反复观看
+
+🏫 线下面授培训：
+• 在指定城市集中授课（通常 5 天）
+• 面对面交流，学习氛围更好
+• 适合希望集中精力学习的学员
+
+两种方式的证书效力完全一样，选哪种都不影响考试和拿证。`,
+
+  "CISP和CISAW有什么区别": `CISP 和 CISAW 都是信息安全领域的认证，但侧重点不同：
+
+📌 CISP（注册信息安全专业人员）
+• 发证机构：中国信息安全测评中心
+• 定位：信息安全管理方向
+• 适合：安全管理、安全运维、安全咨询等岗位
+• 考试难度：⭐⭐⭐
+
+📌 CISAW（信息安全保障人员认证）
+• 发证机构：中国网络安全审查认证和市场监管大数据中心
+• 定位：信息安全技术方向，细分专业领域
+• 适合：安全开发、安全集成、应急处理等技术岗位
+• 考试难度：⭐⭐⭐~⭐⭐⭐⭐（看方向）
+
+💡 建议：如果不确定选哪个，可以先考 CISP，覆盖面更广，认可度也更高。`,
+
+  "考试通过率多少": `CISP 考试通过率大概在 **90%-95%** 左右。
+
+📊 关于考试的一些信息：
+• 考试形式：选择题（100 道单选题）
+• 考试时间：120 分钟
+• 及格分数：70 分
+• 考试重点：信息安全管理、技术、标准法规等
+
+💡 提高通过率的建议：
+① 认真参加培训，不要缺课
+② 培训后及时复习，趁热打铁
+③ 多做模拟题，我们题库有练习功能
+④ 重点关注课上老师划的重点
+
+就算第一次没通过也没关系，可以免费参加下一期培训和考试。`
+};
+
+// Fuzzy match
+function findAnswer(question) {
+  const q = question.toLowerCase();
+
+  // Exact match
+  if (QA[question]) return QA[question];
+
+  // Keyword match
+  const keywords = {
+    "报名": "CISP怎么报名",
+    "怎么报": "CISP怎么报名",
+    "流程": "CISP怎么报名",
+    "城市": "考试在哪些城市可以考",
+    "考点": "考试在哪些城市可以考",
+    "在哪考": "考试在哪些城市可以考",
+    "有效期": "CISP证书有效期多久",
+    "到期": "CISP证书有效期多久",
+    "续证": "CISP证书有效期多久",
+    "几年": "CISP证书有效期多久",
+    "线上": "培训是线上还是线下",
+    "线下": "培训是线上还是线下",
+    "面授": "培训是线上还是线下",
+    "直播": "培训是线上还是线下",
+    "区别": "CISP和CISAW有什么区别",
+    "不同": "CISP和CISAW有什么区别",
+    "cisaw": "CISP和CISAW有什么区别",
+    "选哪个": "CISP和CISAW有什么区别",
+    "通过率": "考试通过率多少",
+    "难不难": "考试通过率多少",
+    "难度": "考试通过率多少",
+    "考什么": "考试通过率多少",
+    "题型": "考试通过率多少",
+  };
+
+  for (const [key, answerKey] of Object.entries(keywords)) {
+    if (q.includes(key)) return QA[answerKey];
+  }
+
+  return null;
+}
+
+const fallbackAnswer = `这个问题我暂时还不太确定，建议您直接咨询我们的培训老师，他们会给您更准确的答复。
+
+📞 您可以联系您的专属培训顾问，或者在培训群里@老师咨询。
+
+（这是 Demo 演示版本，正式版本接入了大语言模型，可以回答更多问题哦~）`;
+
+let isTyping = false;
+
+function ask(question) {
+  document.getElementById('input').value = question;
+  send();
+}
+
+function send() {
+  if (isTyping) return;
+
+  const input = document.getElementById('input');
+  const question = input.value.trim();
+  if (!question) return;
+
+  input.value = '';
+
+  // Remove welcome
+  const welcome = document.querySelector('.welcome');
+  if (welcome) welcome.remove();
+
+  // Add user message
+  addMessage(question, 'user');
+
+  // Find answer
+  const answer = findAnswer(question) || fallbackAnswer;
+
+  // Show typing indicator
+  isTyping = true;
+  document.getElementById('sendBtn').disabled = true;
+  const typingEl = addTyping();
+
+  // Simulate typing delay
+  const delay = 800 + Math.random() * 1200;
+  setTimeout(() => {
+    typingEl.remove();
+    typeMessage(answer, 'bot');
+  }, delay);
+}
+
+function addMessage(text, type) {
+  const chat = document.getElementById('chatArea');
+  const msg = document.createElement('div');
+  msg.className = `message ${type}`;
+  msg.innerHTML = `
+    <div class="avatar">${type === 'bot' ? '🤖' : '😊'}</div>
+    <div class="bubble">${text}</div>
+  `;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+  return msg;
+}
+
+function addTyping() {
+  const chat = document.getElementById('chatArea');
+  const msg = document.createElement('div');
+  msg.className = 'message bot';
+  msg.innerHTML = `
+    <div class="avatar">🤖</div>
+    <div class="bubble">
+      <div class="typing-indicator">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  `;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+  return msg;
+}
+
+function typeMessage(text, type) {
+  const chat = document.getElementById('chatArea');
+  const msg = document.createElement('div');
+  msg.className = `message ${type}`;
+  msg.innerHTML = `
+    <div class="avatar">${type === 'bot' ? '🤖' : '😊'}</div>
+    <div class="bubble"></div>
+  `;
+  chat.appendChild(msg);
+
+  const bubble = msg.querySelector('.bubble');
+  let i = 0;
+  const speed = 15; // ms per character
+
+  function typeChar() {
+    if (i < text.length) {
+      // Handle emoji sequences and special chars
+      bubble.textContent = text.substring(0, i + 1);
+      i++;
+      chat.scrollTop = chat.scrollHeight;
+      setTimeout(typeChar, speed);
+    } else {
+      // Done typing
+      isTyping = false;
+      document.getElementById('sendBtn').disabled = false;
+    }
+  }
+
+  typeChar();
+}
+</script>
+
+</body>
+</html>

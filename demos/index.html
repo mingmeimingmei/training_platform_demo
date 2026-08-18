@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>可交互演示 · 陈美璇 — 培训运营 / 数字化</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #1a5276;
+    --primary-light: #eaf2f8;
+    --text: #2d2d2d;
+    --gray: #64748b;
+    --border: #e2e8f0;
+  }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .demo-banner {
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    color: #92400e;
+    text-align: center;
+    padding: 6px 16px;
+    font-size: 12.5px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a5276 0%, #2563eb 100%);
+    color: #fff;
+    padding: 40px 24px 34px;
+    text-align: center;
+  }
+  header h1 { font-size: 26px; margin-bottom: 6px; }
+  header p { opacity: .9; font-size: 13.5px; margin-bottom: 4px; }
+  header .stats {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  header .stat { text-align: center; }
+  header .stat b { display: block; font-size: 20px; }
+  header .stat span { font-size: 12px; opacity: .8; }
+  header .back-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: #fff;
+    opacity: .85;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 3px 14px;
+    border-radius: 14px;
+  }
+  header .back-link:hover { opacity: 1; }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+  }
+
+  .hint {
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+  .hint b { color: var(--primary); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(26,82,118,.14);
+    border-color: #bcd6ea;
+  }
+  .card .thumb {
+    height: 168px;
+    background: var(--primary-light);
+    position: relative;
+    overflow: hidden;
+  }
+  .card .thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  .card .badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  }
+  .card .body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+  .card h3 { font-size: 16px; color: var(--primary); margin-bottom: 6px; }
+  .card .desc { font-size: 13px; color: var(--gray); margin-bottom: 12px; flex: 1; }
+  .card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card .tag {
+    font-size: 11.5px;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .card .enter {
+    color: #2563eb;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .card .enter .arrow { transition: transform .15s; }
+  .card:hover .enter .arrow { transform: translateX(4px); }
+
+  footer {
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+    padding: 26px;
+    border-top: 1px solid var(--border);
+    line-height: 2;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><b>演示环境</b> · 所有数据均为虚构，仅用于展示功能 · 全部为纯前端实现，双击即可运行</div>
+
+<header>
+  <h1>可交互项目演示</h1>
+  <p>以下系统均可直接点开操作 —— 不是截图，是能玩的 Demo</p>
+  <p style="font-size:12.5px; opacity:.75">陈美璇 · 培训运营 / 数字化 · 7年+ 网络安全认证培训全流程</p>
+  <div class="stats">
+    <div class="stat"><b>3,000人</b><span>累计培训交付</span></div>
+    <div class="stat"><b>9,000+</b><span>学员数据体系</span></div>
+    <div class="stat"><b>6倍</b><span>学员处理提效</span></div>
+    <div class="stat"><b>2年+</b><span>平台稳定运营</span></div>
+  </div>
+  <a class="back-link" href="../index.html">← 返回项目案例集</a>
+</header>
+
+<div class="container">
+  <div class="hint">💡 建议<b>从左到右</b>体验：每个 Demo 都设计了可操作的交互点，<b>点起来玩</b>，hover 也有惊喜</div>
+
+  <div class="grid">
+
+    <a class="card" href="cert_alert_demo.html">
+      <div class="thumb">
+        <img src="../screenshots/09_cert_dashboard.png" alt="证书到期预警系统">
+        <span class="badge">6倍提效</span>
+      </div>
+      <div class="body">
+        <h3>证书到期预警系统</h3>
+        <div class="desc">90/60/30 天分级预警 + 可视化仪表盘 + 投标资质校验。试试「时间快进」，看证书如何逐级升级预警；支持导出 Excel 预警清单。</div>
+        <div class="tags">
+          <span class="tag">分级预警</span><span class="tag">仪表盘</span><span class="tag">一键导出</span><span class="tag">时间模拟</span>
+        </div>
+        <span class="enter">进入演示 <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="notification_demo.html">
+      <div class="thumb">
+        <img src="../screenshots/07_notifications.png" alt="开班通知函批量生成">
+        <span class="badge">16小时→3分钟</span>
+      </div>
+      <div class="body">
+        <h3>开班通知函批量生成</h3>
+        <div class="desc">8 种培训类型模板，参数化一键批量生成 Word 文档。跟随分步演示，看 32 份通知函如何从 16 小时压缩到 3 分钟。</div>
+        <div class="tags">
+          <span class="tag">批量生成</span><span class="tag">模板参数化</span><span class="tag">Word 导出</span><span class="tag">320倍提效</span>
+        </div>
+        <span class="enter">进入演示 <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="ai_assistant_demo.html">
+      <div class="thumb">
+        <img src="../screenshots/08_ai_assistant.png" alt="AI 培训助手">
+        <span class="badge">24/7 应答</span>
+      </div>
+      <div class="body">
+        <h3>AI 培训助手</h3>
+        <div class="desc">知识库 + 大模型混合问答，以培训讲师语气自动应答学员咨询。7 大分类知识库，运营人员可自主维护，无需技术背景。</div>
+        <div class="tags">
+          <span class="tag">大模型集成</span><span class="tag">知识库问答</span><span class="tag">智能降级</span>
+        </div>
+        <span class="enter">进入演示 <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <a class="card" href="https://mingmeimingmei.github.io/query-system-demo/" target="_blank">
+      <div class="thumb">
+        <img src="../screenshots/10_query_system.png" alt="合同实施情况查询系统">
+        <span class="badge">查询5秒出</span>
+      </div>
+      <div class="body">
+        <h3>合同实施查询系统 <span style="font-size:12px;color:var(--gray)">（已上线）</span></h3>
+        <div class="desc">销售查询合同实施进度：合同号 / 学员姓名 / 销售姓名三重检索，5-10 分钟手工查表 → 5 秒。这是已部署在线上的完整系统。</div>
+        <div class="tags">
+          <span class="tag">零部署</span><span class="tag">纯前端</span><span class="tag">移动端适配</span><span class="tag">真实上线</span>
+        </div>
+        <span class="enter">在线访问 <span class="arrow">↗</span></span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  以上演示系统均为独立开发的运营工具演示版，正式版已在企业实际运营中使用<br>
+  技术栈：Python / Flask / Streamlit / 原生 JavaScript · 全部单文件实现，无外部依赖
+</footer>
+
+</body>
+</html>

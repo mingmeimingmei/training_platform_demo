@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>证书到期预警系统 · 在线演示</title>
+<style>
+  :root {
+    --primary: #1a5276;
+    --primary-light: #eaf2f8;
+    --red: #ef4444;
+    --orange: #f59e0b;
+    --yellow: #eab308;
+    --green: #10b981;
+    --gray: #64748b;
+    --text: #2d2d2d;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ===== 顶部演示标识 ===== */
+  .demo-banner {
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    color: #92400e;
+    text-align: center;
+    padding: 6px 16px;
+    font-size: 12.5px;
+  }
+  .demo-banner b { font-weight: 600; }
+
+  header {
+    background: linear-gradient(135deg, #1a5276 0%, #2563eb 100%);
+    color: #fff;
+    padding: 28px 24px 22px;
+  }
+  .header-inner { max-width: 1200px; margin: 0 auto; }
+  header h1 { font-size: 24px; margin-bottom: 4px; }
+  header p { opacity: .9; font-size: 13.5px; }
+  header .back-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #fff;
+    opacity: .85;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,.4);
+    padding: 3px 12px;
+    border-radius: 14px;
+    transition: opacity .2s;
+  }
+  header .back-link:hover { opacity: 1; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px 24px 40px; }
+
+  /* ===== KPI 卡片 ===== */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-top: 3px solid var(--primary);
+  }
+  .kpi .val { font-size: 26px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .kpi .lbl { font-size: 12px; color: var(--gray); }
+  .kpi.red .val { color: var(--red); } .kpi.red { border-top-color: var(--red); }
+  .kpi.orange .val { color: var(--orange); } .kpi.orange { border-top-color: var(--orange); }
+  .kpi.yellow .val { color: #ca8a04; } .kpi.yellow { border-top-color: var(--yellow); }
+  .kpi.green .val { color: var(--green); } .kpi.green { border-top-color: var(--green); }
+
+  /* ===== 时间模拟条 ===== */
+  .time-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .time-bar .now {
+    font-size: 13px;
+    color: var(--gray);
+  }
+  .time-bar .now b { color: var(--primary); font-size: 15px; }
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #154360; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-ghost { background: #fff; color: var(--gray); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--primary); border-color: var(--primary); }
+  .time-bar .tip { font-size: 12px; color: var(--gray); margin-left: auto; }
+
+  /* ===== 图表区 ===== */
+  .charts {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 800px) { .charts { grid-template-columns: 1fr; } }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card h3 { font-size: 14.5px; color: var(--primary); margin-bottom: 4px; }
+  .card .sub { font-size: 12px; color: var(--gray); margin-bottom: 14px; }
+
+  .bar-chart svg { width: 100%; height: auto; display: block; }
+  .bar-item { cursor: default; }
+  .bar-item rect { transition: opacity .15s; }
+  .bar-item:hover rect { opacity: .75; }
+
+  .donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .donut {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .donut::after {
+    content: attr(data-total);
+    position: absolute;
+    inset: 28px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    flex-direction: column;
+  }
+  .legend { font-size: 12.5px; }
+  .legend div { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .legend .dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+  .legend b { color: var(--text); }
+
+  /* ===== 筛选器 ===== */
+  .filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .filters select {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .filters select:focus { outline: 2px solid var(--primary-light); }
+  .filters .result-count { font-size: 12.5px; color: var(--gray); margin-left: auto; }
+
+  /* ===== 表格 ===== */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 9px 12px;
+    background: #f4f6f7;
+    color: var(--primary);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-light);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  th:hover { background: #eaf2f8; }
+  td { padding: 9px 12px; border-bottom: 1px solid #ecf0f1; }
+  tbody tr { cursor: pointer; transition: background .12s; }
+  tbody tr:hover { background: #f8fafc; }
+  .level-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .lv-expired { background: #64748b; }
+  .lv-red { background: var(--red); }
+  .lv-orange { background: var(--orange); }
+  .lv-yellow { background: var(--yellow); color: #78350f; }
+  .lv-green { background: var(--green); }
+  .days-left { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .d-red { color: var(--red); }
+  .d-orange { color: var(--orange); }
+  .d-expired { color: var(--gray); text-decoration: line-through; }
+
+  /* ===== 模态框 ===== */
+  .modal-mask {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 100%;
+    padding: 24px;
+    position: relative;
+  }
+  .modal .close {
+    position: absolute;
+    top: 12px; right: 16px;
+    border: none;
+    background: none;
+    font-size: 20px;
+    color: var(--gray);
+    cursor: pointer;
+  }
+  .modal h4 { color: var(--primary); font-size: 17px; margin-bottom: 12px; }
+  .modal .row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #ecf0f1; font-size: 13px; }
+  .modal .row span:first-child { color: var(--gray); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .modal-actions .btn { flex: 1; padding: 9px; }
+
+  /* ===== Toast ===== */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 22px;
+    font-size: 13.5px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    opacity: 0;
+    transition: all .3s;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  footer {
+    text-align: center;
+    color: var(--gray);
+    font-size: 12px;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><b>演示环境</b> · 本页所有数据均为虚构，仅用于展示系统功能 · 单文件纯前端实现，数据存储于浏览器本地</div>
+
+<header>
+  <div class="header-inner">
+    <h1>证书到期预警系统</h1>
+    <p>90 / 60 / 30 天分级预警 · 可视化仪表盘 · 投标资质校验 · 一键导出</p>
+    <a class="back-link" href="../index.html">← 返回项目案例集</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- KPI -->
+  <div class="kpis">
+    <div class="kpi"><div class="val" id="k-total">0</div><div class="lbl">证书总数</div></div>
+    <div class="kpi red"><div class="val" id="k-red">0</div><div class="lbl">30 天内到期</div></div>
+    <div class="kpi orange"><div class="val" id="k-orange">0</div><div class="lbl">60 天内到期</div></div>
+    <div class="kpi yellow"><div class="val" id="k-yellow">0</div><div class="lbl">90 天内到期</div></div>
+    <div class="kpi green"><div class="val" id="k-valid">0</div><div class="lbl">状态正常</div></div>
+    <div class="kpi" style="border-top-color:#64748b"><div class="val" id="k-expired" style="color:#64748b">0</div><div class="lbl">已过期</div></div>
+  </div>
+
+  <!-- 时间模拟 -->
+  <div class="time-bar">
+    <span class="now">系统日期：<b id="today-label"></b></span>
+    <button class="btn btn-primary" onclick="fastForward()">▶ 时间快进 15 天</button>
+    <button class="btn btn-ghost" onclick="resetTime()">重置到真实日期</button>
+    <span class="tip">点「时间快进」模拟时间流逝，观察预警等级实时变化</span>
+  </div>
+
+  <!-- 图表 -->
+  <div class="charts">
+    <div class="card bar-chart">
+      <h3>未来 12 个月到期趋势</h3>
+      <div class="sub">窗口随系统日期自动滚动</div>
+      <div id="trend-chart"></div>
+    </div>
+    <div class="card">
+      <h3>证书类型分布</h3>
+      <div class="sub">按持有证书类型统计</div>
+      <div class="donut-wrap">
+        <div class="donut" id="donut"></div>
+        <div class="legend" id="donut-legend"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 筛选 + 列表 -->
+  <div class="card">
+    <div class="filters">
+      <select id="f-type" onchange="renderTable()">
+        <option value="">全部类型</option>
+      </select>
+      <select id="f-dept" onchange="renderTable()">
+        <option value="">全部部门</option>
+      </select>
+      <select id="f-level" onchange="renderTable()">
+        <option value="">全部状态</option>
+        <option value="expired">已过期</option>
+        <option value="red">🔴 30天内</option>
+        <option value="orange">🟠 60天内</option>
+        <option value="yellow">🟡 90天内</option>
+        <option value="green">正常</option>
+      </select>
+      <button class="btn btn-outline" onclick="exportCSV()">⬇ 导出当前预警 (CSV)</button>
+      <span class="result-count" id="result-count"></span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th data-sort="name">持有人</th>
+          <th data-sort="type">证书类型</th>
+          <th data-sort="dept">部门</th>
+          <th data-sort="expiry">到期日期 ⇅</th>
+          <th>剩余天数</th>
+          <th>预警等级</th>
+          <th data-sort="certNo">证书编号</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div style="text-align:center;color:var(--gray);font-size:12px;padding:8px" id="table-more"></div>
+  </div>
+</div>
+
+<!-- 模态框 -->
+<div class="modal-mask" id="modal-mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="close" onclick="closeModal()">×</button>
+    <h4 id="m-name"></h4>
+    <div id="m-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="sendRemind()">发送续证提醒</button>
+      <button class="btn btn-outline" onclick="renewCert()">登记已续证 (+3年)</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>陈美璇 · 培训运营 / 数字化 · 本系统为在线演示版，正式版已在企业内网实际运营</footer>
+
+<script>
+/* ================= 数据生成（全部虚构） ================= */
+const TYPES = ['CISP', 'CISP-PTE', 'CISAW', 'PMP', '软考高级'];
+const DEPTS = ['综合部', '技术一部', '技术二部', '交付部', '市场部'];
+const SURNAMES = ['张','李','王','刘','陈','杨','赵','黄','周','吴','徐','孙','胡','朱','高','林','何','郭','马','罗'];
+const GIVEN = ['伟','芳','娜','敏','静','磊','军','洋','勇','艳','杰','娟','涛','明','超','秀英','霞','平','刚','桂英'];
+
+// 固定伪随机（保证每次打开数据一致）
+let seed = 20260818;
+function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+const DATA = [];
+for (let i = 0; i < 86; i++) {
+  const offsetDays = Math.floor(rnd() * 430) - 60;  // -60 ~ +370 天
+  const d = new Date(); d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + offsetDays);
+  const issue = new Date(d); issue.setFullYear(issue.getFullYear() - 3);
+  DATA.push({
+    name: SURNAMES[Math.floor(rnd()*SURNAMES.length)] + GIVEN[Math.floor(rnd()*GIVEN.length)],
+    type: TYPES[Math.floor(rnd()*TYPES.length)],
+    dept: DEPTS[Math.floor(rnd()*DEPTS.length)],
+    certNo: 'NO.' + (10000 + Math.floor(rnd()*89999)),
+    issueDate: fmt(issue),
+    expiry: d,
+    renewed: false
+  });
+}
+
+function fmt(d) { return d.toISOString().slice(0,10); }
+
+/* ================= 状态计算 ================= */
+let simDate = new Date(); simDate.setHours(0,0,0,0);
+let offset = 0;
+let sortKey = 'expiry', sortAsc = true;
+let currentCert = null;
+
+function daysLeft(c) { return Math.ceil((c.expiry - simDate) / 86400000); }
+function level(c) {
+  const d = daysLeft(c);
+  if (d < 0) return 'expired';
+  if (d <= 30) return 'red';
+  if (d <= 60) return 'orange';
+  if (d <= 90) return 'yellow';
+  return 'green';
+}
+const LV_TXT = { expired:'已过期', red:'紧急', orange:'催办', yellow:'提醒', green:'正常' };
+
+/* ================= 渲染 ================= */
+function render() {
+  document.getElementById('today-label').textContent = fmt(simDate) + (offset ? '（模拟）' : '');
+  const counts = { red:0, orange:0, yellow:0, green:0, expired:0 };
+  DATA.forEach(c => counts[level(c)]++);
+  animate('k-total', DATA.length);
+  animate('k-red', counts.red);
+  animate('k-orange', counts.orange);
+  animate('k-yellow', counts.yellow);
+  animate('k-green', counts.green);
+  animate('k-expired', counts.expired);
+  renderTrend();
+  renderDonut();
+  renderTable();
+}
+
+function animate(id, target) {
+  const el = document.getElementById(id);
+  const start = parseInt(el.textContent) || 0;
+  const t0 = performance.now();
+  function step(t) {
+    const p = Math.min((t - t0) / 400, 1);
+    el.textContent = Math.round(start + (target - start) * p);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* --- 趋势柱状图（手写 SVG，零依赖） --- */
+function renderTrend() {
+  const months = [];
+  const cur = new Date(simDate); cur.setDate(1);
+  for (let i = 0; i < 12; i++) {
+    const m = new Date(cur); m.setMonth(m.getMonth() + i);
+    months.push({ key: m.getFullYear() + '-' + String(m.getMonth()+1).padStart(2,'0'),
+                  label: (m.getMonth()+1) + '月', count: 0 });
+  }
+  DATA.forEach(c => {
+    const k = c.expiry.getFullYear() + '-' + String(c.expiry.getMonth()+1).padStart(2,'0');
+    const m = months.find(x => x.key === k);
+    if (m) m.count++;
+  });
+  const max = Math.max(...months.map(m => m.count), 1);
+  const W = 100, H = 42;
+  const bw = W / months.length;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  months.forEach((m, i) => {
+    const h = (m.count / max) * (H - 10);
+    const x = i * bw + bw * 0.22;
+    const fill = i < 3 ? '#ef4444' : i < 6 ? '#f59e0b' : '#2563eb';
+    svg += `<g class="bar-item"><title>${m.key}：到期 ${m.count} 本</title>
+      <rect x="${x}" y="${H - 8 - h}" width="${bw * 0.56}" height="${Math.max(h, .5)}" rx="0.6" fill="${fill}" opacity="0.85"/>
+      ${m.count ? `<text x="${x + bw*0.28}" y="${H - 10 - h}" font-size="3" text-anchor="middle" fill="#64748b">${m.count}</text>` : ''}
+      <text x="${x + bw*0.28}" y="${H - 2.5}" font-size="3.2" text-anchor="middle" fill="#94a3b8">${m.label}</text></g>`;
+  });
+  svg += '</svg>';
+  document.getElementById('trend-chart').innerHTML = svg;
+}
+
+/* --- 类型分布甜甜圈（conic-gradient） --- */
+const TYPE_COLORS = { 'CISP':'#1a5276', 'CISP-PTE':'#2563eb', 'CISAW':'#0ea5e9', 'PMP':'#f59e0b', '软考高级':'#10b981' };
+function renderDonut() {
+  const counts = {};
+  TYPES.forEach(t => counts[t] = 0);
+  DATA.forEach(c => counts[c.type]++);
+  let acc = 0; const segs = [];
+  TYPES.forEach(t => {
+    const pct = counts[t] / DATA.length;
+    segs.push({ t, from: acc, to: acc + pct, n: counts[t] });
+    acc += pct;
+  });
+  const grad = segs.map(s => `${TYPE_COLORS[s.t]} ${s.from*100}% ${s.to*100}%`).join(', ');
+  const donut = document.getElementById('donut');
+  donut.style.background = `conic-gradient(${grad})`;
+  donut.dataset.total = DATA.length + '本';
+  document.getElementById('donut-legend').innerHTML = segs.map(s =>
+    `<div><span class="dot" style="background:${TYPE_COLORS[s.t]}"></span>${s.t}　<b>${s.n}</b> 本</div>`
+  ).join('');
+}
+
+/* --- 列表 --- */
+function filtered() {
+  const ft = document.getElementById('f-type').value;
+  const fd = document.getElementById('f-dept').value;
+  const fl = document.getElementById('f-level').value;
+  return DATA.filter(c =>
+    (!ft || c.type === ft) && (!fd || c.dept === fd) && (!fl || level(c) === fl)
+  );
+}
+function renderTable() {
+  const rows = filtered().sort((a, b) => {
+    const va = sortKey === 'expiry' ? a.expiry : String(a[sortKey]);
+    const vb = sortKey === 'expiry' ? b.expiry : String(b[sortKey]);
+    return (va < vb ? -1 : va > vb ? 1 : 0) * (sortAsc ? 1 : -1);
+  });
+  document.getElementById('result-count').textContent = `${rows.length} 条记录`;
+  const show = rows.slice(0, 25);
+  document.getElementById('tbody').innerHTML = show.map((c, i) => {
+    const lv = level(c), d = daysLeft(c);
+    const dTxt = d < 0 ? `<span class="days-left d-expired">${Math.abs(d)} 天前</span>` :
+                 `<span class="days-left ${lv==='red'?'d-red':lv==='orange'?'d-orange':''}">${d} 天</span>`;
+    return `<tr onclick="openModal(${DATA.indexOf(c)})">
+      <td>${c.name}</td><td>${c.type}</td><td>${c.dept}</td>
+      <td style="font-variant-numeric:tabular-nums">${fmt(c.expiry)}</td>
+      <td>${dTxt}</td>
+      <td><span class="level-tag lv-${lv}">${LV_TXT[lv]}</span></td>
+      <td style="color:var(--gray)">${c.certNo}</td></tr>`;
+  }).join('');
+  document.getElementById('table-more').textContent = rows.length > 25 ? `仅显示前 25 条，共 ${rows.length} 条，可导出查看全部` : '';
+}
+
+/* ================= 交互 ================= */
+function fastForward() { offset += 15; simDate.setDate(simDate.getDate() + 15); render(); }
+function resetTime() { simDate = new Date(); simDate.setHours(0,0,0,0); offset = 0; render(); }
+
+document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => {
+  const k = th.dataset.sort;
+  sortAsc = sortKey === k ? !sortAsc : true;
+  sortKey = k; renderTable();
+});
+
+function openModal(i) {
+  currentCert = DATA[i];
+  const c = currentCert, lv = level(c);
+  document.getElementById('m-name').textContent = `${c.name} · ${c.type}`;
+  document.getElementById('m-body').innerHTML = `
+    <div class="row"><span>所属部门</span><span>${c.dept}</span></div>
+    <div class="row"><span>证书编号</span><span>${c.certNo}</span></div>
+    <div class="row"><span>发证日期</span><span>${c.issueDate}</span></div>
+    <div class="row"><span>到期日期</span><span>${fmt(c.expiry)}</span></div>
+    <div class="row"><span>剩余天数</span><span>${daysLeft(c)} 天</span></div>
+    <div class="row"><span>预警等级</span><span class="level-tag lv-${lv}">${LV_TXT[lv]}</span></div>`;
+  document.getElementById('modal-mask').classList.add('show');
+}
+function closeModal() { document.getElementById('modal-mask').classList.remove('show'); }
+
+function sendRemind() {
+  toast(`已向 ${currentCert.name}（${currentCert.dept}）发送续证提醒`);
+}
+function renewCert() {
+  currentCert.expiry = new Date(currentCert.expiry);
+  currentCert.expiry.setFullYear(currentCert.expiry.getFullYear() + 3);
+  currentCert.renewed = true;
+  closeModal(); render();
+  toast(`${currentCert.name} 的证书已续期 3 年，恢复「正常」状态`);
+}
+
+function exportCSV() {
+  const rows = filtered().filter(c => level(c) !== 'green');
+  const csv = '\uFEFF持有人,证书类型,部门,证书编号,到期日期,剩余天数,预警等级\n' +
+    rows.map(c => `${c.name},${c.type},${c.dept},${c.certNo},${fmt(c.expiry)},${daysLeft(c)}天,${LV_TXT[level(c)]}`).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `证书预警清单_${fmt(simDate)}.csv`;
+  a.click();
+  toast(`已导出 ${rows.length} 条预警记录（Excel 可直接打开）`);
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ================= 初始化 ================= */
+(function init() {
+  const ft = document.getElementById('f-type');
+  TYPES.forEach(t => ft.add(new Option(t + ' 证书', t)));
+  const fd = document.getElementById('f-dept');
+  DEPTS.forEach(d => fd.add(new Option(d, d)));
+  render();
+})();
+</script>
+</body>
+</html>
