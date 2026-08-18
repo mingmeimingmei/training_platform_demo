@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>培训日历系统 · 在线演示</title>
+<style>
+  :root {
+    --primary: #1a5276;
+    --primary-light: #eaf2f8;
+    --text: #2d2d2d;
+    --gray: #64748b;
+    --border: #e2e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .demo-banner {
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    color: #92400e;
+    text-align: center;
+    padding: 6px 16px;
+    font-size: 12.5px;
+  }
+  .demo-banner b { font-weight: 600; }
+  .demo-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 12.5px;
+  }
+  .demo-nav a { color: var(--gray); text-decoration: none; margin: 0 7px; white-space: nowrap; }
+  .demo-nav a:hover { color: var(--primary); }
+  .demo-nav a.current { color: #fff; background: var(--primary); padding: 2px 10px; border-radius: 12px; }
+
+  header {
+    background: linear-gradient(135deg, #1a5276 0%, #2563eb 100%);
+    color: #fff;
+    padding: 26px 24px 22px;
+    text-align: center;
+  }
+  header h1 { font-size: 22px; margin-bottom: 4px; }
+  header p { opacity: .9; font-size: 13px; }
+  header .back-link {
+    display: inline-block; margin-top: 10px; font-size: 12.5px; color: #fff; opacity: .85;
+    text-decoration: none; border: 1px solid rgba(255,255,255,.4); padding: 3px 14px; border-radius: 14px;
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 18px 16px 40px; }
+
+  .legend-bar {
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    font-size: 12.5px; color: var(--gray); margin-bottom: 14px;
+  }
+  .legend-bar span i {
+    display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px;
+  }
+
+  .month-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 16px; margin-bottom: 14px;
+  }
+  .month-bar .title { font-size: 17px; font-weight: 700; color: var(--primary); }
+  .month-bar .stats { font-size: 12.5px; color: var(--gray); }
+  .nav-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--primary);
+    width: 34px; height: 34px; border-radius: 8px; font-size: 16px; cursor: pointer;
+  }
+  .nav-btn:hover { background: var(--primary-light); }
+
+  .calendar {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .cal-head, .cal-row { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cal-head > div {
+    padding: 8px 4px; text-align: center; font-size: 12.5px; font-weight: 600;
+    color: var(--primary); background: #f4f6f7; border-bottom: 2px solid var(--primary-light);
+  }
+  .cal-cell {
+    min-height: 92px; border-top: 1px solid #eef2f4; border-left: 1px solid #eef2f4;
+    padding: 4px 4px 5px; cursor: pointer; position: relative;
+  }
+  .cal-cell:nth-child(7n+1) { border-left: none; }
+  .cal-cell.other { background: #fafbfc; }
+  .cal-cell .dnum { font-size: 12px; color: var(--gray); text-align: right; padding-right: 3px; }
+  .cal-cell.today .dnum {
+    color: #fff; background: var(--primary); width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; float: right;
+  }
+  .course-chip {
+    display: block; font-size: 10.5px; line-height: 1.35; color: #fff;
+    border-radius: 4px; padding: 1.5px 5px; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .course-chip:hover { filter: brightness(1.12); }
+  .more-chip { font-size: 10px; color: var(--gray); text-align: center; display: block; margin-top: 2px; }
+
+  @media (max-width: 640px) {
+    .cal-cell { min-height: 64px; }
+    .course-chip { font-size: 9px; padding: 1px 3px; }
+  }
+
+  .hint { text-align: center; font-size: 12.5px; color: var(--gray); margin-top: 12px; }
+  .hint b { color: var(--primary); }
+
+  /* 模态框 */
+  .modal-mask {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4);
+    z-index: 10; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal { background: #fff; border-radius: 12px; max-width: 400px; width: 100%; padding: 24px; position: relative; }
+  .modal .close {
+    position: absolute; top: 10px; right: 14px; border: none; background: none;
+    font-size: 20px; color: var(--gray); cursor: pointer;
+  }
+  .modal h4 { color: var(--primary); font-size: 17px; margin-bottom: 12px; }
+  .modal .row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed #ecf0f1; font-size: 13px; }
+  .modal .row span:first-child { color: var(--gray); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .btn {
+    border: none; border-radius: 6px; padding: 9px 16px; font-size: 13px;
+    cursor: pointer; font-family: inherit; flex: 1;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #154360; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+
+  .toast {
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--primary); color: #fff; padding: 10px 22px; border-radius: 22px;
+    font-size: 13.5px; box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    opacity: 0; transition: all .3s; z-index: 20; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  footer {
+    text-align: center; color: var(--gray); font-size: 12px;
+    padding: 24px; border-top: 1px solid var(--border); margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><b>演示环境</b> · 课程数据均为虚构，仅用于展示功能 · 正式版支持 Excel 开班计划一键导入</div>
+
+<div class="demo-nav">
+  <a href="index.html">🏠 演示大厅</a> |
+  <a href="cert_alert_demo.html">证书预警</a> |
+  <a href="calendar_demo.html" class="current">培训日历</a> |
+  <a href="notification_demo.html">开班函生成</a> |
+  <a href="ai_assistant_demo.html">AI 助手</a> |
+  <a href="https://mingmeimingmei.github.io/query-system-demo/" target="_blank">合同查询 ↗</a>
+</div>
+
+<header>
+  <h1>培训日历系统</h1>
+  <p>月度开班可视化 · 课程色块标签 · 手机日历一键导出（.ics）</p>
+  <a class="back-link" href="../index.html">← 返回项目案例集</a>
+</header>
+
+<div class="container">
+
+  <div class="legend-bar" id="legend"></div>
+
+  <div class="month-bar">
+    <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+    <div>
+      <div class="title" id="month-title"></div>
+      <div class="stats" id="month-stats"></div>
+    </div>
+    <button class="nav-btn" onclick="changeMonth(1)">›</button>
+  </div>
+
+  <div class="calendar">
+    <div class="cal-head">
+      <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div style="color:#c0392b">六</div><div style="color:#c0392b">日</div>
+    </div>
+    <div id="cal-body"></div>
+  </div>
+
+  <div class="hint">💡 点击任意课程色块查看详情，并可将该课程<b>一键添加到手机日历</b>（真实 .ics 文件下载）</div>
+</div>
+
+<div class="modal-mask" id="modal-mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="close" onclick="closeModal()">×</button>
+    <h4 id="m-title"></h4>
+    <div id="m-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="exportICS()">📅 添加到手机日历</button>
+      <button class="btn btn-outline" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>陈美璇 · 培训运营 / 数字化 · 正式版每月用于公众号推广与内部排课，替代手动海报制作</footer>
+
+<script>
+/* ================= 虚构课程数据（固定种子，每次打开一致） ================= */
+const CATS = [
+  { name: 'CISP 认证',    color: '#1a5276' },
+  { name: 'CISP-PTE',     color: '#2563eb' },
+  { name: 'CISAW',        color: '#0ea5e9' },
+  { name: '安全意识培训', color: '#10b981' },
+  { name: '定制内训',     color: '#f59e0b' }
+];
+const CITIES = ['杭州', '北京', '上海', '深圳', '成都', '武汉', '南京', '西安'];
+const DUR = { 'CISP 认证': 5, 'CISP-PTE': 5, 'CISAW': 4, '安全意识培训': 1, '定制内训': 2 };
+
+let seed = 20260901;
+function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+// 生成 2026-08 ~ 2027-01 六个月课程
+const COURSES = [];
+for (let mi = 0; mi < 6; mi++) {
+  const base = new Date(2026, 7 + mi, 1);
+  const daysInMonth = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+  const n = 9 + Math.floor(rnd() * 8);           // 每月 9~16 门
+  for (let i = 0; i < n; i++) {
+    let day = 1 + Math.floor(rnd() * daysInMonth);
+    const dow = new Date(base.getFullYear(), base.getMonth(), day).getDay();
+    if (dow === 0) day = Math.min(day + 1, daysInMonth);      // 避开周日
+    if (dow === 6) day = Math.max(day - 1, 1);                // 避开周六
+    const cat = CATS[Math.floor(rnd() * CATS.length)];
+    const city = CITIES[Math.floor(rnd() * CITIES.length)];
+    const dur = DUR[cat.name];
+    const start = new Date(base.getFullYear(), base.getMonth(), day);
+    const end = new Date(start); end.setDate(end.getDate() + dur - 1);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const status = start > today ? '报名中' : '已结课';
+    COURSES.push({ cat, city, dur, start, end, status });
+  }
+}
+
+/* ================= 渲染 ================= */
+let viewYear, viewMonth;
+(function init() {
+  const now = new Date();
+  viewYear = now.getFullYear(); viewMonth = now.getMonth();
+  document.getElementById('legend').innerHTML = CATS.map(c =>
+    `<span><i style="background:${c.color}"></i>${c.name}</span>`).join('');
+  render();
+})();
+
+function monthCourses(y, m) {
+  return COURSES.filter(c => c.start.getFullYear() === y && c.start.getMonth() === m)
+                .sort((a, b) => a.start - b.start);
+}
+
+function render() {
+  document.getElementById('month-title').textContent = viewYear + ' 年 ' + (viewMonth + 1) + ' 月';
+  const list = monthCourses(viewYear, viewMonth);
+  const cities = {};
+  list.forEach(c => cities[c.city] = 1);
+  const open = list.filter(c => c.status === '报名中').length;
+  document.getElementById('month-stats').textContent =
+    `开班 ${list.length} 个 · 覆盖 ${Object.keys(cities).length} 个城市 · 报名中 ${open} 个`;
+
+  const first = new Date(viewYear, viewMonth, 1);
+  let lead = (first.getDay() + 6) % 7;   // 周一为第一列
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  let html = '<div class="cal-row">';
+  for (let i = 0; i < lead; i++) html += '<div class="cal-cell other"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(viewYear, viewMonth, d);
+    const dayCourses = COURSES.filter(c => c.start <= date && date <= c.end);
+    const isToday = date.getTime() === today.getTime();
+    const weekend = [0, 6].indexOf(date.getDay()) >= 0;
+    let chips = dayCourses.map((c, i) =>
+      `<span class="course-chip" style="background:${c.cat.color}" onclick="openModal(${COURSES.indexOf(c)},event)">
+        ${c.cat.name.replace(' 认证','').replace('培训','')}·${c.city}</span>`).join('');
+    let more = '';
+    if (dayCourses.length > 3) {
+      chips = dayCourses.slice(0, 2).map(c =>
+        `<span class="course-chip" style="background:${c.cat.color}" onclick="openModal(${COURSES.indexOf(c)},event)">
+          ${c.cat.name.replace(' 认证','').replace('培训','')}·${c.city}</span>`).join('');
+      more = `<span class="more-chip">还有 ${dayCourses.length - 2} 个…</span>`;
+    }
+    html += `<div class="cal-cell ${isToday ? 'today' : ''}" ${weekend ? 'style="background:#fdfbfb"' : ''}
+      onclick="dayInfo(${d})"><div class="dnum">${d}</div>${chips}${more}</div>`;
+  }
+  const tail = (7 - (lead + daysInMonth) % 7) % 7;
+  for (let i = 0; i < tail; i++) html += '<div class="cal-cell other"></div>';
+  html += '</div>';
+  document.getElementById('cal-body').innerHTML = html;
+}
+
+function changeMonth(delta) {
+  viewMonth += delta;
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+  render();
+}
+
+/* ================= 详情 & ics 导出 ================= */
+let currentCourse = null;
+function openModal(i, e) {
+  if (e) e.stopPropagation();
+  currentCourse = COURSES[i];
+  const c = currentCourse;
+  document.getElementById('m-title').textContent = `${c.cat.name} · ${c.city}班`;
+  document.getElementById('m-body').innerHTML = `
+    <div class="row"><span>课程类型</span><span>${c.cat.name}</span></div>
+    <div class="row"><span>举办城市</span><span>${c.city}</span></div>
+    <div class="row"><span>开课日期</span><span>${fmt(c.start)}</span></div>
+    <div class="row"><span>课程时长</span><span>${c.dur} 天（至 ${fmt(c.end)}）</span></div>
+    <div class="row"><span>当前状态</span><span style="color:${c.status === '报名中' ? '#10b981' : '#64748b'};font-weight:600">${c.status}</span></div>`;
+  document.getElementById('modal-mask').classList.add('show');
+}
+function dayInfo(d) {
+  const date = new Date(viewYear, viewMonth, d);
+  const list = COURSES.filter(c => c.start <= date && date <= c.end);
+  if (!list.length) return;
+  openModal(COURSES.indexOf(list[0]));
+}
+function closeModal() { document.getElementById('modal-mask').classList.remove('show'); }
+
+function fmt(d) {
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function exportICS() {
+  const c = currentCourse;
+  const endExclusive = new Date(c.end); endExclusive.setDate(endExclusive.getDate() + 1);
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Training Calendar Demo//CN',
+    'BEGIN:VEVENT',
+    'UID:' + Date.now() + '@training-calendar-demo',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+    'DTSTART;VALUE=DATE:' + fmt(c.start).replace(/-/g, ''),
+    'DTEND;VALUE=DATE:' + fmt(endExclusive).replace(/-/g, ''),
+    'SUMMARY:' + c.cat.name + ' · ' + c.city + '班（' + c.dur + '天）',
+    'LOCATION:' + c.city,
+    'DESCRIPTION:培训日历系统演示 · 数据虚构',
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = c.cat.name + '-' + c.city + '班.ics';
+  a.click();
+  toast('已生成 .ics 日历文件，打开即可添加到手机/Outlook 日历');
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>

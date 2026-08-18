@@ -426,6 +426,24 @@
     margin-top: 40px;
   }
 
+  /* Mobile */
+  @media (max-width: 640px) {
+    body { font-size: 13px; }
+    .page { padding: 24px 14px; }
+    .cover { padding: 48px 16px; min-height: auto; }
+    .cover h1 { font-size: 30px; }
+    .cover .subtitle { font-size: 15px; }
+    .cover .meta { font-size: 13px; }
+    .cover div[style*="margin-top:32px"] { flex-direction: column; align-items: center; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 14px; }
+    .screenshot-grid, .screenshot-grid.triple { grid-template-columns: 1fr; }
+    .project-header { flex-direction: column; gap: 10px; }
+    .project-header h2 { font-size: 20px; }
+    .toc-item { flex-direction: row; padding: 12px 14px; }
+    .summary-bar { flex-wrap: wrap; gap: 14px; justify-content: space-around; }
+    .footer { padding: 24px 10px; }
+  }
+
   /* Print Styles */
   @media print {
     body { font-size: 12px; }
@@ -571,36 +589,10 @@
     </div>
   </div>
 
-  <!-- Core Features -->
-  <div class="section-title">核心功能模块</div>
-  <div class="grid-3">
-    <div class="card">
-      <h3><span class="icon">👥</span> 学员管理</h3>
-      <ul>
-        <li>9,000+ 名学员信息统一管理</li>
-        <li>报名材料自动识别录入</li>
-        <li>学员与培训项目智能关联</li>
-        <li>批量信息补全与校验</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3><span class="icon">📝</span> 考试与题库</h3>
-      <ul>
-        <li>考试报名在线管理</li>
-        <li>第三方题库账号自动开通</li>
-        <li>成绩管理与合格判定</li>
-        <li>借考流程管理</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3><span class="icon">🏆</span> 证书管理</h3>
-      <ul>
-        <li>证书图片自动识别录入</li>
-        <li>批量证书生成与打印</li>
-        <li>到期预警与续证提醒</li>
-        <li>证书状态全生命周期追踪</li>
-      </ul>
-    </div>
+  <!-- Core Features（概要展示，细节面谈提供） -->
+  <div class="highlight-box">
+    <h3>功能覆盖（10+ 模块）</h3>
+    <p>学员管理 · 考试报名与排考 · 题库账号自动化 · 证书全生命周期 · 通知推送 · 数据看板等。具体功能细节与完整系统演示，欢迎面谈交流。</p>
   </div>
 
   <!-- Screenshots -->
@@ -612,10 +604,6 @@
         <div class="caption">数据仪表盘 — 培训业务全局概览</div>
       </div>
       <div class="screenshot-item">
-        <img src="screenshots/02_projects.png" alt="项目管理">
-        <div class="caption">项目管理 — 2,366 个培训项目</div>
-      </div>
-      <div class="screenshot-item">
         <img src="screenshots/03_students.png" alt="学员管理">
         <div class="caption">学员管理 — 9,689 名学员数据</div>
       </div>
@@ -623,17 +611,13 @@
         <img src="screenshots/05_cisp_exams.png" alt="考试管理">
         <div class="caption">CISP 考试管理 — 报名与排考</div>
       </div>
-      <div class="screenshot-item">
-        <img src="screenshots/06_question_bank.png" alt="题库管理">
-        <div class="caption">题库管理 — 自动化账号开通</div>
-      </div>
     </div>
   </div>
 
   <!-- Technical Highlights -->
   <div class="highlight-box">
     <h3>项目亮点</h3>
-    <p>独立完成全部开发工作。结合实际培训业务经验设计流程，不是纯技术 demo 而是真正在生产环境使用的管理系统。单个学员处理时间从 15 分钟降至 2.5 分钟，年节省 42+ 工时。</p>
+    <p>独立完成全部开发工作。结合实际培训业务经验设计流程，不是纯技术 demo 而是真正在生产环境使用的管理系统。单个学员处理时间从 15 分钟降至 2.5 分钟，年节省 42+ 工时。完整系统演示与实现细节面谈提供 —— 陈美璇 158-6884-0551。</p>
   </div>
 
 </div>
@@ -1035,6 +1019,7 @@
   <div class="footer">
     <p>以上项目均由陈美璇独立完成从需求分析到开发部署的全流程</p>
     <p>9 年工作经验 · 7 年+ 网络安全认证培训 · PMP / CISP / 软考高级 · 懂业务、能做系统的培训运营人</p>
+    <p style="margin-top:8px;font-size:13px;"><b>想了解更多？欢迎联系：陈美璇 158-6884-0551 · cmx1990@126.com</b></p>
   </div>
 </div>
 
