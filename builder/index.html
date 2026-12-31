@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-X/liJ6PZ4GOCdcS9B4FdtX1i8AElRkgcwNcsQLkAqnQ='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-VtUJBYr+IfL+1i8oN5n/bq727RG7yFgng/k0Q8WNMyk='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>陈美璇 · AI Builder 作品集｜培训管理平台与合同查询</title>
-  <meta name="description" content="陈美璇的 AI 应用作品集：体验考试名单比对、报名导入和合同实施查询，了解我如何用 AI 辅助开发、生成培训周报。">
+  <meta name="description" content="陈美璇的 AI 应用作品集：从培训运营中发现问题，用 AI 把需求做成工具。可体验考试名单比对、报名导入和合同实施查询。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzIzNWJmYSIgZD0iTTIgOSAxNi4zIDEuNmEzLjcgMy43IDAgMCAxIDMuNCAwTDM0IDlsLTcuNSA0LTguNC00LjRMOS40IDEzeiIvPgogIDxwYXRoIGZpbGw9IiMxMjNlY2EiIGQ9Ik0yIDEzLjMgMTYuMSAyMXYxNEwzLjcgMjguMkEzLjMgMy4zIDAgMCAxIDIgMjUuM3oiLz4KICA8cGF0aCBmaWxsPSIjMzY3Y2ZmIiBkPSJtMzQgMTMuMy0xNC4xIDcuNlYzNWwxMi40LTYuOGEzLjMgMy4zIDAgMCAwIDEuNy0yLjl6Ii8+CiAgPHBhdGggZmlsbD0iIzc3YWVmZiIgZD0ibTExLjYgMTUgNi41LTMuNCA2LjMgMy40LTYuMyAzLjR6Ii8+Cjwvc3ZnPgo=" type="image/svg+xml">
   <style>:root {
   --ink: #101d36;
@@ -54,23 +54,21 @@ nav a[aria-current]::after { content: ''; position: absolute; bottom: 0; width: 
 .resume-button { color: #fff; background: var(--ink); border-color: var(--ink); min-height: 40px; }
 .resume-button:hover { background: #263b63; border-color: #263b63; }
 .resume-button svg:last-child { width: 15px; }
-.hero { position: relative; display: flex; align-items: center; min-height: clamp(382px, 31vw, 442px); padding-block: 48px 52px; }
-.intro { position: relative; z-index: 1; width: 56%; }
+.project-heading { display: grid; grid-template-columns: 1fr auto; gap: 13px 24px; align-items: center; margin: 36px 0 24px; }
+.project-heading .project-title { display: flex; align-items: center; gap: 18px; font-size: clamp(34px, 3.2vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
+.project-number { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px 17px 17px 4px; color: white; background: linear-gradient(135deg,#518fff,#1848e9); box-shadow: 0 6px 16px #245ffc2b; font: 750 26px/1 'Segoe UI', Arial, sans-serif; letter-spacing: -.04em; }
+.project-heading p { grid-column: 1 / -1; color: #52627d; font-size: 16px; line-height: 1.8; text-wrap: pretty; }
+.project-heading :is(button,.button) { padding: 12px 21px; font-size: 15px; gap: 12px; border-radius: 11px; }
+.contracts .project-number { background: linear-gradient(135deg,#19b9b0,#007e80); box-shadow: 0 6px 16px #00928a29; }
+.contracts .button { color: #007572; border-color: #bcdedc; }
+.contracts .button:hover { background: #effbf9; }
 .eyebrow { display: flex; align-items: center; gap: 11px; font: 700 12px/1.4 'Segoe UI', Arial, sans-serif; color: var(--blue); letter-spacing: 2px; }
 .eyebrow::before { content: ''; width: 26px; height: 2px; background: currentColor; }
-h1 { font-size: clamp(43px, 4.8vw, 68px); line-height: 1.24; letter-spacing: -.047em; margin-block: 17px; font-weight: 800; }
-h1 span { color: var(--blue); }
-.intro p { font-size: clamp(15px, 1.2vw, 18px); color: #52627d; line-height: 1.95; }
 .actions { gap: 12px; }
-.hero .actions { margin-top: 29px; gap: 15px; }
-.hero .actions > * { min-height: 48px; padding-inline: 23px; font-size: 16px; border-radius: 10px; gap: 11px; }
-.hero .primary { box-shadow: 0 6px 15px #2564ff2e; }
-.hero .actions a svg { color: var(--blue); }
-.hero svg { width: 20px; height: 20px; }
-.art { position: absolute; right: -1%; width: 49%; height: auto; pointer-events: none; }
 .gallery { border-radius: 18px; background: white; border: 1px solid #dce5f5; box-shadow: 0 14px 55px #294f9714; overflow: hidden; }
 .gallery-head, .gallery-caption { display: flex; align-items: center; justify-content: space-between; padding: 20px 25px; gap: 10px; }
 .gallery-head span, .gallery-caption p, .demo-heading p { font-size: 14px; color: var(--muted); }
+.gallery-head h2::before, .demo-heading h2::before { content: ''; width: 5px; height: 1em; border-radius: 4px; background: var(--blue); }
 #screens { display: grid; grid-template-columns: repeat(8, 1fr); padding: 0 20px 16px; gap: 8px; }
 #screens button { border: none; background: #f3f6fb; color: #465773; }
 #screens button:hover { background: #e5ecff; }
@@ -81,8 +79,9 @@ h1 span { color: var(--blue); }
 .lightbox .dialog-head { margin-bottom: 12px; }
 .zoom { overflow: auto; max-height: 81dvh; }
 .zoom img { display: block; width: 100%; min-width: 1152px; }
-.demo-heading { margin-block: 12px 20px; }
-.demo-heading h2 { font-size: 30px; margin-bottom: 6px; }
+.demo-heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; margin-block: 42px 18px; }
+.demo-heading button { grid-column: 2; grid-row: 1/3; color: var(--blue); border-color: #bed0ff; }
+.demo-heading h2 { font-size: 25px; margin-bottom: 6px; }
 .workspace { display: grid; grid-template-columns: 193px minmax(0, 1fr); background: #fff; border: 1px solid #dce5f5; border-radius: 20px; box-shadow: 0 18px 64px #294f9710, 0 3px 10px #30579c05; }
 aside { background: linear-gradient(180deg, #1a1a2e, #16213e); color: white; border-radius: 20px 0 0 20px; padding: 27px 15px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; }
 .workspace-title { padding-left: 12px; gap: 10px; font-size: 17px; font-weight: 700; height: 36px; }
@@ -105,9 +104,9 @@ select:hover, input:hover, textarea:hover, .picker:hover { border-color: #9bb5fa
 .picker select { appearance: none; padding: 7px 32px 7px 36px; background: transparent; border: none; height: 36px; }
 .picker svg { position: absolute; left: 11px; width: 16px; pointer-events: none; color: var(--muted); }
 .picker svg:last-child { left: auto; right: 9px; }
-.metrics, .charts, .notes { display: grid; gap: 16px; }
+.metrics, .charts { display: grid; gap: 16px; }
 .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.kpi, .card, .notes article, .paper { border: 1px solid var(--line); border-radius: 14px; background: white; min-width: 0; }
+.kpi, .card, .paper { border: 1px solid var(--line); border-radius: 14px; background: white; min-width: 0; }
 .kpi { position: relative; padding: 17px 18px 16px; display: block; text-align: left; line-height: 1.3; }
 .kpi:hover { box-shadow: 0 4px 16px #082d7a0b; border-color: #b7ccfa; background: #fbfdff; }
 .kpi-label { color: #53617c; gap: 9px; font-weight: 500; }
@@ -121,8 +120,8 @@ select:hover, input:hover, textarea:hover, .picker:hover { border-color: #9bb5fa
 .charts { grid-template-columns: 1.55fr 1fr; margin-top: 20px; }
 .card { padding: 19px 21px; }
 .card h3 span { color: var(--muted); font-weight: 400; font-size: 12px; }
-.card button, .notes button, .row button, footer button { padding: 0; background: none; color: var(--blue); border: none; gap: 4px; font-size: 13px; min-height: 26px; }
-.card button:hover, .notes button:hover, .row button:hover, footer button:hover { color: #0b40b5; }
+.card button, .timeline button, .row button, footer button { padding: 0; background: none; color: var(--blue); border: none; gap: 4px; font-size: 13px; min-height: 26px; }
+.card button:hover, .timeline button:hover, .row button:hover, footer button:hover { color: #0b40b5; }
 .card button svg, .row button svg { width: 15px; }
 .plot { height: 148px; position: relative; margin: 38px 18px 32px 40px; }
 .plot > svg { width: 100%; height: 100%; overflow: visible; position: absolute; }
@@ -150,27 +149,32 @@ select:hover, input:hover, textarea:hover, .picker:hover { border-color: #9bb5fa
 .privacy { font-size: 13px; justify-content: center; gap: 6px; margin-top: 20px; color: var(--muted); }
 .privacy svg { width: 16px; }
 .process { margin-block: 74px; }
-.process h2, .contracts h2 { font-size: 32px; margin: 12px 0 20px; }
-.contracts { margin-bottom: 74px; }
-.contracts > p { color: #52627d; }
+.process h2 { font-size: 32px; margin: 12px 0 20px; }
+.role-summary { color: #52627d; line-height: 1.9; font-size: 16px; max-width: 64em; }
+.role-summary strong { color: var(--ink); }
+.timeline { list-style: none; padding: 0; margin: 32px 0 22px; }
+.timeline li { position: relative; display: grid; grid-template-columns: 116px 1fr; gap: 22px; }
+.timeline li:not(:last-child)::before { content: ''; position: absolute; left: 104px; top: 15px; bottom: -15px; width: 2px; background: #dae5ff; }
+.timeline time { color: var(--blue); font: 700 16px/30px 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.timeline time::after { content: ''; position: absolute; left: 99px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px #edf3ff; }
+.timeline li:not(:last-child) > div { padding-bottom: 28px; }
+.timeline h3 { font-size: 20px; line-height: 1.5; }
+.timeline p { color: #465771; margin-top: 6px; line-height: 1.85; max-width: 60em; }
+.timeline strong { color: var(--ink); }
+.timeline button { margin-top: 7px; }
+.weekly-link { margin-left: 138px; color: var(--blue); }
+.contracts { margin-top: 56px; border-top: 1px solid #dce5f5; }
+.contracts .primary { background: #007e80; border-color: #007e80; }
+.contracts .primary:hover { background: #00696b; }
 .contract-desk { margin-block: 20px 12px; padding: 28px; border: 1px solid #dce5f5; border-radius: 18px; background: white; box-shadow: 0 12px 45px #294f970c; }
 #contract-form { grid-template-columns: 1fr 2.5fr 120px; align-items: end; }
 #contract-form :is(select, input, button) { height: 44px; width: 100%; }
 #contract-samples { margin: 14px 0 24px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
-#contract-samples button { background: var(--pale); color: var(--blue); border: none; min-height: 30px; padding: 5px 9px; font-size: 13px; }
-#contract-samples button:hover { background: #e3ecff; }
+#contract-samples button { background: #edfaf8; color: #007572; border: none; min-height: 30px; padding: 5px 9px; font-size: 13px; }
+#contract-samples button:hover { background: #dbf5ef; }
 #contract-results h3 { font-size: 16px; margin-bottom: 12px; }
 #contract-results article { display: grid; grid-template-columns: 150px 255px 1fr; gap: 12px; border-top: 1px solid var(--line); padding: 15px 0; font-size: 14px; }
 #contract-results span { color: #52627d; }
-.contract-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; }
-.contract-footer a { color: var(--blue); font-weight: 600; }
-.contract-footer svg { width: 16px; }
-.notes { grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.notes article { display: flex; flex-direction: column; padding: 28px; align-items: start; }
-.notes article > span { font-size: 13px; font-weight: 600; color: var(--blue); }
-.notes h3 { margin: 12px 0 8px; font-size: 19px; }
-.notes p { color: #52627d; line-height: 1.9; margin-bottom: 20px; }
-.notes button { margin-top: auto; gap: 7px; font-size: 14px; }
 footer { border-top: 1px solid var(--line); padding-block: 28px; }
 footer .brand { font-size: 20px; }
 footer button { font-size: 15px; }
@@ -262,14 +266,8 @@ form { display: grid; gap: 16px; }
   aside button { font-size: 14px; padding: 10px; gap: 6px; }
   .reset { font-size: 0; gap: 0; margin: 0; }
   #panel { min-height: 480px; }
-  .notes { gap: 12px; }
-  .notes article { padding: 19px; }
   #contract-results article { grid-template-columns: 150px 1fr; gap: 5px; }
   #contract-results p { grid-column: 1 / -1; }
-  .hero { padding-block: 34px; min-height: 350px; }
-  .intro { width: 53%; }
-  .hero .actions > * { font-size: 15px; padding-inline: 15px; }
-  .intro p br { display: none; }
   .document-controls { flex-wrap: wrap; }
 }
 @media (max-width: 740px) {
@@ -280,15 +278,11 @@ form { display: grid; gap: 16px; }
   .brand img { width: 29px; height: 29px; }
   .resume-button { font-size: 13px; min-height: 35px; padding: 7px 11px; }
   .resume-button svg:first-child { display: none; }
-  .hero { flex-direction: column; padding: 39px 0 17px; }
-  .intro { width: 100%; text-align: center; }
-  .intro .eyebrow, .intro .actions { justify-content: center; }
-  .intro .eyebrow::after { content: ''; width: 26px; height: 2px; background: currentColor; }
-  h1 { font-size: clamp(34px, 9.4vw, 51px); margin-block: 13px; }
-  .intro p { max-width: 490px; margin: auto; font-size: 14px; line-height: 1.85; text-wrap: pretty; }
-  .hero .actions { margin-top: 18px; gap: 10px; }
-  .hero .actions > * { min-height: 43px; gap: 7px; }
-  .art { position: relative; right: 0; width: min(73%, 290px); margin-top: 12px; }
+  .project-heading { margin: 24px 0 18px; gap: 10px; }
+  .project-heading .project-title { font-size: clamp(25px, 7vw, 32px); gap: 11px; }
+  .project-number { width: 40px; height: 40px; border-radius: 12px 12px 12px 3px; font-size: 19px; }
+  .project-heading p { font-size: 14px; }
+  .project-heading :is(button,.button) { min-height: 34px; padding: 6px 10px; font-size: 13px; gap: 4px; }
   .workspace { border-radius: 16px; }
   #panel { padding: 17px 14px; }
   .panel-head { margin-bottom: 16px; flex-wrap: wrap; }
@@ -298,14 +292,22 @@ form { display: grid; gap: 16px; }
   .kpi { padding: 13px; }
   .kpi-label { font-size: 13px; gap: 6px; }
   .kpi b { margin: 9px 0 5px; }
-  .charts, .notes { grid-template-columns: 1fr; }
+  .charts { grid-template-columns: 1fr; }
   .charts { margin-top: 12px; }
   .breakdown { padding-block: 18px 4px; justify-content: center; height: auto; }
   .donut { width: 43%; }
   .privacy { font-size: 12px; align-items: start; }
   .process { margin-block: 48px; }
-  .process h2, .contracts h2 { font-size: 26px; margin: 8px 0 14px; }
-  .contracts { margin-bottom: 48px; }
+  .process h2 { font-size: 26px; margin: 8px 0 14px; }
+  .role-summary { font-size: 15px; }
+  .timeline { margin-top: 20px; }
+  .timeline li { display: block; padding-left: 28px; }
+  .timeline li:not(:last-child)::before { left: 8px; }
+  .timeline time::after { left: 3px; }
+  .timeline h3 { font-size: 18px; }
+  .timeline p { font-size: 14px; }
+  .weekly-link { margin-left: 28px; }
+  .contracts { margin-top: 36px; }
   .contract-desk { padding: 16px; }
   #contract-form { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; }
   #contract-form button { grid-column: 1 / -1; }
@@ -322,8 +324,12 @@ form { display: grid; gap: 16px; }
   .gallery-head h2 { font-size: 17px; }
   .gallery-head span, .gallery-caption p { font-size: 12px; }
   .gallery-caption button { font-size: 12px; padding: 6px; }
-  .demo-heading { margin-block: 10px 16px; }
-  .demo-heading h2 { font-size: 23px; }
+  .gallery-caption { flex-wrap: wrap; }
+  .gallery-caption .actions { margin-left: auto; }
+  .demo-heading { margin-block: 28px 14px; }
+  .demo-heading p { grid-column: 1 / -1; }
+  .demo-heading button { grid-row: 1; font-size: 12px; padding: 6px 8px; min-height: 33px; }
+  .demo-heading h2 { font-size: 20px; }
   .exam-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
   .exam-filters select { padding: 8px 4px; font-size: 13px; }
   .exam-filters .text-action { grid-column: 1/-1; min-height: 28px; padding-block: 2px; }
@@ -341,6 +347,9 @@ form { display: grid; gap: 16px; }
   .scroll-hint { display: inline; }
   .import-controls { grid-template-columns: minmax(0, 1fr); }
   .exam-import .actions { justify-content: flex-start; }
+  .sample-preview #exam-preview tr > :is(:first-child,:last-child) { display: none; }
+  .sample-preview #exam-preview :is(th,td) { padding-inline: 3px; font-size: 13px; }
+  .sample-preview .dialog-head h2 { font-size: 18px; }
   .exam-head .actions button { font-size: 13px; gap: 4px; padding-inline: 8px; }
   .sample-list, .comparison { font-size: 14px; padding: 12px; }
   .cv { padding: 14px 0; }
@@ -351,7 +360,8 @@ form { display: grid; gap: 16px; }
   button, .button { padding: 8px 11px; }
 }
 @media (max-width: 570px) {
-  .intro { padding: 0 6px; }
+  .project-heading { grid-template-columns: 1fr; }
+  .project-heading :is(button,.button) { grid-row: 3; justify-self: start; padding-inline: 13px; }
   .eyebrow { font-size: 10px; }
   .mini { width: 25%; right: 8px; }
   .kpi { padding: 11px; }
@@ -377,7 +387,6 @@ form { display: grid; gap: 16px; }
   .exam-head .actions button { font-size: 12px; padding-inline: 5px; }
   .mini { display: none; }
   .kpi b { font-size: 20px; }
-  .hero .actions > * { font-size: 14px; padding-inline: 10px; }
   .panel-head .actions { gap: 4px; }
   .panel-head button { font-size: 13px; padding-inline: 8px; }
   aside button { font-size: 10px; }
@@ -390,7 +399,7 @@ form { display: grid; gap: 16px; }
   @page { margin: 18mm; }
   body { background: white; }
   body:has(dialog[open]) { overflow: visible; }
-  header, footer.wrap, .hero, .gallery, .demo-heading, .process, .contracts, .privacy, aside, .panel-head, .document-controls, #toast, .dialog-head, dialog button, body:has(dialog[open]) main { display: none; }
+  header, footer.wrap, #platform, .demo-heading, .process, .contracts, .privacy, aside, .panel-head, .document-controls, #toast, .dialog-head, dialog button, body:has(dialog[open]) main { display: none; }
   .cv li, .cv p { font-size: 13px; margin-block: 5px; }
   .cv h3 { font-size: 16px; margin: 12px 0 6px; }
   dialog[open], .workspace, .paper, #panel, .cv { display: block; position: static; padding: 0; width: 100%; max-width: none; max-height: none; border: none; box-shadow: none; overflow: visible; }
@@ -406,28 +415,30 @@ form { display: grid; gap: 16px; }
     <div class="wrap topbar">
       <a class="brand" href="#overview"><img width="34" height="34" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzIzNWJmYSIgZD0iTTIgOSAxNi4zIDEuNmEzLjcgMy43IDAgMCAxIDMuNCAwTDM0IDlsLTcuNSA0LTguNC00LjRMOS40IDEzeiIvPgogIDxwYXRoIGZpbGw9IiMxMjNlY2EiIGQ9Ik0yIDEzLjMgMTYuMSAyMXYxNEwzLjcgMjguMkEzLjMgMy4zIDAgMCAxIDIgMjUuM3oiLz4KICA8cGF0aCBmaWxsPSIjMzY3Y2ZmIiBkPSJtMzQgMTMuMy0xNC4xIDcuNlYzNWwxMi40LTYuOGEzLjMgMy4zIDAgMCAwIDEuNy0yLjl6Ii8+CiAgPHBhdGggZmlsbD0iIzc3YWVmZiIgZD0ibTExLjYgMTUgNi41LTMuNCA2LjMgMy40LTYuMyAzLjR6Ii8+Cjwvc3ZnPgo=" alt="">陈美璇 · 作品集</a>
       <nav aria-label="页面导航">
-        <a href="#demo">在线体验</a>
-        <a href="#process">我怎么用 AI</a>
+        <a href="#platform">原平台界面</a>
+        <a href="#demo">平台实操</a>
         <a href="#contracts">合同查询</a>
-        <a href="#platform">原平台截图</a>
+        <a href="#process">我怎么用 AI</a>
       </nav>
       <button class="resume-button" data-action="resume"><span data-icon="file"></span>个人简历<span data-icon="external"></span></button>
     </div>
   </header>
   <main>
-    <section class="hero wrap" aria-labelledby="title">
-      <div class="intro">
-        <div class="eyebrow">AI 应用开发 / AI BUILDER</div>
-        <h1 id="title">培训管理<span>平台</span></h1>
-        <p>做培训运营时，我常要对着几张 Excel 表逐个核对学员。<br>我梳理了从报名到发证的流程，用 AI 辅助编程做了这个平台。</p>
-        <div class="actions">
-          <button class="primary" data-action="compare">体验名单比对<span data-icon="right"></span></button>
-          <a class="button" href="#process">我怎么用 AI<span data-icon="down"></span></a>
-        </div>
+    <section id="platform" class="wrap" aria-labelledby="title">
+      <div class="project-heading">
+        <h1 class="project-title" id="title"><span class="project-number">01</span>培训管理平台</h1>
+        <button class="primary" data-action="sampleRoster">试用模板导入<span data-icon="down"></span></button>
+        <p>每月整理考试名单，我都要在几张 Excel 表之间来回复制。现在，按模板导入报名表，就能按城市和场次生成当月名单。</p>
       </div>
-      <img class="art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNjAwIDM4MCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJpbSI+PHN0b3Agc3RvcC1jb2xvcj0iIzhjYmJmZiIvPjxzdG9wIG9mZnNldD0iLjE5IiBzdG9wLWNvbG9yPSIjZGRlZWZmIi8+PHN0b3Agb2Zmc2V0PSIuNDYiIHN0b3AtY29sb3I9IiNhNmNjZmYiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzdmYWZmZiIvPjxzdG9wIG9mZnNldD0iLjkiIHN0b3AtY29sb3I9IiNjN2UwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4NmFmZjEiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ3aGl0ZSIgeDI9Ii41IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2VhZjRmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImVkZ2UiPjxzdG9wIHN0b3AtY29sb3I9IiMzMzdkZmYiLz48c3RvcCBvZmZzZXQ9Ii4wNCIgc3RvcC1jb2xvcj0iIzFhNjZmZiIvPjxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjMDczYmRiIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMwMDMxY2EiLz48c3RvcCBvZmZzZXQ9Ii44OSIgc3RvcC1jb2xvcj0iIzIzNmJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQ5OTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIuMiIgeTE9Ii4xIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNzdjZGZmIi8+PHN0b3Agb2Zmc2V0PSIuMzUiIHN0b3AtY29sb3I9IiM0NDhmZmYiLz48c3RvcCBvZmZzZXQ9Ii44MiIgc3RvcC1jb2xvcj0iIzIzNWFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE1NDlmNSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNoZWV0IiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNjVlZmQxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDJhZTg4Ii8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icHVycGxlIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYjQ5NmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjg0NGVmIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ib3JhbmdlIiB4Mj0iLjUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZjZTcxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY4NzJhIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+PHN0b3Agc3RvcC1jb2xvcj0iIzg0YmFmZiIgc3RvcC1vcGFjaXR5PSIuMzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMGRlZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzaGFkb3ciIHg9Ii02MCUiIHk9Ii04MCUiIHdpZHRoPSIyMjAlIiBoZWlnaHQ9IjI4MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjEwIi8+PC9maWx0ZXI+CiAgICA8cGF0aCBpZD0idGlsZSIgZD0iTS05NC0xMy0yMC01NFEwLTY1IDIwLTU0TDk0LTEzUTExNSAwIDk0IDEzTDIwIDU0UTAgNjUtMjAgNTRMLTk0IDEzUS0xMTUgMC05NC0xM1oiLz4KICAgIDxwYXRoIGlkPSJzaWRlIiBkPSJNLTEwNC41IDBWMTZRLTEwNCAyMy05NCAyOUwtMjAgNzBRMCA4MSAyMCA3MEw5NCAyOVExMDQgMjMgMTA0LjUgMTZWMFoiLz4KICAgIDxnIGlkPSJiYXNlIj48dXNlIHhsaW5rOmhyZWY9IiNzaWRlIiBmaWxsPSJ1cmwoI3JpbSkiLz48dXNlIHhsaW5rOmhyZWY9IiN0aWxlIiBmaWxsPSJ1cmwoI3doaXRlKSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+CiAgICA8ZyBpZD0ibm9kZSI+PHVzZSB4bGluazpocmVmPSIjdGlsZSIgeT0iMzYiIGZpbHRlcj0idXJsKCNzaGFkb3cpIiBmaWxsPSIjNjI5N2VlIiBvcGFjaXR5PSIuMjUiLz48dXNlIHhsaW5rOmhyZWY9IiNiYXNlIi8+PHVzZSB4bGluazpocmVmPSIjdGlsZSIgdHJhbnNmb3JtPSJzY2FsZSguOTYpIiBzdHJva2U9IiNkYmVhZmYiIHN0cm9rZS13aWR0aD0iMS42Ii8+PC9nPgogICAgPGcgaWQ9ImRvdCI+PGNpcmNsZSByPSI4IiBmaWxsPSIjZGNlY2ZmIi8+PGNpcmNsZSByPSI0LjMiIGZpbGw9IiM0NDhkZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L2c+CiAgICA8cGF0aCBpZD0icGx1cyIgc3Ryb2tlPSIjN2FhZWZmIiBzdHJva2Utd2lkdGg9IjEuNCIgZD0iTS01IDBINU0wLTVWNSIvPgogICAgPHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI4MCIgaGVpZ2h0PSI0NCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMCA4MCA0NE0wIDQ0IDgwIDAiIHN0cm9rZT0iIzhlYjVmYSIgc3Ryb2tlLW9wYWNpdHk9Ii4yMyIgc3Ryb2tlLXdpZHRoPSIuOCIvPjwvcGF0dGVybj4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZmFkZSI+PHN0b3Agb2Zmc2V0PSIuNCIgc3RvcC1jb2xvcj0id2hpdGUiLz48c3RvcCBvZmZzZXQ9IjEiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPG1hc2sgaWQ9Im1hc2siPjxlbGxpcHNlIGN4PSIzMDAiIGN5PSIxOTAiIHJ4PSIzMDQiIHJ5PSIxOTAiIGZpbGw9InVybCgjZmFkZSkiLz48L21hc2s+CiAgPC9kZWZzPgogIDxlbGxpcHNlIGN4PSIzMDAiIGN5PSIyMDMiIHJ4PSIzMDAiIHJ5PSIxNzYiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM4MCIgZmlsbD0idXJsKCNncmlkKSIgbWFzaz0idXJsKCNtYXNrKSIvPgogIDxnIHN0cm9rZT0iIzc5YWFmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSI0IDYiIHN0cm9rZS13aWR0aD0iMS43Ij4KICAgIDxwYXRoIGQ9Ik0xMjEgMTAzIDMwMCAyMDMgNDc4IDEwMk05NCAyNjQgMzAwIDE1MCA1MDMgMjYxIi8+CiAgICA8cGF0aCBkPSJNMTE5IDEwNSAyODMgMTZRMzAwIDYgMzE4IDE2TDQ3NiAxMDJNOTQgMjY0IDI4MCAzNjVRMzAwIDM3NSAzMjAgMzY1TDUwMyAyNjEiIG9wYWNpdHk9Ii42MiIvPgogIDwvZz4KICA8dXNlIHhsaW5rOmhyZWY9IiNwbHVzIiB4PSI1MCIgeT0iMTc0Ii8+PHVzZSB4bGluazpocmVmPSIjcGx1cyIgeD0iMzk3IiB5PSIzMjMiLz48dXNlIHhsaW5rOmhyZWY9IiNwbHVzIiB4PSI1NDUiIHk9IjE1OCIvPjx1c2UgeGxpbms6aHJlZj0iI3BsdXMiIHg9IjIyOSIgeT0iMjkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNkb3QiIHg9IjE5NSIgeT0iMTQ0Ii8+PHVzZSB4bGluazpocmVmPSIjZG90IiB4PSI0MDMiIHk9IjE0NSIvPjx1c2UgeGxpbms6aHJlZj0iI2RvdCIgeD0iMTc4IiB5PSIyMTgiLz48dXNlIHhsaW5rOmhyZWY9IiNkb3QiIHg9IjQyMSIgeT0iMjE2Ii8+CiAgPHVzZSB4bGluazpocmVmPSIjZG90IiB4PSIzMDAiIHk9IjEyIi8+PHVzZSB4bGluazpocmVmPSIjZG90IiB4PSIzMDAiIHk9IjM2OSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExNyA5MikiPgogICAgPHVzZSB4bGluazpocmVmPSIjbm9kZSIgdHJhbnNmb3JtPSJzY2FsZSguNjMpIi8+CiAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCguODkgLjQ5IC0uODkgLjQ5IDAgLTQpIj4KICAgICAgPHJlY3QgeD0iLTIyIiB5PSItMjMiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0OSIgcng9IjciIGZpbGw9IiMwMDk3NzYiLz4KICAgICAgPHJlY3QgeD0iLTI1IiB5PSItMjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0OSIgcng9IjciIGZpbGw9InVybCgjc2hlZXQpIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMTYtMTRIMTBWMTJILTE2Wk0tMTYtNUgxME0tMTYgNEgxME0tNi0xNFYxMiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8L2c+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4MCA5MikiPgogICAgPHVzZSB4bGluazpocmVmPSIjbm9kZSIgdHJhbnNmb3JtPSJzY2FsZSguNjMpIi8+CiAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCguOTIgLS41MSAuOTIgLjUxIDAgLTMpIiBmaWxsPSJ1cmwoI3B1cnBsZSkiPgogICAgICA8Y2lyY2xlIGN4PSItNyIgY3k9Ii0xMiIgcj0iMTEiLz48Y2lyY2xlIGN4PSIxNSIgY3k9Ii0xMCIgcj0iOCIvPgogICAgICA8cGF0aCBkPSJNLTI3IDE1Qy0yNy00IDEzLTQgMTMgMTVRMTMgMjAgOCAyMEgtMjJRLTI3IDIwLTI3IDE1TTEwIDFRMzAtNCAzMCAxMlEzMCAxNiAyNiAxNkgxN1ExNyA3IDEwIDEiLz4KICAgIDwvZz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwIDIxMikgc2NhbGUoMS4xMykiPgogICAgPHVzZSB4bGluazpocmVmPSIjdGlsZSIgeT0iMzgiIGZpbGw9IiMzNzZhZmYiIG9wYWNpdHk9Ii4yNiIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2Jhc2UiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3RpbGUiIHk9Ii0xIiBmaWxsPSIjYTljYWZmIiBvcGFjaXR5PSIuNiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjYmFzZSIgeT0iLTIzIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN0aWxlIiB5PSItMjMiIGZpbGw9IiMzNjdmZmYiIG9wYWNpdHk9Ii4yNCIvPgogICAgPHVzZSB4bGluazpocmVmPSIjc2lkZSIgeT0iLTQ4IiBmaWxsPSJ1cmwoI2VkZ2UpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN0aWxlIiB5PSItNTAiIGZpbGw9InVybCgjYmx1ZSkiIHN0cm9rZT0iI2E3ZGNmZiIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3RpbGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTUwKSBzY2FsZSguOTEpIiBzdHJva2U9IiNmZmYiIG9wYWNpdHk9Ii4zMiIvPgogICAgPHBhdGggZD0ibS04MiA2IDE2IDltNSAzIDQgMm0xMzEtOSAxMS02IiBzdHJva2U9IiM4OGVmZmYiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KC45NiAtLjUzIC45NiAuNTMgMCAtNDkpIj4KICAgICAgPHBhdGggaWQ9ImFpIiBkPSJNLTM3IDI2LTE4LTI2SC00TDE1IDI2SDFMLTIgMTZILTIxTC0yNCAyNlpNLTE3IDVILTVMLTExLTE0Wk0yMC0yNkgzM1YyNkgyMFoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0id2hpdGUiLz4KICAgIDwvZz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTQgMjU4KSI+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNub2RlIiB0cmFuc2Zvcm09InNjYWxlKC42OSkiLz4KICAgIDxnIHRyYW5zZm9ybT0ibWF0cml4KC45MyAuNTEgLS45MyAuNTEgMCAtNCkiPgogICAgICA8cmVjdCB4PSItMTgiIHk9Ii0yMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjU0IiByeD0iNiIgZmlsbD0iI2EzYzhmZiIvPgogICAgICA8cmVjdCB4PSItMjMiIHk9Ii0yOSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjU0IiByeD0iNiIgZmlsbD0idXJsKCNibHVlKSIvPgogICAgICA8cGF0aCBkPSJNLTEzLTE1SDEwTS0xMy01SDEwTS0xMyA1SDEiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNyIvPgogICAgPC9nPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MDYgMjU4KSI+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNub2RlIiB0cmFuc2Zvcm09InNjYWxlKC42OSkiLz4KICAgIDxnIGZpbGw9InVybCgjb3JhbmdlKSI+PHBhdGggZD0ibS0yOCA2IDctNCA4IDR2MTNsLTggNC03LTR6TS05LTE0bDgtNCA4IDR2MjNsLTggNC04LTR6TTExLTM0bDgtNCA4IDR2MzJsLTggNS04LTV6Ii8+PC9nPgogICAgPHBhdGggZD0ibS0yOCA2IDcgNCA4LTQtOC00ek0tOS0xNGw4IDQgOC00LTgtNHpNMTEtMzRsOCA0IDgtNC04LTR6IiBmaWxsPSIjZmZlMjllIi8+CiAgICA8cGF0aCBkPSJNLTIxIDEwdjEzbDgtNFY2ek0tMS0xMHYyM2w4LTR2LTIzek0xOS0zMFYzbDgtNXYtMzJ6IiBmaWxsPSIjZmE4MTIzIi8+CiAgPC9nPgo8L3N2Zz4K" alt="AI 辅助开发，连接表格、学员、文档与统计分析" width="600" height="380">
+      <div class="gallery">
+        <div class="gallery-head"><h2>原平台界面</h2><span>虚构数据 · 点击截图可放大</span></div>
+        <div id="screens" role="group" aria-label="切换原平台截图"></div>
+        <button id="screen" data-action="enlarge" aria-label="放大当前截图"></button>
+        <div class="gallery-caption"><p id="caption" aria-live="polite"></p><div class="actions"><button id="try-screen" class="primary" hidden>在线体验</button><button data-action="enlarge">放大查看 <span data-icon="external"></span></button></div></div>
+      </div>
     </section>
-    <div class="wrap demo-heading"><h2>培训管理工作台</h2><p>推荐从成绩管理开始：用示例名单比对，再确认更新，看看哪些学员还需要人工核实。</p>
+    <div class="wrap demo-heading"><h2>培训平台实操</h2><p>用示例核对成绩，或试试按模板生成月度考试名单。无需准备文件。</p>
+      <button data-action="compare"><span data-icon="award"></span>体验名单比对</button>
     </div>
     <section id="demo" class="wrap workspace" aria-label="培训运营交互演示">
       <aside>
@@ -439,19 +450,12 @@ form { display: grid; gap: 16px; }
     </section>
     <div class="wrap privacy"><span data-icon="shield"></span>仅使用虚构数据，操作只在当前页面生效。请勿输入真实个人信息。</div>
 
-    <section id="process" class="wrap process">
-      <div class="eyebrow">MY ROLE</div>
-      <h2>我怎么用 AI</h2>
-      <div class="notes">
-        <article><span>01 / 模型接入</span><h3>让模型起草培训周报</h3><p>我用 Python 汇总在办项目、已结项培训和近期考试，再把这些数据交给智谱 GLM，按固定提纲撰写周报。项目数量由程序统计，模型负责组织文字。</p><button data-action="weekly">看输入和周报示例 <span data-icon="right"></span></button></article>
-        <article><span>02 / 辅助开发</span><h3>同一份报名表传两次呢？</h3><p>我定义导入规则，用 AI 辅助写代码和测试。验收时，把导出的月度名单再导入一次，检查重复记录是否跳过，再切换月份确认没有改动其他场次。</p><button data-action="registrations">试试导入和导出 <span data-icon="right"></span></button></article>
-        <article><span>03 / 人工复核</span><h3>没出现在名单里就没通过吗？</h3><p>通过名单可能不全，还可能混有其他班的学员。我没有让模型猜成绩，而是用规则比对、人工确认。只更新匹配的人，其余保留原状态。</p><button data-action="compare">核对一份名单 <span data-icon="right"></span></button></article>
-      </div>
-    </section>
     <section class="wrap contracts" id="contracts" aria-labelledby="contract-title">
-      <div class="eyebrow">第二个作品 / 自助查询</div>
-      <h2 id="contract-title">合同实施情况查询</h2>
-      <p>销售想知道一份合同分了几批、哪些学员还没排课。以前要找教务翻表，现在可以用合同号、学员或销售姓名自己查。</p>
+      <div class="project-heading">
+        <h2 class="project-title" id="contract-title"><span class="project-number">02</span>合同实施查询系统</h2>
+        <a class="button" href="https://mingmeimingmei.github.io/query-system-demo/" target="_blank" rel="noopener noreferrer">打开原版演示<span data-icon="external"></span></a>
+        <p>我把销售找教务翻表的流程改为自助查询。输入合同号、学员或销售姓名，就能查看分批培训和排课进度。</p>
+      </div>
       <div class="contract-desk">
         <form id="contract-form">
           <label>查询方式<select id="contract-type"><option value="contract">合同号</option><option value="student">学员姓名</option><option value="sales">销售姓名</option></select></label>
@@ -461,32 +465,68 @@ form { display: grid; gap: 16px; }
         <div id="contract-samples" class="actions"></div>
         <div id="contract-results" aria-live="polite"></div>
       </div>
-      <div class="contract-footer"><span>站内精简版 · 虚构数据，仅在本页查询</span><a href="https://mingmeimingmei.github.io/query-system-demo/" target="_blank" rel="noopener noreferrer">打开原版演示 <span data-icon="external"></span></a></div>
+      <div class="privacy"><span data-icon="shield"></span>站内精简版 · 虚构数据，仅在本页查询</div>
     </section>
-    <section class="wrap gallery" id="platform" aria-label="原平台展示">
-      <div class="gallery-head"><h2>培训平台原始界面</h2><span>静态截图 · 虚构数据</span></div>
-      <div id="screens" role="group" aria-label="切换原平台截图"></div>
-      <button id="screen" data-action="enlarge" aria-label="放大当前截图"></button>
-      <div class="gallery-caption"><p id="caption" aria-live="polite"></p><div class="actions"><button id="try-screen" class="primary" hidden>在线体验</button><button data-action="enlarge">放大查看 <span data-icon="external"></span></button></div></div>
+    <section id="process" class="wrap process">
+      <div class="eyebrow">AI BUILDER · 协作案例</div>
+      <h2>我怎么用 AI</h2>
+      <p class="role-summary">我把日常用的表格、通知模板和遇到的例外讲给 AI。产品设计、编程和自动化测试主要由 AI 完成。<strong>我试用后发现结果不符合工作习惯，就拿具体例子和 AI 说清楚哪里要改。</strong></p>
+      <ol class="timeline" aria-label="培训平台的五次迭代">
+        <li>
+          <time datetime="2026-05">2026.05</time>
+          <div><h3>让一张排课表生成不同课程的开班通知</h3>
+            <p>我把原有通知和课表给 AI，要求按不同课程保留各自的课表和报考说明。只换课程名和日期还不够：如果当月没排课，就要找下一期。几轮调整后，上传一份排课表就能批量生成 Word 和 PDF。</p>
+            <button data-action="noticeDemo">试用简版开班通知 <span data-icon="right"></span></button>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-06">2026.06</time>
+          <div><h3>证书能识别了，为什么月报还要再填一次？</h3>
+            <p>我想在月报名单里直接看到谁已拿证。实际识别时，OCR 有时会把英文标题当成证书编号。AI 调整了编号识别规则，再把核对到的证书关联到学员最近一次考试报名，让月报也能显示持证情况。</p>
+            <button data-action="certificates">看原平台证书界面 <span data-icon="right"></span></button>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-07">2026.07</time>
+          <div><h3>AI 把按钮放在季度报告里，我却每个月都要用</h3>
+            <p>AI 把「同步学员归属」放在季度绩效页。我告诉它，<strong>教务每月核对名单时就要知道学员属于哪个班。</strong>AI 把入口移回月度报表。试用时我还发现部分学员没考完，便让 AI 去掉了季度报告里容易误导人的通过率。</p>
+            <button data-action="registrations">体验月度名单 <span data-icon="right"></span></button>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11">2026.11</time>
+          <div><h3>导入显示成功，班里却少了人</h3>
+            <p>我请 AI 对照原表查漏，发现有些费用记进去了，学员却没建档。我明确了两条要求：培训名单以新表为准，考试记录不能被改写。AI 分开处理两类数据，在副本里连续导入两次：<strong>第一次补齐档案，第二次新增学员为 0，原有报名、成绩和证书都没变。</strong></p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12">2026.12</time>
+          <div><h3>每月复制粘贴的考试名单，改成按模板导入</h3>
+            <p>以前每到月底，我都要从报名表里逐批复制学员信息，再按城市和考试日期整理。我把现有月报交给 AI 作参考，提出<strong>填一次模板，就能生成整个月的考试名单</strong>。现在导入后先预览新增、更新和重复项，确认后就能按场次查看，或一次导出整月名单。</p>
+            <button data-action="sampleRoster">用示例模板生成名单 <span data-icon="right"></span></button>
+          </div>
+        </li>
+      </ol>
+      <button class="weekly-link" data-action="weekly">查看原平台的 GLM 周报示例 <span data-icon="right"></span></button>
     </section>
   </main>
-  <footer class="wrap"><a class="brand" href="#overview"><img width="26" height="26" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzIzNWJmYSIgZD0iTTIgOSAxNi4zIDEuNmEzLjcgMy43IDAgMCAxIDMuNCAwTDM0IDlsLTcuNSA0LTguNC00LjRMOS40IDEzeiIvPgogIDxwYXRoIGZpbGw9IiMxMjNlY2EiIGQ9Ik0yIDEzLjMgMTYuMSAyMXYxNEwzLjcgMjguMkEzLjMgMy4zIDAgMCAxIDIgMjUuM3oiLz4KICA8cGF0aCBmaWxsPSIjMzY3Y2ZmIiBkPSJtMzQgMTMuMy0xNC4xIDcuNlYzNWwxMi40LTYuOGEzLjMgMy4zIDAgMCAwIDEuNy0yLjl6Ii8+CiAgPHBhdGggZmlsbD0iIzc3YWVmZiIgZD0ibTExLjYgMTUgNi41LTMuNCA2LjMgMy40LTYuMyAzLjR6Ii8+Cjwvc3ZnPgo=" alt="">Training Platform</a><button data-action="resume">查看个人简历<span data-icon="external"></span></button></footer>
+  <footer class="wrap"><a class="brand" href="#overview"><img width="26" height="26" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZmlsbD0iIzIzNWJmYSIgZD0iTTIgOSAxNi4zIDEuNmEzLjcgMy43IDAgMCAxIDMuNCAwTDM0IDlsLTcuNSA0LTguNC00LjRMOS40IDEzeiIvPgogIDxwYXRoIGZpbGw9IiMxMjNlY2EiIGQ9Ik0yIDEzLjMgMTYuMSAyMXYxNEwzLjcgMjguMkEzLjMgMy4zIDAgMCAxIDIgMjUuM3oiLz4KICA8cGF0aCBmaWxsPSIjMzY3Y2ZmIiBkPSJtMzQgMTMuMy0xNC4xIDcuNlYzNWwxMi40LTYuOGEzLjMgMy4zIDAgMCAwIDEuNy0yLjl6Ii8+CiAgPHBhdGggZmlsbD0iIzc3YWVmZiIgZD0ibTExLjYgMTUgNi41LTMuNCA2LjMgMy40LTYuMyAzLjR6Ii8+Cjwvc3ZnPgo=" alt="">陈美璇 · 作品集</a><button data-action="resume">查看个人简历<span data-icon="external"></span></button></footer>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
   <div id="toast" role="status"></div>
   <noscript>请启用 JavaScript 体验交互工作台。</noscript>
 <script>const profile = {
   name: '陈美璇',
-  role: '求职方向：AI 应用开发 / AI Builder',
+  role: '求职方向：AI 应用落地 / 业务型 AI Builder',
   email: '',
   pdf: false,
-  summary: '我从认证培训运营出发，把教务和销售反复遇到的问题做成工具。我负责梳理需求、定义业务规则和验收，用 AI 辅助编程，也把大模型接入周报和问答流程。',
+  summary: '我从认证培训运营出发，用 AI 把教务和销售反复遇到的问题做成工具。我负责梳理业务流程、明确规则和试用反馈，产品设计、代码实现及自动化测试主要由 AI 完成。',
   sections: [
     {
       title: 'AI 应用与自动化项目',
       items: [
-        '培训管理平台｜用 Python 汇总项目进展和考试安排，调用智谱 GLM API 按固定提纲起草周报。用 OCR 提取证书信息，按有效期提醒续证。',
-        '培训问答助手｜将课程、报名、考试和证书等常见问题整理为 7 类 FAQ，接入大语言模型。用实际提问检查回答，修订知识库和提示词，关键信息保留人工核验。',
-        'AI 辅助开发与验收｜拆解报名导入和成绩核对流程，用 AI 辅助写代码与测试。验证重复导入不多计人数，未匹配学员不被误判为未通过。',
+        '培训管理平台｜梳理报名、排考、成绩和发证流程。平台用 OCR 提取证书信息，通过智谱 GLM API 根据项目进展与考试安排起草周报。',
+        '与 AI 协作排查问题｜发现导入后班级缺人，明确新表只更新培训名单、不覆盖考试记录。AI 修改导入逻辑，在副本中验证第二次导入未重复建档。',
+        '培训问答助手｜将课程、报名、考试和证书等常见问题整理为 7 类 FAQ。用实际提问检查模型回答，修订知识库和提示词，关键信息保留人工核验。',
         '合同实施查询｜把销售找教务翻表的流程改为自助查询，可按合同号、学员或销售姓名查看分批培训和排课进度。',
       ],
     },
@@ -498,11 +538,10 @@ form { display: grid; gap: 16px; }
       ],
     },
     {
-      title: '教育、资质与工具',
+      title: '教育与资质',
       items: [
         '南开大学 · 汉语国际教育硕士｜中央民族大学 · 汉语言文学本科',
         'PMP · CISP · 信息系统项目管理师（软考高级）',
-        '项目使用：Python、Flask、SQLAlchemy、SQLite、openpyxl、python-docx、PaddleOCR、智谱 GLM API',
       ],
     },
   ],
@@ -757,6 +796,14 @@ const examDesk = (() => {
       toast(`报名名单已更新：新增 ${added} 人，更新 ${accepted.length - added} 人`);
     };
   }
+  function sampleImport(exams) {
+    return parseRows([columns, ...sampleRows(exams)], '虚构示例.xlsx');
+  }
+  function openSample() {
+    openDialog('按模板生成考试名单', `<p class="muted">${label()} · ${state.exams.city || '全部城市'}。已按城市和考试日期匹配 3 条虚构报名记录。核对后确认导入，即可在月度报表导出名单。</p>
+      <div id="exam-preview" aria-live="polite"></div>`, 'resume exam-import sample-preview');
+    preview(sampleImport(filtered()), '');
+  }
   function openImport() {
     const exams = filtered();
     openDialog('导入考试报名', `<p class="muted">${label()} · ${state.exams.city || '全部城市'}。仅在本机读取虚构数据，刷新即清空。请勿上传真实学员资料。</p>
@@ -791,12 +838,11 @@ const examDesk = (() => {
     select('#sample-import').onclick = () => {
       version++;
       input.value = '';
-      const sample = sampleRows(target.value ? [findSession(target.value)] : exams);
-      rows = parseRows([columns, ...sample], '虚构示例.xlsx');
+      rows = sampleImport(target.value ? [findSession(target.value)] : exams);
       preview(rows, target.value);
     };
   }
-  return {create, calendar, monthly, changeFilter, openSession, openImport, template, exportMonth, exportSession};
+  return {create, calendar, monthly, changeFilter, openSession, openImport, openSample, template, exportMonth, exportSession};
 })();
 
 const icons = {
@@ -842,7 +888,7 @@ function displayScreen(index) {
   select('#try-screen').hidden = !action;
   select('#try-screen').dataset.action = action || '';
   select('#screens').innerHTML = screens.map(([name], position) => `<button data-screen="${position}" aria-pressed="${position === index}">${name}</button>`).join('');
-  select('#screen').innerHTML = `<img loading="lazy" alt="${label} · 原平台截图" width="1536" height="960" src="${path}">`;
+  select('#screen').innerHTML = `<img alt="${label} · 原平台截图" width="1536" height="960" src="${path}">`;
   select('#caption').textContent = caption;
 }
 function enlarge() {
@@ -1142,6 +1188,16 @@ function filterProjects() {
   select('#rows').innerHTML = projectRows(select('#search').value, select('#status').value);
 }
 const actions = {
+  noticeDemo: () => showView('send'),
+  sampleRoster: () => {
+    showView('monthly');
+    examDesk.openSample();
+  },
+  certificates: () => {
+    displayScreen(screens.findIndex(([name]) => name === '证书管理'));
+    select('.gallery').scrollIntoView({block: 'start'});
+    select('#screen').focus({preventScroll: true});
+  },
   resume, weekly, enlarge, match, confirm: confirmScores, new: newProject, copy: copyText,
   schedule: () => showView('calendar'), registrations: () => showView('monthly'),
   importRoster: examDesk.openImport, exportMonth: examDesk.exportMonth, template: examDesk.template,
@@ -1213,7 +1269,7 @@ dialog.addEventListener('submit', event => {
 });
 function updateNavigation() {
   const nearEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-  const active = nearEnd ? '#platform' : ['#platform', '#contracts', '#process', '#demo'].find(id => select(id).getBoundingClientRect().top < 140);
+  const active = nearEnd ? '#process' : ['#process', '#contracts', '#demo', '#platform'].find(id => select(id).getBoundingClientRect().top < 140);
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
