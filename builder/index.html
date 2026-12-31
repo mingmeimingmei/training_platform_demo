@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>陈美璇 · AI Builder 作品集｜培训管理平台与合同查询</title>
+  <meta name="description" content="陈美璇的 AI 应用作品集：体验考试名单比对、报名导入和合同实施查询，了解我如何用 AI 辅助开发、生成培训周报。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/sheetjs/xlsx.full.min.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="exams.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="overview">
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#overview"><img width="34" height="34" src="mark.svg" alt="">陈美璇 · 作品集</a>
+      <nav aria-label="页面导航">
+        <a href="#demo">在线体验</a>
+        <a href="#process">我怎么用 AI</a>
+        <a href="#contracts">合同查询</a>
+        <a href="#platform">原平台截图</a>
+      </nav>
+      <button class="resume-button" data-action="resume"><span data-icon="file"></span>个人简历<span data-icon="external"></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <div class="eyebrow">AI 应用开发 / AI BUILDER</div>
+        <h1 id="title">培训管理<span>平台</span></h1>
+        <p>做培训运营时，我常要对着几张 Excel 表逐个核对学员。<br>我梳理了从报名到发证的流程，用 AI 辅助编程做了这个平台。</p>
+        <div class="actions">
+          <button class="primary" data-action="compare">体验名单比对<span data-icon="right"></span></button>
+          <a class="button" href="#process">我怎么用 AI<span data-icon="down"></span></a>
+        </div>
+      </div>
+      <img class="art" src="workflow.svg" alt="AI 辅助开发，连接表格、学员、文档与统计分析" width="600" height="380">
+    </section>
+    <div class="wrap demo-heading"><h2>培训管理工作台</h2><p>推荐从成绩管理开始：用示例名单比对，再确认更新，看看哪些学员还需要人工核实。</p>
+    </div>
+    <section id="demo" class="wrap workspace" aria-label="培训运营交互演示">
+      <aside>
+        <div class="workspace-title"><span data-icon="grid"></span>培训管理平台</div>
+        <div id="tabs" role="group" aria-label="工作台功能"></div>
+        <button class="reset" data-action="reset"><span data-icon="reset"></span>重置演示</button>
+      </aside>
+      <div id="panel" tabindex="-1"></div>
+    </section>
+    <div class="wrap privacy"><span data-icon="shield"></span>仅使用虚构数据，操作只在当前页面生效。请勿输入真实个人信息。</div>
+
+    <section id="process" class="wrap process">
+      <div class="eyebrow">MY ROLE</div>
+      <h2>我怎么用 AI</h2>
+      <div class="notes">
+        <article><span>01 / 模型接入</span><h3>让模型起草培训周报</h3><p>我用 Python 汇总在办项目、已结项培训和近期考试，再把这些数据交给智谱 GLM，按固定提纲撰写周报。项目数量由程序统计，模型负责组织文字。</p><button data-action="weekly">看输入和周报示例 <span data-icon="right"></span></button></article>
+        <article><span>02 / 辅助开发</span><h3>同一份报名表传两次呢？</h3><p>我定义导入规则，用 AI 辅助写代码和测试。验收时，把导出的月度名单再导入一次，检查重复记录是否跳过，再切换月份确认没有改动其他场次。</p><button data-action="registrations">试试导入和导出 <span data-icon="right"></span></button></article>
+        <article><span>03 / 人工复核</span><h3>没出现在名单里就没通过吗？</h3><p>通过名单可能不全，还可能混有其他班的学员。我没有让模型猜成绩，而是用规则比对、人工确认。只更新匹配的人，其余保留原状态。</p><button data-action="compare">核对一份名单 <span data-icon="right"></span></button></article>
+      </div>
+    </section>
+    <section class="wrap contracts" id="contracts" aria-labelledby="contract-title">
+      <div class="eyebrow">第二个作品 / 自助查询</div>
+      <h2 id="contract-title">合同实施情况查询</h2>
+      <p>销售想知道一份合同分了几批、哪些学员还没排课。以前要找教务翻表，现在可以用合同号、学员或销售姓名自己查。</p>
+      <div class="contract-desk">
+        <form id="contract-form">
+          <label>查询方式<select id="contract-type"><option value="contract">合同号</option><option value="student">学员姓名</option><option value="sales">销售姓名</option></select></label>
+          <label>查询内容<input id="contract-key" maxlength="48" autocomplete="off" required placeholder="只使用下方虚构示例"></label>
+          <button class="primary">查询</button>
+        </form>
+        <div id="contract-samples" class="actions"></div>
+        <div id="contract-results" aria-live="polite"></div>
+      </div>
+      <div class="contract-footer"><span>站内精简版 · 虚构数据，仅在本页查询</span><a href="https://mingmeimingmei.github.io/query-system-demo/" target="_blank" rel="noopener noreferrer">打开原版演示 <span data-icon="external"></span></a></div>
+    </section>
+    <section class="wrap gallery" id="platform" aria-label="原平台展示">
+      <div class="gallery-head"><h2>培训平台原始界面</h2><span>静态截图 · 虚构数据</span></div>
+      <div id="screens" role="group" aria-label="切换原平台截图"></div>
+      <button id="screen" data-action="enlarge" aria-label="放大当前截图"></button>
+      <div class="gallery-caption"><p id="caption" aria-live="polite"></p><div class="actions"><button id="try-screen" class="primary" hidden>在线体验</button><button data-action="enlarge">放大查看 <span data-icon="external"></span></button></div></div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#overview"><img width="26" height="26" src="mark.svg" alt="">Training Platform</a><button data-action="resume">查看个人简历<span data-icon="external"></span></button></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>请启用 JavaScript 体验交互工作台。</noscript>
+</body>
+</html>
