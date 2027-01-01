@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
 <meta content="noindex, nofollow" name="robots"/>
-<meta content="script-src 'self' 'sha256-tKs2hYS3PORXFnxMmXKTHZFlrW/7H7lSNaX/1xTS2tE='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="script-src 'self' 'sha256-FecpM2ziKu3rDo7KPdrzrurItWOb8fy1MJei/RxhngI='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
 <title>培训服务 AI 问答助手｜陈美璇 · 交互作品</title>
 <meta content="我把学员咨询整理成 7 类 FAQ，用不同问法检查回答是否有依据。选择一个问题，看看哪些信息可以直接回答、哪些需要教务核实。" name="description"/>
 <link href="mark.svg" rel="icon" type="image/svg+xml"/>
@@ -491,7 +491,7 @@ main { padding-bottom: 48px; }
 <details name="topic" open="">
 <summary>成绩查询｜通过名单里没有我，是不是没过？</summary>
 <p>目前还不能确认。请先核对报考场次和正式成绩；如果信息不一致，请联系教务核实，暂时不用急着报补考。</p>
-<small>核验依据：只有通过名单，没有个人成绩。未匹配者应保留原状态。可到下方工作台实际比对。</small>
+<small>核验依据：只有通过名单，没有个人成绩。名单里找不到姓名，不能据此判定考试未通过。</small>
 </details>
 <details name="topic">
 <summary>课程安排｜本月没时间，下一期哪天开课？</summary>
@@ -526,18 +526,9 @@ main { padding-bottom: 48px; }
 </section>
 
 
-<div class="wrap demo-heading"><h2>培训平台实操</h2><p>示例班有 12 人。比对后，检查哪些人匹配、哪些人仍待核实，再决定是否更新成绩。</p>
-<button data-action="compare"><span data-icon="award"></span>体验名单比对</button>
-</div>
-<section aria-label="培训运营交互演示" class="wrap workspace" id="demo">
-<aside>
-<div class="workspace-title"><span data-icon="grid"></span>培训管理平台</div>
-<div aria-label="工作台功能" id="tabs" role="group"></div>
-<button class="reset" data-action="reset"><span data-icon="reset"></span>重置演示</button>
-</aside>
-<div id="panel" tabindex="-1"></div>
-</section>
-<div class="wrap privacy"><span data-icon="shield"></span>仅使用虚构数据，操作只在当前页面生效。请勿输入真实个人信息。</div>
+
+
+
 <section aria-labelledby="contract-title" class="wrap contracts" hidden="" id="contracts">
 <div class="project-heading">
 <h2 class="project-title" id="contract-title"><span class="project-number">02</span>合同实施查询系统</h2>
@@ -597,18 +588,7 @@ main { padding-bottom: 48px; }
 </ol>
 <button class="weekly-link" data-action="weekly">查看原平台的 GLM 周报示例 <span data-icon="right"></span></button>
 </section>
-<section class="wrap" hidden="" id="platform">
-
-<div class="gallery">
-<div class="gallery-head"><h2>原平台界面</h2><span>虚构数据 · 点击截图可放大</span></div>
-<div aria-label="切换原平台截图" id="screens" role="group"></div>
-<button aria-label="放大当前截图" data-action="enlarge" id="screen">
-
-<span id="screen-status" role="status"></span>
-</button>
-<div class="gallery-caption"><p aria-live="polite" id="caption"></p><div class="actions"><button class="primary" hidden="" id="try-screen">在线体验</button><button data-action="enlarge">放大查看 <span data-icon="external"></span></button></div></div>
-</div>
-</section></main>
+</main>
 
 <dialog aria-labelledby="dialog-title" id="dialog"></dialog>
 <div id="toast" role="status"></div>
@@ -1401,14 +1381,16 @@ window.addEventListener('scroll', updateNavigation, {passive: true});
 function openExamLink() {
   if (location.hash === '#calendar' || location.hash === '#monthly') showView(location.hash.slice(1));
 }
-window.addEventListener('hashchange', openExamLink);
 if (cover) {
   select('#screens').innerHTML = screens.map(([name], index) => `<button data-screen="${index}">${name}</button>`).join('');
   displayScreen(0);
   warmGallery();
 }
-render();
-openExamLink();
+if (panel) {
+  render();
+  openExamLink();
+  window.addEventListener('hashchange', openExamLink);
+}
 updateNavigation();
 
 const reviewCases = [
@@ -1444,14 +1426,15 @@ function reviewReply(index) {
       for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
       const matches = (choice.dataset.publish === 'yes') === item.publish;
       const last = index === reviewCases.length - 1;
+      const finishLabel = panel ? '去平台比对通过名单' : '完成审核';
       const feedback = dialog.querySelector('[role=status]');
       feedback.innerHTML = `<strong>${matches ? '判断一致' : '再看一下依据'} · ${item.publish ? '可直接发送' : '需要修改'}</strong>
         <p>${item.reason}</p><p><b>我的处理方式：</b>${item.rule}</p>
-        <button class="primary">${last ? '去平台比对通过名单' : '下一条回复'} ${icon('right')}</button>`;
+        <button class="primary">${last ? finishLabel : '下一条回复'} ${last && !panel ? '' : icon('right')}</button>`;
       feedback.querySelector('button').onclick = () => {
         if (!last) return reviewReply(index + 1);
         dialog.close();
-        actions.compare();
+        if (panel) actions.compare();
       };
       feedback.scrollIntoView({block: 'nearest'});
     };
