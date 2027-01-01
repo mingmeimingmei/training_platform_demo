@@ -6,9 +6,9 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
 <meta content="noindex, nofollow" name="robots"/>
-<meta content="script-src 'self' 'sha256-Hk+NOpV1I38/i6vOLVRKu9+r2u1WfS55pJBgAPXdw0U='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="script-src 'self' 'sha256-1Ct48J+XfxoIE074nbmzLWKdB8iauxhRtcRy8/ObgOo='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
 <title>陈美璇 · 企业 AI 落地 · 业务型 AI Builder｜杭州</title>
-<meta content="我用 AI 把每月手工拼表改成按场次生成名单，把销售找教务翻表改成自助查询。下面可以亲手试试：同一份报名表导入两次，会不会多算人？" name="description"/>
+<meta content="我和 AI 一起做了三个培训业务工具：按模板生成考试名单，让销售自助查合同进度，用问答助手回复学员咨询。作品集记录了我如何说清需求、反馈错例和验证结果。" name="description"/>
 <link href="mark.svg" rel="icon" type="image/svg+xml"/>
 
 
@@ -455,7 +455,19 @@ body.ops { --blue: #00766d; --pale: #eefaf7; background: radial-gradient(ellipse
   .review .dialog-head h2 { font-size: 17px; }
 }
 @media print { .role-intro { display: none; } }
-</style></head>
+
+            .role-intro h1 span { white-space: nowrap; }
+            .role-intro h1 span::before { content: ' · '; }
+            .role-intro p a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+            .portfolio-links { display: flex; gap: 5px; }
+            .portfolio-links a:first-child { flex: 1; }
+            .portfolio-links a[download] { padding-inline: 10px; color: var(--blue); }
+            @media (max-width: 740px) {
+              .role-intro h1 span { display: block; }
+              .role-intro h1 span::before { content: none; }
+              .role-intro .actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+              .portfolio-links { grid-column: 1 / -1; grid-row: 2; }
+            }</style></head>
 <body class="builder" id="overview">
 <header>
 <div class="wrap topbar">
@@ -469,8 +481,12 @@ body.ops { --blue: #00766d; --pale: #eefaf7; background: radial-gradient(ellipse
 <button class="resume-button" data-action="resume"><span data-icon="file"></span>个人简历<span data-icon="external"></span></button>
 </div>
 </header>
-<main><div class="role-intro wrap"><div class="eyebrow">杭州  /  AI BUILDER</div><h1>企业 AI 落地 · 业务型 AI Builder</h1><p>我用 AI 把每月手工拼表改成按场次生成名单，把销售找教务翻表改成自助查询。下面可以亲手试试：同一份报名表导入两次，会不会多算人？</p>
-<div class="actions"><button class="primary" data-action="sampleRoster">试用名单导入  →</button><a class="button" href="resume.pdf" rel="noopener" target="_blank">一页简历 PDF <span data-icon="external"></span></a></div></div>
+<main><div class="role-intro wrap"><div class="eyebrow">杭州  /  AI BUILDER</div><h1>企业 AI 落地<span>业务型 AI Builder</span></h1><p>我和 AI 一起做了三个培训业务工具：按模板生成考试名单，让销售自助查合同进度，用<a href="../ai-ops/faq.html">问答助手</a>回复学员咨询。作品集记录了我如何说清需求、反馈错例和验证结果。</p>
+<div class="actions"><button class="primary" data-action="sampleRoster">试用名单导入  →</button>
+<div class="portfolio-links">
+<a class="button" href="portfolio.pdf" rel="noopener" target="_blank">作品集 PDF · 3 页<span data-icon="external"></span></a>
+<a aria-label="下载作品集 PDF" class="button" download="陈美璇_AI应用作品集.pdf" href="portfolio.pdf" title="下载作品集 PDF"><span data-icon="down"></span></a>
+</div><a class="button" href="resume.pdf" rel="noopener" target="_blank">一页简历 PDF <span data-icon="external"></span></a></div></div>
 <section aria-labelledby="title" class="wrap" id="platform">
 <div class="project-heading">
 <h2 class="project-title" id="title"><span class="project-number">01</span>培训管理平台</h2>
@@ -1351,14 +1367,16 @@ window.addEventListener('scroll', updateNavigation, {passive: true});
 function openExamLink() {
   if (location.hash === '#calendar' || location.hash === '#monthly') showView(location.hash.slice(1));
 }
-window.addEventListener('hashchange', openExamLink);
 if (cover) {
   select('#screens').innerHTML = screens.map(([name], index) => `<button data-screen="${index}">${name}</button>`).join('');
   displayScreen(0);
   warmGallery();
 }
-render();
-openExamLink();
+if (panel) {
+  render();
+  openExamLink();
+  window.addEventListener('hashchange', openExamLink);
+}
 updateNavigation();
 </script></body>
 </html>
