@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="script-src 'self' 'sha256-R1lh4wLBvJAH3wnwr9nB3jzSjsbdG3H9ZhuTZAmpa4M='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<title>陈美璇 · 企业 AI 落地 · 业务型 Builder｜杭州</title>
+<meta content="我做了 7 年多认证培训运营。过去每月都要手工拼表排考，现在我和 AI 把这件事做成了工具：导入一次，按场次生成名单，确认后再导出。" name="description"/>
+<link href="mark.svg" rel="icon" type="image/svg+xml"/>
+
+
+
+
+<style>:root {
+  --ink: #101d36;
+  --blue: #245ffc;
+  --muted: #62718b;
+  --line: #e3e9f3;
+  --pale: #f5f8ff;
+  font: 15px/1.65 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 94px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, h4, p { margin: 0; }
+body { background: radial-gradient(ellipse 55% 520px at 78% 235px, #e2eeff99, transparent), linear-gradient(180deg, #fafdff, #f3f7ff 650px, #fafcff 1200px, white); }
+body:has(dialog[open]) { overflow: hidden; }
+button, select, input, textarea { color: inherit; font: inherit; }
+button, a, select, summary { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+button, .button, .actions, .brand, .topbar, nav, .panel-head, .workspace-title, h2, h3, .kpi-label, .legend button, .privacy, footer, .dialog-head, .document-controls, .filters { display: flex; align-items: center; }
+button, .button {
+  justify-content: center; gap: 8px; min-height: 38px; padding: 7px 15px; border: 1px solid #dae2ef; border-radius: 9px; background: white;
+  white-space: nowrap; font-size: 14px; font-weight: 550; line-height: 1.45; transition: background .17s, border-color .17s, box-shadow .17s, transform .17s;
+}
+button:hover, .button:hover { background: var(--pale); border-color: #b6caff; }
+button:active, .button:active { transform: translateY(1px); }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid #81a7ff; outline-offset: 2px; }
+svg { flex-shrink: 0; vertical-align: middle; }
+button svg, .button svg { width: 17px; height: 17px; }
+.primary { color: white; background: var(--blue); border-color: var(--blue); box-shadow: 0 3px 7px #245ffc19; }
+.primary:hover { background: #124ae0; border-color: #124ae0; box-shadow: 0 4px 12px #245ffc38; }
+.wrap { width: min(1180px, 89%); margin-inline: auto; }
+header { position: sticky; top: 0; z-index: 5; background: #ffffffed; backdrop-filter: blur(18px); border-bottom: 1px solid #e6edf7; }
+.topbar, footer, .panel-head, .dialog-head, .document-controls, h3 { justify-content: space-between; }
+.topbar { height: 72px; }
+.brand { gap: 9px; font: 750 25px/1 'Segoe UI', Arial, sans-serif; letter-spacing: -1px; }
+nav { align-self: stretch; gap: clamp(16px, 3vw, 48px); }
+nav a { height: 100%; }
+nav a { display: grid; place-items: center; position: relative; color: #506079; font-weight: 550; }
+nav a[aria-current], nav a:hover { color: var(--blue); }
+nav a[aria-current]::after { content: ''; position: absolute; bottom: 0; width: 27px; height: 3px; border-radius: 5px; background: var(--blue); }
+.resume-button { color: #fff; background: var(--ink); border-color: var(--ink); min-height: 40px; }
+.resume-button:hover { background: #263b63; border-color: #263b63; }
+.resume-button svg:last-child { width: 15px; }
+.project-heading { display: grid; grid-template-columns: 1fr auto; gap: 13px 24px; align-items: center; margin: 36px 0 24px; }
+.project-heading .project-title { display: flex; align-items: center; gap: 18px; font-size: clamp(34px, 3.2vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
+.project-number { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 17px 17px 17px 4px; color: white; background: linear-gradient(135deg,#518fff,#1848e9); box-shadow: 0 6px 16px #245ffc2b; font: 750 26px/1 'Segoe UI', Arial, sans-serif; letter-spacing: -.04em; }
+.project-heading p { grid-column: 1 / -1; color: #52627d; font-size: 16px; line-height: 1.8; text-wrap: pretty; }
+.project-heading :is(button,.button) { padding: 12px 21px; font-size: 15px; gap: 12px; border-radius: 11px; }
+.contracts .project-number { background: linear-gradient(135deg,#19b9b0,#007e80); box-shadow: 0 6px 16px #00928a29; }
+.contracts .button { color: #007572; border-color: #bcdedc; }
+.contracts .button:hover { background: #effbf9; }
+.eyebrow { display: flex; align-items: center; gap: 11px; font: 700 12px/1.4 'Segoe UI', Arial, sans-serif; color: var(--blue); letter-spacing: 2px; }
+.eyebrow::before { content: ''; width: 26px; height: 2px; background: currentColor; }
+.actions { gap: 12px; }
+.gallery { border-radius: 18px; background: white; border: 1px solid #dce5f5; box-shadow: 0 14px 55px #294f9714; overflow: hidden; }
+.gallery-head, .gallery-caption { display: flex; align-items: center; justify-content: space-between; padding: 20px 25px; gap: 10px; }
+.gallery-head span, .gallery-caption p, .demo-heading p { font-size: 14px; color: var(--muted); }
+.gallery-head h2::before, .demo-heading h2::before { content: ''; width: 5px; height: 1em; border-radius: 4px; background: var(--blue); }
+#screens { display: grid; grid-template-columns: repeat(8, 1fr); padding: 0 20px 16px; gap: 8px; }
+#screens button { border: none; background: #f3f6fb; color: #465773; }
+#screens button:hover { background: #e5ecff; }
+#screens [aria-pressed=true], #screens [aria-pressed=true]:hover { background: var(--blue); color: white; }
+#screen { display: block; padding: 0; width: 100%; border: none; border-radius: 0; cursor: zoom-in; }
+#screen img { display: block; width: 100%; height: auto; }
+.lightbox { width: min(97vw, 1570px); padding: 14px; max-height: 96dvh; }
+.lightbox .dialog-head { margin-bottom: 12px; }
+.zoom { overflow: auto; max-height: 81dvh; }
+.zoom img { display: block; width: 100%; min-width: 1152px; }
+.demo-heading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; margin-block: 42px 18px; }
+.demo-heading button { grid-column: 2; grid-row: 1/3; color: var(--blue); border-color: #bed0ff; }
+.demo-heading h2 { font-size: 25px; margin-bottom: 6px; }
+.workspace { display: grid; grid-template-columns: 193px minmax(0, 1fr); background: #fff; border: 1px solid #dce5f5; border-radius: 20px; box-shadow: 0 18px 64px #294f9710, 0 3px 10px #30579c05; }
+aside { background: linear-gradient(180deg, #1a1a2e, #16213e); color: white; border-radius: 20px 0 0 20px; padding: 27px 15px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; }
+.workspace-title { padding-left: 12px; gap: 10px; font-size: 17px; font-weight: 700; height: 36px; }
+.workspace-title svg { fill: currentColor; stroke-width: 1; }
+#tabs { position: relative; display: grid; gap: 7px; }
+aside button { padding: 12px 15px; justify-content: start; color: #d0d9ef; background: transparent; border: 0; font-size: 15px; gap: 12px; }
+aside button svg { width: 19px; height: 19px; }
+aside button:hover { color: white; background: #ffffff12; }
+aside [aria-pressed=true] { color: white; background: #293979; font-weight: 650; }
+.reset { margin-top: auto; font-size: 14px; }
+#panel { padding: 26px 30px 30px; outline: none; min-width: 0; min-height: 535px; }
+h2 { font-size: 22px; gap: 12px; line-height: 1.45; letter-spacing: -.025em; }
+h3 { font-size: 16px; }
+h2 small { display: inline-flex; align-items: center; gap: 6px; border-radius: 30px; padding: 4px 9px; font-size: 12px; background: #eafaf5; color: #11856a; font-weight: 500; letter-spacing: 0; }
+h2 small::before { content: ''; width: 6px; height: 6px; background: #13bc90; border-radius: 100%; }
+.panel-head { margin-bottom: 22px; gap: 12px; }
+select, input, textarea, .picker { min-width: 0; padding: 8px 12px; border: 1px solid #dce3ef; border-radius: 8px; background: white; font-size: 14px; }
+select:hover, input:hover, textarea:hover, .picker:hover { border-color: #9bb5fa; }
+.picker { display: inline-flex; align-items: center; position: relative; padding: 0; }
+.picker select { appearance: none; padding: 7px 32px 7px 36px; background: transparent; border: none; height: 36px; }
+.picker svg { position: absolute; left: 11px; width: 16px; pointer-events: none; color: var(--muted); }
+.picker svg:last-child { left: auto; right: 9px; }
+.metrics, .charts { display: grid; gap: 16px; }
+.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpi, .card, .paper { border: 1px solid var(--line); border-radius: 14px; background: white; min-width: 0; }
+.kpi { position: relative; padding: 17px 18px 16px; display: block; text-align: left; line-height: 1.3; }
+.kpi:hover { box-shadow: 0 4px 16px #082d7a0b; border-color: #b7ccfa; background: #fbfdff; }
+.kpi-label { color: #53617c; gap: 9px; font-weight: 500; }
+.kpi-label i { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, white); }
+.kpi-label svg { width: 18px; height: 18px; stroke-width: 2; }
+.kpi b, .donut b { display: block; font: 700 clamp(24px, 2.1vw, 32px)/1.2 'Segoe UI', Arial, sans-serif; letter-spacing: -.035em; margin: 13px 0 7px; }
+.change { font-size: 12px; font-weight: 400; color: var(--muted); }
+.change strong { color: #009774; margin-left: 4px; }
+.change .negative { color: #d05b26; }
+.mini { position: absolute; width: min(32%, 72px); right: 15px; bottom: 16px; color: var(--accent); overflow: visible; }
+.charts { grid-template-columns: 1.55fr 1fr; margin-top: 20px; }
+.card { padding: 19px 21px; }
+.card h3 span { color: var(--muted); font-weight: 400; font-size: 12px; }
+.card button, .timeline button, .row button, footer button { padding: 0; background: none; color: var(--blue); border: none; gap: 4px; font-size: 13px; min-height: 26px; }
+.card button:hover, .timeline button:hover, .row button:hover, footer button:hover { color: #0b40b5; }
+.card button svg, .row button svg { width: 15px; }
+.plot { height: 148px; position: relative; margin: 38px 18px 32px 40px; }
+.plot > svg { width: 100%; height: 100%; overflow: visible; position: absolute; }
+.gridline { position: absolute; width: 100%; border-top: 1px dashed #e2e9f5; }
+.gridline span, .point span { font-size: 12px; font-weight: 400; color: var(--muted); }
+.gridline span { position: absolute; right: calc(100% + 9px); transform: translateY(-50%); }
+.point { position: absolute; top: 0; bottom: -30px; width: min(19%, 54px); transform: translateX(-50%); }
+.point:active { transform: translateX(-50%); }
+.point::before { content: ''; width: 7px; height: 7px; background: white; border: 2px solid #326dff; border-radius: 50%; position: absolute; bottom: calc(var(--height) * .831 + 25px); }
+.point:is(:hover, :focus-visible, [aria-pressed=true])::before { background: #326dff; box-shadow: 0 0 0 5px #326dff22; }
+.point span { position: absolute; bottom: 0; }
+.point b { display: none; position: absolute; bottom: calc(var(--height) * .831 + 44px); padding: 3px 7px; border-radius: 6px; background: var(--ink); color: white; font-size: 12px; }
+.point:is(:hover, :focus-visible) b { display: block; }
+.breakdown { display: flex; align-items: center; justify-content: space-evenly; gap: 8%; height: calc(100% - 26px); }
+.donut { flex: none; width: 48%; max-width: 155px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
+.donut div { background: white; width: 74%; height: 74%; border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--muted); font-size: 12px; }
+.donut b { margin: 0; color: var(--ink); }
+.legend { flex: 1; max-width: 126px; }
+.legend button { width: 100%; color: #54627c; gap: 7px; height: 36px; font-weight: 400; }
+.legend b { margin-left: auto; color: var(--ink); font-size: 15px; }
+.dot { width: 8px; height: 8px; display: inline-block; border-radius: 50%; }
+.tone0 { background: #326dff; }
+.tone1 { background: #26c7aa; }
+.tone2 { background: #ffb55c; }
+.privacy { font-size: 13px; justify-content: center; gap: 6px; margin-top: 20px; color: var(--muted); }
+.privacy svg { width: 16px; }
+.process { margin-block: 74px; }
+.process h2 { font-size: 32px; margin: 12px 0 20px; }
+.role-summary { color: #52627d; line-height: 1.9; font-size: 16px; max-width: 64em; }
+.role-summary strong { color: var(--ink); }
+.timeline { list-style: none; padding: 0; margin: 32px 0 22px; }
+.timeline li { position: relative; display: grid; grid-template-columns: 116px 1fr; gap: 22px; }
+.timeline li:not(:last-child)::before { content: ''; position: absolute; left: 104px; top: 15px; bottom: -15px; width: 2px; background: #dae5ff; }
+.timeline time { color: var(--blue); font: 700 16px/30px 'Segoe UI', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.timeline time::after { content: ''; position: absolute; left: 99px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px #edf3ff; }
+.timeline li:not(:last-child) > div { padding-bottom: 28px; }
+.timeline h3 { font-size: 20px; line-height: 1.5; }
+.timeline p { color: #465771; margin-top: 6px; line-height: 1.85; max-width: 60em; }
+.timeline strong { color: var(--ink); }
+.timeline button { margin-top: 7px; }
+.weekly-link { margin-left: 138px; color: var(--blue); }
+.contracts { margin-top: 56px; border-top: 1px solid #dce5f5; }
+.contracts .primary { background: #007e80; border-color: #007e80; }
+.contracts .primary:hover { background: #00696b; }
+.contract-desk { margin-block: 20px 12px; padding: 28px; border: 1px solid #dce5f5; border-radius: 18px; background: white; box-shadow: 0 12px 45px #294f970c; }
+#contract-form { grid-template-columns: 1fr 2.5fr 120px; align-items: end; }
+#contract-form :is(select, input, button) { height: 44px; width: 100%; }
+#contract-samples { margin: 14px 0 24px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+#contract-samples button { background: #edfaf8; color: #007572; border: none; min-height: 30px; padding: 5px 9px; font-size: 13px; }
+#contract-samples button:hover { background: #dbf5ef; }
+#contract-results h3 { font-size: 16px; margin-bottom: 12px; }
+#contract-results article { display: grid; grid-template-columns: 150px 255px 1fr; gap: 12px; border-top: 1px solid var(--line); padding: 15px 0; font-size: 14px; }
+#contract-results span { color: #52627d; }
+footer { border-top: 1px solid var(--line); padding-block: 28px; }
+footer .brand { font-size: 20px; }
+footer button { font-size: 15px; }
+.filters, .document-controls { gap: 14px; margin-bottom: 16px; }
+.filters input { width: 280px; }
+.rows { max-height: 390px; overflow: auto; }
+.row { display: grid; grid-template-columns: 2.2fr 1fr .8fr .85fr auto; gap: 12px; align-items: center; padding: 14px 8px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.row strong { color: var(--ink); word-break: break-word; }
+.row .dot { margin-right: 6px; }
+.muted { font-size: 14px; color: var(--muted); }
+.document-controls label, form label { display: grid; gap: 6px; font-size: 14px; min-width: 0; }
+.paper { padding: 24px 32px; line-height: 1.9; overflow-wrap: anywhere; }
+.paper h3 { font-size: 19px; margin-bottom: 16px; }
+.paper h4 { margin-top: 14px; }
+.paper p { margin-bottom: 10px; color: #53617c; }
+.sample-list, .comparison { border-radius: 12px; padding: 16px 20px; margin: 18px 0; background: var(--pale); overflow-wrap: anywhere; }
+.sample-list p, .comparison p { margin-top: 6px; color: #485a79; }
+.comparison .actions { margin-top: 14px; }
+.passed { color: #078460; }
+.exam-filters, .exam-stats, .exam-slot, .import-controls { display: grid; align-items: center; gap: 12px; }
+.exam-filters { grid-template-columns: 120px 110px 138px auto; margin-bottom: 18px; }
+.text-action { color: var(--blue); border: 0; padding-inline: 6px; background: transparent; font-size: 13px; }
+.exam-filters .text-action { justify-self: end; }
+.exam-help { margin-bottom: 12px; }
+.scroll-hint { display: none; }
+.exam-slot { grid-template-columns: 1.1fr 1.5fr 1fr .75fr auto; border-top: 1px solid var(--line); padding: 15px 6px; font-size: 14px; }
+.exam-slot p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.exam-date { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.exam-date span, .exam-group summary span { font-weight: 600; font-size: 12px; padding: 2px 9px; color: #264eca; background: #e4edff; border-radius: 6px; }
+.exam-slot button { color: var(--blue); font-size: 13px; }
+.exam-stats { grid-template-columns: repeat(5, 1fr); text-align: center; background: var(--pale); border-radius: 12px; padding: 14px 4px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+.exam-stats b { display: block; color: var(--ink); font-size: 22px; line-height: 1.3; }
+.exam-group { position: relative; margin-top: 10px; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+.exam-group summary { font-size: 14px; font-weight: 600; background: #f8faff; padding: 13px 105px 13px 14px; }
+.exam-group summary span { margin-left: 10px; }
+.exam-group > button { position: absolute; right: 10px; top: 6px; }
+.exam-group .muted { padding: 12px; }
+.exam-list { overflow: auto; max-height: 270px; }
+.exam-list table { margin: 0; font-size: 13px; }
+.exam-list th, .exam-list td { padding: 8px 13px; white-space: nowrap; }
+.exam-list th { position: sticky; top: 0; background: white; color: #52627d; }
+.exam-import .actions { flex-wrap: wrap; }
+.import-controls { grid-template-columns: 1fr 1fr; margin: 18px 0 12px; }
+.import-controls label { display: grid; gap: 6px; font-size: 14px; min-width: 0; }
+.import-controls select, .import-controls input { height: 42px; width: 100%; }
+#exam-preview:not(:empty) { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 16px; overflow-wrap: anywhere; }
+#exam-preview p { font-weight: 600; color: var(--blue); margin: 6px 0 10px; }
+#exam-preview tr td:first-child, #exam-preview tr td:last-child { min-width: 105px; white-space: normal; overflow-wrap: anywhere; }
+.exam-error { color: #ae4e19; }
+.row strong button { white-space: normal; text-align: left; }
+textarea { width: 100%; resize: vertical; display: block; margin: 12px 0 16px; padding: 12px 16px; font-size: 15px; line-height: 1.9; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+th, td { padding: 7px 5px; text-align: left; border-bottom: 1px solid var(--line); }
+td:not(:first-child) { white-space: nowrap; }
+dialog { width: min(440px, 93vw); max-height: 90dvh; border: 0; padding: 26px; color: inherit; border-radius: 18px; box-shadow: 0 24px 104px #06173936; }
+dialog::backdrop { background: #0b1e405e; backdrop-filter: blur(4px); }
+.dialog-head { margin-bottom: 22px; position: sticky; top: -1px; background: white; z-index: 1; }
+.dialog-head button { padding: 0 9px; }
+dialog .actions { margin-top: 20px; justify-content: end; }
+form { display: grid; gap: 16px; }
+.resume { width: min(820px, 94vw); }
+.cv { padding: 18px 14px; border-top: 1px solid var(--line); }
+.cv h2 { font-size: 29px; margin: 14px 0; }
+.cv h3 { margin: 20px 0 10px; font-size: 18px; }
+.cv a { color: var(--blue); }
+.cv ul { margin: 0; padding-left: 20px; }
+.cv li, .cv p { color: #465771; margin-block: 8px; }
+.resume iframe { width: 100%; height: 62dvh; border: 1px solid var(--line); margin-bottom: 15px; }
+#toast:not(:empty) { pointer-events: none; position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 93vw; padding: 11px 20px; color: white; border-radius: 10px; background: var(--ink); z-index: 8; box-shadow: 0 4px 30px #101d3620; }
+@media (max-width: 1150px) {
+  .wrap { width: 93%; }
+  .workspace { grid-template-columns: 167px minmax(0, 1fr); }
+  aside { padding-inline: 10px; }
+  #panel { padding: 24px 20px; }
+  .metrics, .charts { gap: 12px; }
+  .kpi { padding: 14px; }
+  .mini { right: 10px; width: 27%; }
+  .card { padding-inline: 15px; }
+  .charts { grid-template-columns: 1.3fr 1fr; }
+}
+@media (max-width: 960px) {
+  #screens { grid-template-columns: repeat(4, 1fr); }
+  .brand { font-size: 20px; }
+  nav { font-size: 13px; gap: 15px; }
+  .workspace { display: block; }
+  aside { flex-direction: row; align-items: center; border-radius: 18px 18px 0 0; border: none; border-bottom: 1px solid var(--line); padding: 10px; gap: 8px; }
+  .workspace-title { display: none; }
+  #tabs { display: grid; grid-template-columns: repeat(4, 1fr); flex: 1; gap: 2px; }
+  aside button { font-size: 14px; padding: 10px; gap: 6px; }
+  .reset { font-size: 0; gap: 0; margin: 0; }
+  #panel { min-height: 480px; }
+  #contract-results article { grid-template-columns: 150px 1fr; gap: 5px; }
+  #contract-results p { grid-column: 1 / -1; }
+  .document-controls { flex-wrap: wrap; }
+}
+@media (max-width: 740px) {
+  :root { scroll-padding-top: 110px; }
+  .topbar { height: 96px; flex-wrap: wrap; padding-top: 8px; }
+  nav { order: 3; width: 100%; height: 42px; justify-content: space-between; gap: 4px; font-size: 13px; }
+  .brand { font-size: 21px; gap: 6px; }
+  .brand img { width: 29px; height: 29px; }
+  .resume-button { font-size: 13px; min-height: 35px; padding: 7px 11px; }
+  .resume-button svg:first-child { display: none; }
+  .project-heading { margin: 24px 0 18px; gap: 10px; }
+  .project-heading .project-title { font-size: clamp(25px, 7vw, 32px); gap: 11px; }
+  .project-number { width: 40px; height: 40px; border-radius: 12px 12px 12px 3px; font-size: 19px; }
+  .project-heading p { font-size: 14px; }
+  .project-heading :is(button,.button) { min-height: 34px; padding: 6px 10px; font-size: 13px; gap: 4px; }
+  .workspace { border-radius: 16px; }
+  #panel { padding: 17px 14px; }
+  .panel-head { margin-bottom: 16px; flex-wrap: wrap; }
+  .panel-head h2 { font-size: 19px; }
+  .actions { gap: 8px; flex-wrap: wrap; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .kpi { padding: 13px; }
+  .kpi-label { font-size: 13px; gap: 6px; }
+  .kpi b { margin: 9px 0 5px; }
+  .charts { grid-template-columns: 1fr; }
+  .charts { margin-top: 12px; }
+  .breakdown { padding-block: 18px 4px; justify-content: center; height: auto; }
+  .donut { width: 43%; }
+  .privacy { font-size: 12px; align-items: start; }
+  .process { margin-block: 48px; }
+  .process h2 { font-size: 26px; margin: 8px 0 14px; }
+  .role-summary { font-size: 15px; }
+  .timeline { margin-top: 20px; }
+  .timeline li { display: block; padding-left: 28px; }
+  .timeline li:not(:last-child)::before { left: 8px; }
+  .timeline time::after { left: 3px; }
+  .timeline h3 { font-size: 18px; }
+  .timeline p { font-size: 14px; }
+  .weekly-link { margin-left: 28px; }
+  .contracts { margin-top: 36px; }
+  .contract-desk { padding: 16px; }
+  #contract-form { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; }
+  #contract-form button { grid-column: 1 / -1; }
+  #contract-form input, #contract-form select { font-size: 14px; padding-inline: 6px; }
+  #contract-results article { grid-template-columns: 1fr; }
+  .row { grid-template-columns: repeat(3, auto); padding: 14px 0; gap: 4px; font-size: 13px; }
+  .row strong { grid-column: 1 / 3; }
+  .row > button { grid-area: 1 / 3; justify-self: end; }
+  .row span:last-of-type { justify-self: end; }
+  .paper, dialog { padding: 16px; }
+  #screens { padding: 0 12px 12px; gap: 5px; }
+  #screens button { min-height: 34px; font-size: 13px; padding: 6px 0; }
+  .gallery-head, .gallery-caption { padding: 14px; }
+  .gallery-head h2 { font-size: 17px; }
+  .gallery-head span, .gallery-caption p { font-size: 12px; }
+  .gallery-caption button { font-size: 12px; padding: 6px; }
+  .gallery-caption { flex-wrap: wrap; }
+  .gallery-caption .actions { margin-left: auto; }
+  .demo-heading { margin-block: 28px 14px; }
+  .demo-heading p { grid-column: 1 / -1; }
+  .demo-heading button { grid-row: 1; font-size: 12px; padding: 6px 8px; min-height: 33px; }
+  .demo-heading h2 { font-size: 20px; }
+  .exam-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .exam-filters select { padding: 8px 4px; font-size: 13px; }
+  .exam-filters .text-action { grid-column: 1/-1; min-height: 28px; padding-block: 2px; }
+  .exam-slot { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .exam-slot > div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .exam-date { flex-direction: row; }
+  .exam-slot button { grid-column: 1/-1; }
+  .exam-stats { grid-template-columns: repeat(6, 1fr); gap: 8px; font-size: 12px; }
+  .exam-stats div { grid-column: span 2; }
+  .exam-stats div:nth-child(-n+2) { grid-column: span 3; }
+  .exam-group summary { padding: 14px 87px 14px 6px; font-size: 13px; }
+  .exam-group summary span { margin-left: 1px; padding-inline: 4px; }
+  .exam-group > button { right: 4px; gap: 3px; font-size: 12px; }
+  .exam-list td, .exam-list th { padding: 8px; }
+  .scroll-hint { display: inline; }
+  .import-controls { grid-template-columns: minmax(0, 1fr); }
+  .exam-import .actions { justify-content: flex-start; }
+  .sample-preview #exam-preview tr > :is(:first-child,:last-child) { display: none; }
+  .sample-preview #exam-preview :is(th,td) { padding-inline: 3px; font-size: 13px; }
+  .sample-preview .dialog-head h2 { font-size: 18px; }
+  .exam-head .actions button { font-size: 13px; gap: 4px; padding-inline: 8px; }
+  .sample-list, .comparison { font-size: 14px; padding: 12px; }
+  .cv { padding: 14px 0; }
+  .cv h2 { font-size: 23px; }
+  input, textarea { font-size: 16px; }
+  .document-controls label { width: 100%; }
+  .document-controls select { width: 100%; }
+  button, .button { padding: 8px 11px; }
+}
+@media (max-width: 570px) {
+  .project-heading { grid-template-columns: 1fr; }
+  .project-heading :is(button,.button) { grid-row: 3; justify-self: start; padding-inline: 13px; }
+  .eyebrow { font-size: 10px; }
+  .mini { width: 25%; right: 8px; }
+  .kpi { padding: 11px; }
+  .change { font-size: 11px; }
+  .panel-head .actions { width: 100%; justify-content: space-between; }
+  .panel-head .actions:empty { display: none; }
+  .picker select { font-size: 13px; padding-right: 28px; padding-left: 30px; }
+  .picker svg { left: 8px; }
+  .picker svg:last-child { left: auto; }
+  .filters { gap: 6px; }
+  .filters select { flex-shrink: 0; }
+  .filters input { width: 100%; }
+  #tabs button { flex-direction: column; }
+  aside { padding: 9px 6px; gap: 0; }
+  aside button { justify-content: center; padding: 7px 2px; font-size: 12px; gap: 5px; }
+  .reset { padding: 9px 3px; align-self: stretch; justify-content: center; }
+  .reset svg { width: 16px; }
+  .status h3, .trend h3 { font-size: 15px; }
+}
+@media (max-width: 360px) {
+  #screens button { font-size: 11px; }
+  nav { font-size: 12px; }
+  .exam-head .actions button { font-size: 12px; padding-inline: 5px; }
+  .mini { display: none; }
+  .kpi b { font-size: 20px; }
+  .panel-head .actions { gap: 4px; }
+  .panel-head button { font-size: 13px; padding-inline: 8px; }
+  aside button { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media print {
+  @page { margin: 18mm; }
+  body { background: white; }
+  body:has(dialog[open]) { overflow: visible; }
+  header, footer.wrap, #platform, .demo-heading, .process, .contracts, .privacy, aside, .panel-head, .document-controls, #toast, .dialog-head, dialog button, body:has(dialog[open]) main { display: none; }
+  .cv li, .cv p { font-size: 13px; margin-block: 5px; }
+  .cv h3 { font-size: 16px; margin: 12px 0 6px; }
+  dialog[open], .workspace, .paper, #panel, .cv { display: block; position: static; padding: 0; width: 100%; max-width: none; max-height: none; border: none; box-shadow: none; overflow: visible; }
+  dialog::backdrop { background: transparent; backdrop-filter: none; }
+}
+
+.role-intro {
+  display: grid; grid-template-columns: 1fr auto; gap: 9px 32px; align-items: center;
+  margin-top: 30px; padding-bottom: 25px; border-bottom: 1px solid #d4e1f4;
+}
+.role-intro .eyebrow { font-size: 12px; letter-spacing: 1.3px; }
+.role-intro h1 { font-size: clamp(29px, 3.1vw, 44px); line-height: 1.32; letter-spacing: -.035em; text-wrap: balance; }
+.role-intro p { color: #445674; font-size: 16px; max-width: 47em; text-wrap: pretty; }
+.role-intro .actions { grid-row: 1 / 4; grid-column: 2; align-items: stretch; flex-direction: column; gap: 9px; }
+.role-intro .button, .role-intro button { min-height: 44px; padding-inline: 20px; font-size: 15px; }
+#platform .project-heading { margin: 24px 0 17px; gap: 9px; }
+.project-heading .project-title { font-size: clamp(25px, 2.25vw, 34px); gap: 13px; }
+.project-heading .project-number { width: 42px; height: 42px; font-size: 20px; border-radius: 12px 12px 12px 3px; }
+#platform .project-heading p { font-size: 15px; }
+.recheck { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #edf4ff; border-radius: 10px; font-size: 14px; }
+.recheck button { color: var(--blue); }
+body.ops { --blue: #00766d; --pale: #eefaf7; background: radial-gradient(ellipse 65% 530px at 78% 180px, #d8f4ec, transparent), linear-gradient(#fcfffe, #f6fbfb 800px, white 1550px); }
+.ops .primary:hover { background: #005951; border-color: #005951; }
+.ops #platform .project-number { background: linear-gradient(140deg, #19b5a4, #00635e); }
+.ops .contracts .project-number { background: linear-gradient(140deg, #627eec, #3848ae); }
+.ops .role-intro { border-color: #c9e6e3; }
+.ops aside [aria-pressed=true] { background: #08635e; }
+.review { width: min(650px, 94vw); }
+.review h3 { margin: 14px 0; font-size: 21px; }
+.review blockquote { margin: 15px 0; padding: 16px; background: var(--pale); border-radius: 10px; }
+.review blockquote b { display: block; font-size: 13px; color: var(--blue); margin-bottom: 4px; }
+.review .actions { flex-wrap: wrap; justify-content: start; gap: 8px; }
+.review [aria-pressed=true] { background: var(--ink); color: white; }
+.review [role=status]:not(:empty) { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+.review [role=status] p { margin-block: 8px; }
+.review [role=status] button { margin-top: 16px; }
+@media (max-width: 740px) {
+  .role-intro { display: flex; flex-direction: column; align-items: flex-start; margin-top: 18px; gap: 8px; padding-bottom: 18px; }
+  .role-intro h1 { font-size: clamp(23px, 6.8vw, 31px); }
+  .role-intro p, #platform .project-heading p { font-size: 14px; }
+  .role-intro .actions { flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+  .role-intro .button, .role-intro button { padding: 7px 11px; min-height: 38px; font-size: 13px; gap: 4px; }
+  .role-intro .eyebrow { font-size: 10px; }
+  .project-heading .project-number { width: 34px; height: 34px; font-size: 16px; }
+  #platform .project-heading { margin: 18px 0 12px; }
+  .review .dialog-head h2 { font-size: 17px; }
+}
+@media print { .role-intro { display: none; } }
+</style></head>
+<body class="builder" id="overview">
+<header>
+<div class="wrap topbar">
+<a class="brand" href="#overview"><img alt="" height="34" src="mark.svg" width="34"/>陈美璇 · 作品集</a>
+<nav aria-label="页面导航">
+<a href="#platform">原平台界面</a>
+<a href="#demo">平台实操</a>
+<a href="#contracts">合同查询</a>
+<a href="#process">我怎么用 AI</a>
+</nav>
+<button class="resume-button" data-action="resume"><span data-icon="file"></span>个人简历<span data-icon="external"></span></button>
+</div>
+</header>
+<main><div class="role-intro wrap"><div class="eyebrow">杭州  /  AI BUILDER</div><h1>企业 AI 落地 · 业务型 Builder</h1><p>我做了 7 年多认证培训运营。过去每月都要手工拼表排考，现在我和 AI 把这件事做成了工具：导入一次，按场次生成名单，确认后再导出。</p>
+<div class="actions"><button class="primary" data-action="sampleRoster">试用名单导入  →</button><a class="button" href="resume.pdf" rel="noopener" target="_blank">一页简历 PDF <span data-icon="external"></span></a></div></div>
+<section aria-labelledby="title" class="wrap" id="platform">
+<div class="project-heading">
+<h2 class="project-title" id="title"><span class="project-number">01</span>培训管理平台</h2>
+
+<p>同一份报名表导入两次，会多算人吗？用 3 条虚构记录试一遍，再看系统如何处理重复项。</p>
+</div>
+<div class="gallery">
+<div class="gallery-head"><h2>原平台界面</h2><span>虚构数据 · 点击截图可放大</span></div>
+<div aria-label="切换原平台截图" id="screens" role="group"></div>
+<button aria-label="放大当前截图" data-action="enlarge" id="screen"></button>
+<div class="gallery-caption"><p aria-live="polite" id="caption"></p><div class="actions"><button class="primary" hidden="" id="try-screen">在线体验</button><button data-action="enlarge">放大查看 <span data-icon="external"></span></button></div></div>
+</div>
+</section>
+<div class="wrap demo-heading"><h2>培训平台实操</h2><p>从一份报名表开始：按城市和日期匹配场次，核对预览，确认后导出整月名单。</p>
+<button data-action="sampleRoster">试用模板导入</button>
+</div>
+<section aria-label="培训运营交互演示" class="wrap workspace" id="demo">
+<aside>
+<div class="workspace-title"><span data-icon="grid"></span>培训管理平台</div>
+<div aria-label="工作台功能" id="tabs" role="group"></div>
+<button class="reset" data-action="reset"><span data-icon="reset"></span>重置演示</button>
+</aside>
+<div id="panel" tabindex="-1"></div>
+</section>
+<div class="wrap privacy"><span data-icon="shield"></span>仅使用虚构数据，操作只在当前页面生效。请勿输入真实个人信息。</div>
+<section aria-labelledby="contract-title" class="wrap contracts" id="contracts">
+<div class="project-heading">
+<h2 class="project-title" id="contract-title"><span class="project-number">02</span>合同实施查询系统</h2>
+<a class="button" href="https://mingmeimingmei.github.io/query-system-demo/" rel="noopener noreferrer" target="_blank">打开原版演示<span data-icon="external"></span></a>
+<p>一份合同分几批上课，销售每次都要找教务翻表。我和 AI 把查询入口改成合同号、学员、销售三种。切换到“销售姓名”，查查周芳名下还有几个名额待排期。</p>
+</div>
+<div class="contract-desk">
+<form id="contract-form">
+<label>查询方式<select id="contract-type"><option value="contract">合同号</option><option value="student">学员姓名</option><option value="sales">销售姓名</option></select></label>
+<label>查询内容<input autocomplete="off" id="contract-key" maxlength="48" placeholder="只使用下方虚构示例" required=""/></label>
+<button class="primary">查询</button>
+</form>
+<div class="actions" id="contract-samples"></div>
+<div aria-live="polite" id="contract-results"></div>
+</div>
+<div class="privacy"><span data-icon="shield"></span>站内精简版 · 虚构数据，仅在本页查询</div>
+</section>
+<section class="wrap process" id="process">
+<div class="eyebrow">AI BUILDER · 协作案例</div>
+<h2>我怎么用 AI</h2>
+<p class="role-summary">我先讲清楚谁在什么环节需要什么结果，再把具体的错例交给 AI 修改。产品设计、编程和自动化测试主要由 AI 完成。我负责业务取舍、试用和结果核对。</p>
+<ol aria-label="培训平台的五次迭代" class="timeline">
+<li>
+<time datetime="2026-05">2026.05</time>
+<div><h3>让一张排课表生成不同课程的开班通知</h3>
+<p>我把原有通知和课表给 AI，要求按不同课程保留各自的课表和报考说明。只换课程名和日期还不够：如果当月没排课，就要找下一期。几轮调整后，上传一份排课表就能批量生成 Word 和 PDF。</p>
+<button data-action="noticeDemo">试用简版开班通知 <span data-icon="right"></span></button>
+</div>
+</li>
+<li>
+<time datetime="2026-06">2026.06</time>
+<div><h3>证书能识别了，为什么月报还要再填一次？</h3>
+<p>我想在月报名单里直接看到谁已拿证。实际识别时，OCR 有时会把英文标题当成证书编号。AI 调整了编号识别规则，再把核对到的证书关联到学员最近一次考试报名，让月报也能显示持证情况。</p>
+<button data-action="certificates">看原平台证书界面 <span data-icon="right"></span></button>
+</div>
+</li>
+<li>
+<time datetime="2026-07">2026.07</time>
+<div><h3>核对月度名单时，直接查清每位学员属于哪个班</h3>
+<p>初版要切到季度绩效页才能更新学员所属班级。我向 AI 解释：<strong>每个月排考前，教务就要按班级核对名单。</strong>于是把更新入口移到月度报表，核对时就能处理，不必在两个页面之间来回切换。</p>
+<button data-action="registrations">体验月度名单 <span data-icon="right"></span></button>
+</div>
+</li>
+<li>
+<time datetime="2026-11">2026.11</time>
+<div><h3>导入显示成功，班里却少了人</h3>
+<p>我请 AI 对照原表查漏，发现有些费用记进去了，学员却没建档。我明确了两条要求：培训名单以新表为准，考试记录不能被改写。AI 分开处理两类数据，在副本里连续导入两次：<strong>第一次补齐档案，第二次新增学员为 0，原有报名、成绩和证书都没变。</strong></p>
+</div>
+</li>
+<li>
+<time datetime="2026-12">2026.12</time>
+<div><h3>每月复制粘贴的考试名单，改成按模板导入</h3>
+<p>以前每到月底，我都要从报名表里逐批复制学员信息，再按城市和考试日期整理。我把现有月报交给 AI 作参考，提出<strong>填一次模板，就能生成整个月的考试名单</strong>。现在导入后先预览新增、更新和重复项，确认后就能按场次查看，或一次导出整月名单。</p>
+<button data-action="sampleRoster">用示例模板生成名单 <span data-icon="right"></span></button>
+</div>
+</li>
+</ol>
+<button class="weekly-link" data-action="weekly">查看原平台的 GLM 周报示例 <span data-icon="right"></span></button>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#overview"><img alt="" height="26" src="mark.svg" width="26"/>陈美璇 · 作品集</a><button data-action="resume">查看个人简历<span data-icon="external"></span></button></footer>
+<dialog aria-labelledby="dialog-title" id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<noscript>请启用 JavaScript 体验交互工作台。</noscript>
+<script>const profile = {"name": "陈美璇", "role": "企业 AI 落地 · 业务型 Builder｜杭州", "label": "AI BUILDER", "focus": "builder", "download": "陈美璇_企业AI落地_公开版.pdf", "summary": "7 年以上认证培训运营经验，累计服务近 3,000 名学员。从排考、合同履约等日常工作中找出重复环节，用 AI 辅助搭建可演示的业务工具。我负责提出需求、明确例外和验证结果，产品设计、编码与自动化测试主要由 AI 完成。", "sections": [{"title": "培训管理平台｜从手工拼表到按场次生成名单", "items": ["每月要从多张报名表复制数据。我提供月报样式，要求按城市和考试日期匹配场次，先预览新增、更新和重复记录，人工确认后再导出整月或单场名单。", "发现费用已入账、班级却缺人后，我请 AI 分开处理培训档案与考试记录。在副本上重复导入，第二次新增学员为 0，原有报名、成绩和证书未被改写。", "证书识别时发现 OCR 会把英文标题当作编号，反馈错例并与 AI 调整提取规则。原平台另用智谱 GLM API 根据项目进展和排考安排起草周报，由人工核对。"]}, {"title": "合同实施查询系统｜让销售自助查履约进度", "items": ["针对同一合同分批培训、销售反复找教务核对的问题，梳理合同、学员和班次之间的对应关系，与 AI 搭建查询工具。", "按不同询问方式提供合同号、学员姓名、销售姓名三个入口，展示已排课、待确认及剩余名额，方便销售继续跟进。"]}, {"title": "培训问答助手｜把常见咨询整理成可核对的回答", "items": ["整理课程、报名、考试和证书等 7 类 FAQ，用学员的实际提问检查回答，调整知识内容和提示词。日期、费用等关键信息保留人工核验。"]}, {"title": "网络安全行业 · 认证培训运营　2019.03 — 至今", "items": ["对接企业客户、渠道和销售，确认培训需求、开班安排与交付进度；高峰期维护 20–30 家渠道客户。", "协调讲师、学员和合作方，跟进报名审核、排考、证书申请及续证提醒；将重复事项整理成模板和操作指南。"]}, {"title": "航天行业 · 宣传干事　2017.07 — 2019.03", "items": ["运营官网与公众号，协调 10 余家子公司通讯员，组织企业活动及通讯员培训，负责内容策划、讲师沟通和实施协调。"]}, {"title": "教育与资质", "items": ["南开大学 · 汉语国际教育硕士｜中央民族大学 · 汉语言文学本科", "PMP · CISP · 信息系统项目管理师（软考高级）"]}]};
+const examDesk = (() => {
+  const cities = ['杭州', '南京', '上海', '北京'];
+  const columns = ['考试日期', '城市', '姓名', '单位名称', '认证方向', '考试状态', '考试结果', '持有证书'];
+  const pad = number => String(number).padStart(2, '0');
+  const create = () => ({year: 2026, month: 6, city: '', focus: '', records: new Map()});
+  const period = () => `${state.exams.year}-${pad(state.exams.month)}`;
+  const label = () => `${state.exams.year}年${state.exams.month}月`;
+  const dateLabel = date => `${Number(date.slice(5, 7))} 月 ${Number(date.slice(8))} 日`;
+  const keyOf = person => JSON.stringify([person.name, person.company]);
+  let excelLoading;
+  function loadExcel() {
+    if (window.XLSX) return Promise.resolve(true);
+    if (!excelLoading) {
+      excelLoading = new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = 'vendor/sheetjs/xlsx.full.min.js';
+        script.onload = script.onerror = () => {
+          excelLoading = null;
+          script.remove();
+          resolve(Boolean(window.XLSX));
+        };
+        document.head.append(script);
+      });
+    }
+    return excelLoading;
+  }
+
+  function sampleSessions() {
+    const names = [roster, ['方知', '林帆', '何夕', '路远'], ['许夏', '韩青', '文珂'], ['唐澄', '顾安'], []];
+    return [8, 15, 21, 25, 28].map((day, index) => {
+      const city = cities[index % cities.length];
+      const date = `${period()}-${pad(day)}`;
+      const people = new Map();
+      names[index].forEach((name, position) => {
+        const person = {name, company: `示例单位 ${position % 3 + 1}`, cert: position % 2 ? 'CISE' : 'CISO',
+          status: position % 5 ? '初考' : position ? '补考1次' : '补考3次', result: '', holds: '否'};
+        people.set(keyOf(person), person);
+      });
+      return {city, date, deadline: `${period()}-${pad(day - 5)}`, mode: index % 2 ? '笔试' : '机考',
+        venue: `${city}示例考场 ${index + 1}`, people};
+    });
+  }
+
+  function sessions() {
+    const {records, year, month} = state.exams;
+    if (!records.has(period())) records.set(period(), sampleSessions());
+    const exams = records.get(period());
+    if (year === 2026 && month <= 6) {
+      for (const name of state.classes[month - 1].passed) {
+        const company = `示例单位 ${roster.indexOf(name) % 3 + 1}`;
+        const person = exams[0].people.get(keyOf({name, company}));
+        if (person && !person.result) person.result = '通过';
+      }
+    }
+    return exams;
+  }
+  const filtered = () => sessions().filter(exam => !state.exams.city || exam.city === state.exams.city);
+  const findSession = date => sessions().find(exam => exam.date === date);
+
+  function changeFilter(field, value) {
+    state.exams[field] = field === 'city' ? value : Number(value);
+    state.exams.focus = '';
+    if (state.exams.year === 2026 && state.exams.month <= 6) {
+      state.month = state.exams.month;
+      state.project = 0;
+    }
+    render();
+  }
+  function openSession(date) {
+    state.exams.focus = date;
+    state.exams.city = findSession(date).city;
+    showView('monthly');
+    select(`[data-session="${date}"]`).scrollIntoView({block: 'nearest'});
+  }
+  function filterSelect(field, title, values, suffix = '') {
+    return `<select data-exam-filter="${field}" aria-label="${title}">${values.map(value =>
+      `<option value="${value}" ${value === state.exams[field] ? 'selected' : ''}>${value || '全部城市'}${suffix}</option>`).join('')}</select>`;
+  }
+  function header(isMonthly) {
+    const secondary = isMonthly ? `<button data-action="exportMonth">${icon('down')}导出本月名单</button>`
+      : `<button data-action="registrations">${icon('monthly')}月度报表</button>`;
+    return `<div class="panel-head exam-head"><h2>${isMonthly ? '月度考试报表' : '考试日程'}<small>模拟数据</small></h2>
+      <div class="actions">${secondary}<button class="primary" data-action="importRoster">${icon('upload')}导入考试报名</button></div></div>
+      <div class="exam-filters">${filterSelect('year', '考试年份', [2026, 2027], ' 年')}
+        ${filterSelect('month', '考试月份', Array.from({length: 12}, (_, index) => index + 1), ' 月')}
+        ${filterSelect('city', '考试城市', ['', ...cities])}
+        <button class="text-action" data-action="template">${icon('down')}下载报名模板</button>
+      </div>`;
+  }
+  function calendar() {
+    return `${header(false)}<p class="muted exam-help">${label()} · 共 ${filtered().length} 场。以下为虚构排期，点击「查看名单」可查阅或下载单场报名表。</p>
+      <div class="schedule-grid">${filtered().map(exam => `<section class="exam-slot">
+        <div class="exam-date"><b>${dateLabel(exam.date)}</b><span>${exam.city}</span></div>
+        <div><b>CISP · ${exam.mode}</b><p>${exam.venue}</p></div>
+        <div><b>${dateLabel(exam.deadline)}</b><p>报名截止</p></div>
+        <div><b>${exam.people.size} 人</b><p>已报名</p></div>
+        <button data-exam-view="${exam.date}">查看名单 ${icon('right')}</button></section>`).join('')}</div>`;
+  }
+  function group(exam, expanded) {
+    const rows = [...exam.people.values()].map(person => `<tr>${[person.name, person.company, person.cert, person.status, person.result || '待公布', person.holds].map(value => `<td>${escapeHTML(value)}</td>`).join('')}</tr>`);
+    return `<section class="exam-group" data-session="${exam.date}">
+      <details ${expanded ? 'open' : ''}><summary>${exam.city} · ${dateLabel(exam.date)} <span>${rows.length} 人</span></summary>
+        ${rows.length ? `<div class="exam-list"><table><thead><tr><th>姓名</th><th>单位</th><th>认证方向</th><th>考试状态</th><th>考试结果</th><th>持有证书</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '<p class="muted">本场暂无报名记录，可导入报名名单。</p>'}
+      </details><button class="text-action" data-exam-export="${exam.date}" ${rows.length ? '' : 'disabled'}>${icon('down')}导出本场</button></section>`;
+  }
+  function monthly() {
+    loadExcel();
+    const exams = filtered();
+    const people = exams.flatMap(exam => [...exam.people.values()]);
+    const first = people.filter(person => person.status === '初考').length;
+    const retakes = people.filter(person => /补考[12]次/.test(person.status)).length;
+    const stats = [[exams.length, '考试场次'], [people.length, '报名人次'], [first, '初考'], [retakes, '补考 1–2 次'], [people.length - first - retakes, '补考 3–5 次']];
+    return `${header(true)}<div class="exam-stats">${stats.map(([count, text]) => `<div><b>${count}</b>${text}</div>`).join('')}</div>
+      <p class="muted exam-help">${label()} · ${state.exams.city || '全部城市'} · 点击场次展开名单。导出范围与年月、城市筛选一致。<span class="scroll-hint">左右滑动查看完整表格。</span></p>
+      ${exams.map((exam, index) => group(exam, state.exams.focus ? state.exams.focus === exam.date : index === 0)).join('')}`;
+  }
+
+  function workbook(rows) {
+    const sheet = XLSX.utils.aoa_to_sheet([columns, ...rows]);
+    sheet['!cols'] = [16, 12, 16, 28, 14, 16, 14, 14].map(wch => ({wch}));
+    sheet['!autofilter'] = {ref: sheet['!ref']};
+    const book = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, sheet, '考试报名');
+    return XLSX.write(book, {type: 'array', bookType: 'xlsx', compression: true});
+  }
+  async function download(rows, name) {
+    if (!window.XLSX) {
+      toast('正在加载 Excel 组件，完成后将自动下载');
+      if (!await loadExcel()) return toast('Excel 组件加载失败，请检查网络后重试');
+      toast('文件已生成');
+    }
+    const blob = new Blob([workbook(rows)], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `${name}.xlsx`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
+  function exportPeople(exams, name) {
+    const rows = exams.flatMap(exam => [...exam.people.values()].map(person =>
+      [exam.date, exam.city, person.name, person.company, person.cert, person.status, person.result, person.holds]));
+    if (!rows.length) return toast('当前范围内没有可导出的报名记录');
+    download(rows, name);
+  }
+  function exportMonth() {
+    exportPeople(filtered(), `月度考试名单_${label()}_${state.exams.city || '全部城市'}`);
+  }
+  function exportSession(date) {
+    const exam = findSession(date);
+    exportPeople([exam], `考试名单_${date}_${exam.city}`);
+  }
+  function sampleRows(exams) {
+    return ['叶星', '温澜', '周川'].map((name, index) => {
+      const exam = exams[index % exams.length];
+      return [exam.date, exam.city, name, '示例单位甲', index === 1 ? 'CISO' : 'CISE', ['初考', '补考1次', '补考3次'][index], '', '否'];
+    });
+  }
+  function template() {
+    download(sampleRows(filtered()), `报名模板_${label()}_含虚构示例`);
+  }
+
+  function normalizeDate(value) {
+    if (!value) return '';
+    if (value instanceof Date) return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
+    const match = String(value).trim().match(/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/);
+    if (!match) throw new Error('日期应为 YYYY-MM-DD');
+    return `${match[1]}-${pad(match[2])}-${pad(match[3])}`;
+  }
+  async function readFile(file) {
+    if (!/\.(xlsx|xls|csv)$/i.test(file.name)) throw new Error('请选择 .xlsx、.xls 或 .csv 文件');
+    if (!await loadExcel()) throw new Error('Excel 组件加载失败，请重试或直接试用示例');
+    const bytes = await file.arrayBuffer();
+    const csv = /\.csv$/i.test(file.name);
+    let source = bytes;
+    if (csv) {
+      try { source = new TextDecoder('utf-8', {fatal: true}).decode(bytes); }
+      catch { source = new TextDecoder('gb18030').decode(bytes); }
+    }
+    const book = XLSX.read(source, {type: csv ? 'string' : 'array', raw: true, cellDates: true, sheets: 0, sheetRows: 512, cellHTML: false});
+    const sheet = book.Sheets[book.SheetNames[0]];
+    if (!sheet?.['!ref']) throw new Error('工作表为空');
+    const extent = XLSX.utils.decode_range(sheet['!fullref'] || sheet['!ref']);
+    if (extent.e.r >= 511 || extent.e.c >= 50) throw new Error('请将工作表精简至 500 条报名数据、50 列以内');
+    const rows = XLSX.utils.sheet_to_json(sheet, {header: 1, raw: true, defval: '', blankrows: true});
+    return parseRows(rows, file.name);
+  }
+  function parseRows(rows, filename) {
+    const header = rows.slice(0, 10).findIndex(row => row.some(cell => String(cell).trim() === '姓名'));
+    if (header < 0) throw new Error('前 10 行找不到「姓名」表头，请使用报名模板');
+    const titles = rows[header].map(value => String(value).replace(/\s/g, ''));
+    if (titles.some(title => /身份证|军官证|证件号|手机|电话|联系方式|邮箱/.test(title))) throw new Error('请移除证件和联系方式等敏感列，只上传虚构数据');
+    return rows.slice(header + 1).flatMap((row, index) => {
+      if (!row.some(value => String(value).trim()) || /^(总计|合计)[：:]/.test(String(row[0]))) return [];
+      const field = (...aliases) => row[titles.findIndex(title => aliases.includes(title))] ?? '';
+      return [{source: `${filename} · 第 ${header + index + 2} 行`, city: field('城市', '考试城市'), date: field('考试日期', '日期'),
+        name: field('姓名'), company: field('单位名称', '单位'), cert: field('认证方向', '培训种类'),
+        status: field('考试状态', '初补考'), result: field('考试结果'), holds: field('持有证书', '是否持有证书')}];
+    });
+  }
+  function checkRow(row, target, seen) {
+    const clean = value => String(value).trim();
+    const city = clean(row.city).replace(/市$/, '');
+    const date = normalizeDate(row.date);
+    const name = clean(row.name);
+    const company = clean(row.company);
+    if (!name || !company) throw new Error('姓名和单位不能为空');
+    if (name.length > 30 || company.length > 80 || /\d{11}|@/.test(name + company)) throw new Error('请检查姓名和单位，勿填写个人联系方式');
+    if (!city && !target) throw new Error('缺少城市，请指定场次');
+    const matches = filtered().filter(exam => (!target || exam.date === target) && (!city || city === exam.city) && (!date || date === exam.date));
+    if (matches.length > 1) throw new Error('该城市有多个场次，请填写考试日期或指定场次');
+    if (!matches.length) throw new Error('日期或城市与当前筛选的日程不符');
+    const exam = matches[0];
+    const key = keyOf({name, company});
+    const existing = exam.people.get(key);
+    const person = {name, company, cert: clean(row.cert).toUpperCase() || existing?.cert || 'CISE',
+      status: clean(row.status) || existing?.status || '初考', result: clean(row.result) || existing?.result || '',
+      holds: clean(row.holds) || existing?.holds || '否'};
+    if (!['CISE', 'CISO'].includes(person.cert)) throw new Error('认证方向应为 CISE 或 CISO');
+    if (!/^(初考|补考[1-5]次)$/.test(person.status)) throw new Error('考试状态应为初考或补考1次至补考5次');
+    if (!['', '通过', '未通过', '缺考', '待公布'].includes(person.result)) throw new Error('考试结果应为通过、未通过、缺考、待公布或留空');
+    if (!['是', '否'].includes(person.holds)) throw new Error('持有证书应填是或否');
+    const batchKey = exam.date + key;
+    const changes = existing ? ['cert', 'status', 'result', 'holds'].filter(field => existing[field] !== person[field]) : [];
+    const action = seen.has(batchKey) ? '重复跳过' : !existing ? '新增' : changes.length ? '更新' : '无变化';
+    seen.add(batchKey);
+    const note = changes.length && action === '更新' ? changes.map(field => `${existing[field] || '空'} → ${person[field]}`).join('，') : `${person.cert} · ${person.status}`;
+    return {exam, person, action, note, key};
+  }
+  function preview(rows, target) {
+    const seen = new Set();
+    const checked = rows.map(row => {
+      try { return {...checkRow(row, target, seen), source: row.source}; }
+      catch (error) { return {source: row.source, action: '不导入', note: error.message}; }
+    });
+    const accepted = checked.filter(item => item.action === '新增' || item.action === '更新');
+    const added = accepted.filter(item => item.action === '新增').length;
+    select('#exam-preview').innerHTML = `<h3>导入预览</h3><p>新增 ${added} 人 · 更新 ${accepted.length - added} 人 · 跳过 ${rows.length - accepted.length} 条</p>
+      <div class="exam-list"><table><thead><tr><th>来源</th><th>姓名</th><th>场次</th><th>处理</th><th>说明</th></tr></thead><tbody>${checked.map(item => `<tr>
+        <td>${escapeHTML(item.source)}</td><td>${escapeHTML(item.person?.name || '—')}</td><td>${item.exam ? `${item.exam.city} ${item.exam.date}` : '—'}</td>
+        <td class="${item.action === '不导入' ? 'exam-error' : ''}">${item.action}</td><td>${escapeHTML(item.note)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="actions"><button data-action="close">取消</button><button id="confirm-import" class="primary" ${accepted.length ? '' : 'disabled'}>确认导入 ${accepted.length} 人</button></div>`;
+    select('#confirm-import').onclick = () => {
+      for (const item of accepted) item.exam.people.set(item.key, item.person);
+      state.exams.focus = accepted[0].exam.date;
+      dialog.close();
+      showView('monthly');
+      if (profile.focus === 'builder' && dialog.classList.contains('sample-preview')) {
+        select('.exam-stats').insertAdjacentHTML('afterend', `<div class="recheck"><span>已新增 ${added} 人，更新 ${accepted.length - added} 人。用同一份表再试一次，检查是否重复计入。</span><button data-action="sampleRoster">验证重复导入</button></div>`);
+      }
+      toast(`报名名单已更新：新增 ${added} 人，更新 ${accepted.length - added} 人`);
+    };
+  }
+  function sampleImport(exams) {
+    return parseRows([columns, ...sampleRows(exams)], '虚构示例.xlsx');
+  }
+  function openSample() {
+    openDialog('按模板生成考试名单', `<p class="muted">${label()} · ${state.exams.city || '全部城市'}。已按城市和考试日期匹配 3 条虚构报名记录。核对后确认导入，即可在月度报表导出名单。</p>
+      <div id="exam-preview" aria-live="polite"></div>`, 'resume exam-import sample-preview');
+    preview(sampleImport(filtered()), '');
+  }
+  function openImport() {
+    const exams = filtered();
+    openDialog('导入考试报名', `<p class="muted">${label()} · ${state.exams.city || '全部城市'}。仅在本机读取虚构数据，刷新即清空。请勿上传真实学员资料。</p>
+      <div class="import-controls"><label>考试日程<select id="import-session"><option value="">按城市和考试日期自动匹配</option>${exams.map(exam => `<option value="${exam.date}">${exam.date} · ${exam.city} CISP</option>`).join('')}</select></label>
+      <label>选择报名文件<input id="exam-files" type="file" accept=".xlsx,.xls,.csv" multiple></label></div>
+      <p class="muted">支持 XLSX、XLS、CSV，每个文件取第一张表，最多 5 个文件、合计 3 MB / 500 条。以同场次的姓名和单位识别已有记录，重复行保留首条。</p>
+      <div class="actions"><button data-action="template">下载报名模板</button><button id="sample-import" class="primary">直接试用示例</button></div>
+      <div id="exam-preview" aria-live="polite"></div>`, 'resume exam-import');
+    const input = select('#exam-files');
+    const target = select('#import-session');
+    const output = select('#exam-preview');
+    let rows = [];
+    let version = 0;
+    async function load(files) {
+      const currentVersion = ++version;
+      rows = [];
+      output.textContent = '正在本地读取名单…';
+      try {
+        if (!files.length) { output.textContent = ''; return; }
+        if (files.length > 5 || files.reduce((size, file) => size + file.size, 0) > 3 * 1024 * 1024) throw new Error('请选择 5 个以内、合计不超过 3 MB 的文件');
+        const batch = (await Promise.all(files.map(readFile))).flat();
+        if (currentVersion !== version || !output.isConnected || !dialog.open) return;
+        if (!batch.length || batch.length > 500) throw new Error('请提供 1 至 500 条报名记录');
+        rows = batch;
+        preview(rows, target.value);
+      } catch (error) {
+        if (currentVersion === version) output.textContent = `无法导入：${error.message.slice(0, 150)}`;
+      }
+    }
+    input.onchange = () => load([...input.files]);
+    target.onchange = () => { if (rows.length) preview(rows, target.value); };
+    select('#sample-import').onclick = () => {
+      version++;
+      input.value = '';
+      rows = sampleImport(target.value ? [findSession(target.value)] : exams);
+      preview(rows, target.value);
+    };
+  }
+  return {create, calendar, monthly, changeFilter, openSession, openImport, openSample, template, exportMonth, exportSession};
+})();
+
+const icons = {
+  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6M8 12h8M8 16h6',
+  external: 'M5 19 19 5M6 5h13v13',
+  down: 'M12 4v16M5 13l7 7 7-7',
+  right: 'M4 12h16M13 5l7 7-7 7',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  reset: 'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+  shield: 'M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6',
+  dashboard: 'M4 20V10M12 20V4M20 20v-7',
+  folder: 'M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20',
+  send: 'M22 2 2 10l9 3 3 9zM11 13 22 2',
+  calendar: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18',
+  monthly: 'M3 4h18v16H3zM3 9h18M3 14h18M9 9v11',
+  upload: 'M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6',
+  chevron: 'm6 9 6 6 6-6',
+  people: 'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 3a4 4 0 0 1 0 8m2 3q4 1 4 7',
+  award: 'M20 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM7 17l-1 5 6-2 6 2-1-5M9 10l2 2 4-4',
+  money: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 7l4 5 4-5M8 12h8m-8 3h8m-4-3v6',
+  close: 'm6 6 12 12M18 6 6 18',
+  plus: 'M12 4v16M4 12h16',
+  copy: 'M9 9h12v12H9zM5 15H3V3h12v2',
+};
+const icon = name => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+const escapeHTML = value => String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
+const select = selector => document.querySelector(selector);
+const panel = select('#panel');
+const dialog = select('dialog');
+const tabs = {dashboard: '数据看板', folder: '项目管理', people: '学员管理', calendar: '考试日程', monthly: '月度报表', award: '成绩管理', send: '开班通知', file: '开班统计'};
+const screens = [
+  ['数据看板', 'screens/dashboard.webp', '汇总项目进度、学员人数、考试通过率和认证类型分布。'],
+  ['项目管理', 'screens/projects.webp', '按客户、认证类型和项目状态筛选班次，查看预计人数、培训周期和开班安排。'],
+  ['学员管理', 'screens/students.webp', '从 Excel 导入报名信息，按项目查看学员单位、考试城市及通过情况。'],
+  ['成绩比对', 'screens/score_compare.webp', '对照 CISP 通过名单，区分本班通过人员、未匹配学员和非本班人员。', 'compare'],
+  ['证书管理', 'screens/certificates.webp', '批量上传证书、OCR 识别字段、关联学员并标记 90 天内到期的证书。'],
+  ['CISP 子平台', 'screens/cisp-dashboard.webp', '串联建班、学员录入、题库开通、排考、成绩录入和证书管理六个步骤。'],
+  ['考试日程', 'screens/cisp-exam_list.webp', '按城市和日期查看考场、报名截止日和各场次人数。', 'schedule'],
+  ['月度报表', 'screens/cisp-exam_monthly.webp', '导入报名名单，核对各城市初考、补考人数，导出当月或单场考试名单。', 'registrations'],
+];
+function displayScreen(index) {
+  const [label, path, caption, action] = screens[index];
+  select('#try-screen').hidden = !action;
+  select('#try-screen').dataset.action = action || '';
+  select('#screens').innerHTML = screens.map(([name], position) => `<button data-screen="${position}" aria-pressed="${position === index}">${name}</button>`).join('');
+  select('#screen').innerHTML = `<img alt="${label} · 原平台截图" width="1536" height="960" src="${path}">`;
+  select('#caption').textContent = caption;
+}
+function enlarge() {
+  const image = select('#screen img');
+  openDialog(image.alt, `<div class="zoom"><img src="${image.src}" alt="${image.alt}"></div>`, 'lightbox');
+}
+const months = [1, 2, 3, 4, 5, 6];
+const statuses = ['已完成', '进行中', '待开班'];
+const courses = ['杭州 CISP 认证班', '南京 CISP-PTE 认证班', '上海 CISAW 认证班', '北京 CISP-A 认证班', '广州 CCRC 认证班', '深圳 CISP-DSG 认证班', '武汉 CSERE 认证班', '南京 CISP 认证班', '上海 CISP-A 认证班', '北京 CISAW 认证班', '广州 CISP 认证班', '深圳 CISP-PTE 认证班', '武汉 CISAW 认证班', '杭州 CSERE 认证班'];
+const roster = '林晓 周宁 顾辰 徐可 苏晴 陆扬 沈禾 唐悦 宋岩 方晨 程安 夏言'.split(' ');
+const sampleList = [...roster.slice(0, 9), '许蓝'].join('、');
+function sampleProjects(month) {
+  const count = [7, 8, 11, 9, 13, 12, 14][month];
+  return Array.from({length: count}, (_, index) => {
+    const students = index === 0 ? roster.length : 23 + (index * 13 + month * 7) % 32;
+    const status = index < count - 5 ? 0 : index < count - 2 ? 1 : 2;
+    const exams = status === 0 && index !== 0 ? students : 0;
+    return {
+      title: `${courses[index]} · ${month || 12} 月`,
+      roster: index === 0,
+      location: ['线上直播间 A', '创新中心 201 教室', '线上直播间 B'][index % 3],
+      day: index * 2 + 1, status, students, exams,
+      passed: Math.round(exams * ([.82, .86, .89, .87, .92, .90, .94][month] - (index % 3) * .02)),
+      income: status === 2 ? 0 : students * (600 + index % 4 * 120),
+    };
+  });
+}
+function freshState() {
+  return {view: 'award', month: 6, projects: [0, ...months].map(sampleProjects), project: 0,
+    metric: 1, exams: examDesk.create(), classes: months.map(() => ({names: sampleList, passed: new Set(), preview: null}))};
+}
+let state = freshState();
+const current = () => state.projects[state.month];
+const cohort = () => state.classes[state.month - 1];
+const examClass = () => current().find(project => project.roster);
+const monthLabel = month => `2026 年 ${month} 月`;
+const projectDate = project => `2026 年 ${state.month} 月 ${project.day} 日`;
+function summary(month) {
+  const projects = state.projects[month];
+  const sum = field => projects.reduce((total, project) => total + project[field], 0);
+  return [projects.length, sum('students'), sum('passed') / sum('exams') * 100, sum('income')];
+}
+const metrics = [
+  {title: '培训项目', icon: 'folder', color: '#2866fc', format: String},
+  {title: '培训人次', icon: 'people', color: '#8054f5', format: String},
+  {title: '考试通过率', icon: 'award', color: '#0daf97', format: value => `${value.toFixed(1)}%`},
+  {title: '培训收入', icon: 'money', color: '#ff9134', format: value => `¥${(value / 10000).toFixed(2)}万`},
+];
+
+function monthPicker() {
+  return `<label class="picker">${icon('calendar')}<select aria-label="统计月份" id="month">${months.map(month => `<option value="${month}" ${month === state.month ? 'selected' : ''}>${monthLabel(month)}</option>`).join('')}</select>${icon('chevron')}</label>`;
+}
+function heading(action = '') {
+  return `<div class="panel-head"><h2>${tabs[state.view]}<small>模拟数据</small></h2><div class="actions">${monthPicker()}${action}</div></div>`;
+}
+function kpi(metric, index) {
+  const values = [0, ...months].map(month => summary(month)[index]);
+  const value = values[state.month];
+  const change = (value / values[state.month - 1] - 1) * 100;
+  const min = Math.min(...values);
+  const points = values.map((point, position) => `${position * 12},${26 - 23 * (point - min) / (Math.max(...values) - min)}`).join(' ');
+  return `<button class="kpi" data-metric="${index}" aria-pressed="${index === state.metric}" style="--accent:${metric.color}">
+    <span class="kpi-label"><i>${icon(metric.icon)}</i>${metric.title}</span>
+    <b>${metric.format(value)}</b><span class="change">环比 <strong class="${change < 0 ? 'negative' : ''}">${change < 0 ? '↓' : '↑'} ${Math.abs(change).toFixed(1)}%</strong></span>
+    <svg class="mini" viewBox="0 0 72 30" aria-hidden="true"><defs><linearGradient id="fill${index}" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><polygon points="0,30 ${points} 72,30" fill="url(#fill${index})"/><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>`;
+}
+function trend() {
+  const metric = metrics[state.metric];
+  const values = months.map(month => summary(month)[state.metric]);
+  const interval = [5, 100, 20, 100000][state.metric];
+  const top = Math.ceil(Math.max(...values) / interval) * interval;
+  const points = values.map((value, index) => `${index * 100},${160 - 160 * value / top}`).join(' ');
+  const unit = ['', '', '%', '万'][state.metric];
+  return `<section class="card trend"><h3>${metric.title}趋势<span>2026 上半年</span></h3>
+    <div class="plot">
+      ${[0, 1, 2, 3, 4].map(tick => `<div class="gridline" style="bottom:${tick * 25}%"><span>${Number((top * tick / 4 / (unit === '万' ? 10000 : 1)).toFixed(1))}${unit}</span></div>`).join('')}
+      <svg viewBox="0 0 500 160" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#387cff" stop-opacity=".24"/><stop offset="1" stop-color="#387cff" stop-opacity=".02"/></linearGradient></defs><polygon points="0,160 ${points} 500,160" fill="url(#area)"/><polyline points="${points}" stroke="#326dff" stroke-width="3" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      ${values.map((value, index) => `<button class="point" data-month="${index + 1}" style="left:${index * 20}%;--height:${value / top * 100}%" aria-pressed="${index + 1 === state.month}"><span>${index + 1}月</span><b>${metric.format(value)}</b></button>`).join('')}
+    </div></section>`;
+}
+function dashboard() {
+  const counts = statuses.map((_, status) => current().filter(project => project.status === status).length);
+  const total = current().length;
+  return `${heading(`<button class="primary" data-action="report">${icon('file')}生成月报</button>`)}
+    <div class="metrics">${metrics.map(kpi).join('')}</div>
+    <div class="charts">${trend()}
+    <section class="card status"><h3>项目状态<button data-action="projects">查看项目 ${icon('right')}</button></h3>
+      <div class="breakdown"><div class="donut" style="background:conic-gradient(#326dff ${counts[0] / total * 100}%, #26c7aa 0 ${(counts[0] + counts[1]) / total * 100}%, #ffb55c 0)"><div><b>${total}</b>项目总数</div></div>
+      <div class="legend">${counts.map((count, index) => `<button data-status="${index}"><i class="dot tone${index}"></i>${statuses[index]}<b>${count}</b></button>`).join('')}</div></div>
+    </section></div>`;
+}
+function projectRows(filter = '', status = '') {
+  const rows = current().map((project, index) => {
+    if (!project.title.toLowerCase().includes(filter.toLowerCase().trim()) || (status !== '' && project.status !== Number(status))) return '';
+    const title = project.roster ? `<button data-tab="people">${project.title}</button>` : escapeHTML(project.title);
+    return `<div class="row"><strong>${title}</strong><span>${state.month} 月 ${project.day} 日</span><span>${project.students} 人</span><span><i class="dot tone${project.status}"></i>${statuses[project.status]}</span><button data-notice="${index}">生成通知 ${icon('right')}</button></div>`;
+  }).join('');
+  return rows || '<p class="muted">没有匹配的项目，请更换关键词或状态。</p>';
+}
+function projects() {
+  return `${heading(`<button data-action="new" class="primary">${icon('plus')}新建项目</button>`)}
+    <div class="filters"><input type="search" id="search" placeholder="搜索培训项目" aria-label="搜索培训项目"><select id="status" aria-label="项目状态"><option value="">全部状态</option>${statuses.map((status, index) => `<option value="${index}">${status}</option>`).join('')}</select></div>
+    <div class="rows" id="rows">${projectRows()}</div>`;
+}
+function newProject() {
+  openDialog('新建培训项目', `<form id="project-form">
+    <label>项目名称<input required name="title" maxlength="32" value="南京 CISP 认证班" pattern=".*\\S.*"></label>
+    <label>上课地点<input required name="location" maxlength="40" value="线上直播间 C" pattern=".*\\S.*"></label>
+    <label>${monthLabel(state.month)} · 开班日期（日）<input required type="number" min="1" max="${new Date(2026, state.month, 0).getDate()}" name="day" value="28"></label>
+    <label>报名人数<input required type="number" min="1" max="999" name="students" value="30"></label>
+    <p class="muted">项目以「待开班」状态创建，报名人次计入当月概览。</p>
+    <button class="primary">创建项目</button></form>`);
+}
+function documentActions() {
+  return `<div class="actions"><button data-action="copy">${icon('copy')}复制正文</button><button class="primary" data-action="print">打印 / 保存 PDF</button></div>`;
+}
+function notice() {
+  const project = current()[state.project];
+  return `${heading()}<div class="document-controls"><label>选择项目<select id="project">${current().map((item, index) => `<option value="${index}" ${state.project === index ? 'selected' : ''}>${escapeHTML(item.title)}</option>`).join('')}</select></label>${documentActions()}</div>
+    <article class="paper" id="printable"><h3>${escapeHTML(project.title)} · 开班通知</h3><p>各位学员：</p><p>欢迎参加「${escapeHTML(project.title)}」，本期共 ${project.students} 人报名。请按以下安排参加培训。</p><p>开班日期：${projectDate(project)}<br>上课地点：${escapeHTML(project.location)}</p><p>请提前 10 分钟签到，并准备好练习所需的电脑。如需调整安排，请提前联系教务团队。</p><p>培训教务组 · 模拟通知</p></article>`;
+}
+function students() {
+  const passed = cohort().passed;
+  return `${heading('<button class="primary" data-action="compare">比对通过名单</button>')}
+    <h3>${examClass().title}</h3><p class="muted">示例班级 · ${roster.length} 名学员，已确认通过 ${passed.size} 人，待核实 ${roster.length - passed.size} 人。</p>
+    <div class="rows"><table><thead><tr><th>姓名</th><th>单位</th><th>考试城市</th><th>考试结果</th></tr></thead><tbody>${roster.map((name, index) => `<tr><td>${name}</td><td>示例单位 ${index % 3 + 1}</td><td>杭州</td><td class="${passed.has(name) ? 'passed' : ''}">${passed.has(name) ? '已通过' : '待核实'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function scoreCompare() {
+  const {names, preview} = cohort();
+  const results = preview ? `<section class="comparison" aria-live="polite">
+    <h3>比对结果 · 尚未写入</h3>
+    <p>只把匹配到的学员标为通过。名单里没找到的人，不能直接判定为未通过。</p>
+    <p><b class="passed">本班匹配 ${preview.matched.length} 人</b>　${preview.matched.join('、') || '无'}</p>
+    <p><b>本班未匹配 ${preview.missing.length} 人</b>　${preview.missing.join('、') || '无'}（保留原状态）</p>
+    <p><b>非本班 ${preview.outside.length} 人</b>　${escapeHTML(preview.outside.join('、') || '无')} · 已忽略 ${preview.duplicates} 条重复记录</p>
+    <div class="actions"><button class="primary" data-action="confirm" ${preview.added ? '' : 'disabled'}>${preview.added ? `确认更新 ${preview.added} 人的成绩` : '没有需要更新的成绩'}</button><button data-tab="people">查看学员</button></div></section>` : '';
+  return `${heading()}<h3>CISP 考试通过名单比对</h3>
+    <p class="muted">杭州班有 ${roster.length} 人，公布的名单里可能还有其他班的学员。先按姓名比对，再人工确认。本例中没有重名。</p>
+    <div class="sample-list"><b>本班学员</b><p>${roster.join('、')}</p></div>
+    <label for="pass-list"><b>公布的通过名单</b>（已填好示例，可直接比对）</label>
+    <textarea id="pass-list" rows="2" maxlength="1000" placeholder="粘贴虚构姓名，用顿号、逗号或换行分隔">${escapeHTML(names)}</textarea>
+    <div class="actions"><button class="primary" data-action="match">开始比对 ${icon('right')}</button><button data-action="example">恢复示例名单</button></div>
+    <div id="analysis">${results}</div>`;
+}
+function match() {
+  const group = cohort();
+  const entries = group.names.split(/[\s、,，;；]+/).filter(Boolean);
+  if (!entries.length) return toast('请先填写通过名单');
+  const unique = new Set(entries);
+  const matched = roster.filter(name => unique.has(name));
+  group.preview = {matched, added: matched.filter(name => !group.passed.has(name)).length,
+    missing: roster.filter(name => !unique.has(name)), outside: [...unique].filter(name => !roster.includes(name)),
+    duplicates: entries.length - unique.size};
+  render();
+  select('#analysis').scrollIntoView({block: 'nearest'});
+}
+function confirmScores() {
+  const group = cohort();
+  const added = group.preview.added;
+  group.preview.matched.forEach(name => group.passed.add(name));
+  group.preview = null;
+  const project = examClass();
+  project.passed = group.passed.size;
+  project.exams = group.passed.size;
+  showView('people');
+  toast(`已更新 ${added} 人的成绩，看板和开班统计已同步`);
+}
+function report() {
+  const [count, students, passRate, income] = summary(state.month);
+  const completed = current().filter(project => !project.status);
+  const pending = current().filter(project => project.status === 2);
+  const weakest = completed.filter(project => project.exams).reduce((left, right) => left.passed / left.exams < right.passed / right.exams ? left : right);
+  return `${heading()}<div class="document-controls"><button data-tab="people">${icon('people')}查看学员</button>${documentActions()}</div>
+    <article class="paper" id="printable"><h3>${monthLabel(state.month)} · 培训运营月报</h3>
+    <h4>项目进展</h4><p>本月共 ${count} 个项目，报名 ${students} 人次，已完成 ${completed.length} 个项目，培训收入 ¥${income.toLocaleString('zh-CN')}。待开班 ${pending.length} 个，请核对开班通知及上课地点。</p>
+    <h4>考试复盘</h4><p>整体通过率 ${passRate.toFixed(1)}%。已完成项目中，「${escapeHTML(weakest.title)}」通过率最低，${weakest.exams} 人参考、${weakest.passed} 人通过。建议先检查未通过学员的共性难点。</p>
+    <h4>CISP 成绩核对</h4><p>${examClass().title}：已确认通过 ${cohort().passed.size} 人，待核实 ${roster.length - cohort().passed.size} 人。</p>
+    <p class="muted">虚构数据 · 按规则汇总。人次按报名累计，收入按已收金额统计，通过率只计入已有明确成绩的学员。</p></article>`;
+}
+
+const views = {dashboard, folder: projects, send: notice, people: students, award: scoreCompare, file: report,
+  calendar: examDesk.calendar, monthly: examDesk.monthly};
+function render() {
+  select('#tabs').innerHTML = Object.entries(tabs).map(([name, label]) => `<button data-tab="${name}" aria-pressed="${state.view === name}">${icon(name)}${label}</button>`).join('');
+  panel.innerHTML = views[state.view]();
+  const active = select('[data-tab][aria-pressed="true"]');
+  select('#tabs').scrollLeft = active.offsetLeft - 12;
+}
+function showView(view) {
+  state.view = view;
+  render();
+  panel.focus({preventScroll: true});
+  select('#demo').scrollIntoView({block: 'start'});
+}
+function changeMonth(month) {
+  state.month = month;
+  Object.assign(state.exams, {year: 2026, month, focus: ''});
+  state.project = 0;
+  render();
+}
+let toastTimer;
+function toast(message) {
+  clearTimeout(toastTimer);
+  select('#toast').textContent = message;
+  toastTimer = setTimeout(() => select('#toast').textContent = '', 3200);
+}
+function openDialog(title, body, className = '') {
+  dialog.className = className;
+  dialog.innerHTML = `<div class="dialog-head"><h2 id="dialog-title">${title}</h2><button aria-label="关闭" data-action="close">${icon('close')}</button></div>${body}`;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+function weekly() {
+  openDialog('培训周报 · GLM 应用示例', `<article class="paper">
+    <p class="muted">原平台通过 API 调用模型。这里用虚构数据说明流程，示例为预先编写，并非实时生成。</p>
+    <h4>程序整理的输入</h4><p>进行中：杭州认证班 1 个。已结项：南京认证班 1 个。未来 7 天：上海考试 1 场。南京班尚无成绩。</p>
+    <h4>给模型的任务（节选）</h4><p>根据本周数据撰写周报，概括项目进展，回顾考试成绩，列出下周计划和需要关注的风险。</p>
+    <h4>周报示例</h4><p>本周杭州班正在授课，南京班已结项，成绩待公布。下周上海有一场考试，建议提前核对报名名单。</p>
+    <h4>我会核对什么？</h4><p>核对城市、项目数量和考试安排。培训结项不代表已出成绩，缺少成绩时不能写出通过率。</p>
+    </article>`, 'resume');
+}
+
+const contractRows = [
+  {contract: 'AH25-S02-0018', sales: '陈磊', course: 'CISP', seats: 3, students: {张明: '北京班已开课', 赵阳: '上海班待确认'}},
+  {contract: 'AH25-S02-0018', sales: '陈磊', course: 'CISP 续购', seats: 2, students: {李婷: '广州班已缴费'}},
+  {contract: 'AH25-T01-0006', sales: '周芳', course: 'CISP-PTE', seats: 2, students: {王建国: '4 月线上班', 刘洋: '5 月线下班'}},
+  {contract: 'AH25-T01-0012', sales: '周芳', course: 'CISAW', seats: 5, students: {孙伟: '已完成', 钱磊: '进行中', 吴敏: '待开班'}},
+];
+const contractExamples = {contract: ['AH25-S02-0018', 'AH25-T01-0006'], student: ['张明', '李婷', '吴敏'], sales: ['周芳', '陈磊']};
+const contractType = select('#contract-type');
+const contractKey = select('#contract-key');
+const contractResults = select('#contract-results');
+function contractDetails(row) {
+  const progress = Object.entries(row.students).map(([name, status]) => `${name} · ${status}`);
+  if (row.seats > progress.length) progress.push(`另 ${row.seats - progress.length} 人待排期`);
+  return `<article><strong>${row.contract}</strong><span>${row.course} · ${row.seats} 个名额 · 销售 ${row.sales}</span><p>${progress.join('；')}</p></article>`;
+}
+function queryContracts() {
+  const type = contractType.value;
+  const key = contractKey.value.trim().toUpperCase();
+  if (!key) {
+    contractResults.textContent = '请先输入关键词，或点击上方示例。';
+    return;
+  }
+  const rows = contractRows.filter(row => {
+    if (type === 'contract') return row.contract === key;
+    if (type === 'sales') return row.sales.includes(key);
+    return Object.keys(row.students).some(name => name.includes(key));
+  });
+  contractResults.innerHTML = rows.length ? `<h3>找到 ${rows.length} 条实施记录</h3>${rows.map(contractDetails).join('')}` : '没有匹配的记录，请试试上方示例。';
+}
+function setContractType() {
+  const examples = contractExamples[contractType.value];
+  select('#contract-samples').innerHTML = `点击示例查询${examples.map(value => `<button data-contract="${value}">${value}</button>`).join('')}`;
+  contractKey.value = examples[0];
+  queryContracts();
+}
+select('#contract-form').addEventListener('submit', event => {
+  event.preventDefault();
+  queryContracts();
+});
+contractType.addEventListener('change', setContractType);
+contractKey.addEventListener('input', () => contractResults.replaceChildren());
+select('#contract-samples').addEventListener('click', event => {
+  if (!event.target.dataset.contract) return;
+  contractKey.value = event.target.dataset.contract;
+  queryContracts();
+});
+setContractType();
+
+function resume() {
+  const body = profile.pdf ? `<iframe title="个人简历 PDF" src="resume.pdf"></iframe><a class="button primary" href="resume.pdf" target="_blank" rel="noopener">单独打开 PDF ${icon('external')}</a>` : `
+    <article class="cv"><div class="eyebrow">${escapeHTML(profile.label || 'AI BUILDER')} · RESUME</div>
+      <h2>${escapeHTML(profile.name || profile.role)}</h2>
+      ${profile.name ? `<h3>${escapeHTML(profile.role)}</h3>` : ''}
+      ${profile.email ? `<a href="mailto:${escapeHTML(profile.email)}">${escapeHTML(profile.email)}</a>` : ''}
+      <p>${escapeHTML(profile.summary)}</p>
+      ${profile.sections.map(section => `<h3>${escapeHTML(section.title)}</h3><ul>${section.items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`).join('')}
+    </article>${profile.download ? `<a class="button primary" href="resume.pdf" download="${escapeHTML(profile.download)}">下载一页简历 PDF ${icon('down')}</a>` : '<button class="primary" data-action="print">打印简历 / 保存 PDF</button>'}`;
+  openDialog(profile.pdf ? '个人简历' : '个人简历 · 公开版', body, 'resume');
+}
+async function copyText() {
+  const content = select('#printable');
+  try {
+    await navigator.clipboard.writeText(content.innerText);
+    toast('已复制正文');
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(content);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    toast('浏览器未授权复制，已选中正文，请手动复制');
+  }
+}
+function filterProjects() {
+  select('#rows').innerHTML = projectRows(select('#search').value, select('#status').value);
+}
+const actions = {
+  noticeDemo: () => showView('send'),
+  sampleRoster: () => {
+    showView('monthly');
+    examDesk.openSample();
+  },
+  certificates: () => {
+    displayScreen(screens.findIndex(([name]) => name === '证书管理'));
+    select('.gallery').scrollIntoView({block: 'start'});
+    select('#screen').focus({preventScroll: true});
+  },
+  resume, weekly, enlarge, match, confirm: confirmScores, new: newProject, copy: copyText,
+  schedule: () => showView('calendar'), registrations: () => showView('monthly'),
+  importRoster: examDesk.openImport, exportMonth: examDesk.exportMonth, template: examDesk.template,
+  close: () => dialog.close(), print: () => window.print(),
+  compare: () => showView('award'), report: () => showView('file'), projects: () => showView('folder'),
+  example: () => { Object.assign(cohort(), {names: sampleList, preview: null}); render(); },
+  reset: () => openDialog('重置演示？', '<p>将清除新增项目、导入的考试名单和成绩，恢复全部模拟数据。</p><div class="actions"><button data-action="close">取消</button><button class="primary" data-action="restore">确认重置</button></div>'),
+  restore: () => { state = freshState(); dialog.close(); showView(state.view); toast('已恢复初始数据'); },
+};
+document.addEventListener('click', event => {
+  if (event.target === dialog) {
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  }
+  const button = event.target.closest('button');
+  if (!button) return;
+  const data = button.dataset;
+  if (data.examView) examDesk.openSession(data.examView);
+  if (data.examExport) examDesk.exportSession(data.examExport);
+  if (data.screen) {
+    displayScreen(Number(data.screen));
+    select(`[data-screen="${data.screen}"]`).focus({preventScroll: true});
+  }
+  if (data.action) actions[data.action]();
+  if (data.tab) showView(data.tab);
+  if (data.metric) {
+    state.metric = Number(data.metric);
+    render();
+    select(`[data-metric="${state.metric}"]`).focus({preventScroll: true});
+    if (window.innerWidth < 700) select('.trend').scrollIntoView({block: 'nearest'});
+  }
+  if (data.month) changeMonth(Number(data.month));
+  if (data.status) {
+    showView('folder');
+    select('#status').value = data.status;
+    filterProjects();
+  }
+  if (data.notice) {
+    state.project = Number(data.notice);
+    showView('send');
+  }
+});
+document.addEventListener('change', ({target}) => {
+  if (target.dataset.examFilter) examDesk.changeFilter(target.dataset.examFilter, target.value);
+  if (target.id === 'month') changeMonth(Number(target.value));
+  if (target.id === 'project') { state.project = Number(target.value); render(); }
+  if (target.id === 'status') filterProjects();
+});
+document.addEventListener('input', ({target}) => {
+  if (target.id === 'search') filterProjects();
+  if (target.id === 'pass-list') {
+    cohort().names = target.value;
+    cohort().preview = null;
+    select('#analysis').replaceChildren();
+  }
+});
+dialog.addEventListener('close', () => {
+  if (!dialog.open) dialog.replaceChildren();
+});
+dialog.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = Object.fromEntries(new FormData(event.target));
+  current().unshift({title: fields.title.trim(), location: fields.location.trim(), day: Number(fields.day),
+    students: Number(fields.students), status: 2, income: 0, passed: 0, exams: 0});
+  state.project = 0;
+  dialog.close();
+  showView('folder');
+  toast('项目已创建，概览和月报已更新');
+});
+function updateNavigation() {
+  const nearEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  const active = nearEnd ? '#process' : ['#process', '#contracts', '#demo', '#platform'].find(id => select(id).getBoundingClientRect().top < 140);
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+document.querySelectorAll('[data-icon]').forEach(element => element.outerHTML = icon(element.dataset.icon));
+window.addEventListener('scroll', updateNavigation, {passive: true});
+function openExamLink() {
+  if (location.hash === '#calendar' || location.hash === '#monthly') showView(location.hash.slice(1));
+}
+window.addEventListener('hashchange', openExamLink);
+displayScreen(0);
+render();
+openExamLink();
+updateNavigation();
+</script></body>
+</html>
