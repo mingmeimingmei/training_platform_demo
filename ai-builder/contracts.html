@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="no-referrer" name="referrer"/>
 <meta content="noindex, nofollow" name="robots"/>
-<meta content="script-src 'self' 'sha256-hSJgkNbftCFGm26fFjn+7ZzxOAKt5gYDoQMX/Kk0D/s='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="script-src 'self' 'sha256-Hk+NOpV1I38/i6vOLVRKu9+r2u1WfS55pJBgAPXdw0U='; default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
 <title>合同实施查询系统｜陈美璇 · 交互作品</title>
 <meta content="一份合同分几批上课，销售每次都要找教务翻表。我和 AI 把查询入口改成合同号、学员、销售三种。切换到“销售姓名”，查查周芳名下还有几个名额待排期。" name="description"/>
 <link href="mark.svg" rel="icon" type="image/svg+xml"/>
@@ -78,8 +78,10 @@ nav a[aria-current]::after { content: ''; position: absolute; bottom: 0; width: 
 #screens button { border: none; background: #f3f6fb; color: #465773; }
 #screens button:hover { background: #e5ecff; }
 #screens [aria-pressed=true], #screens [aria-pressed=true]:hover { background: var(--blue); color: white; }
-#screen { display: block; padding: 0; width: 100%; border: none; border-radius: 0; cursor: zoom-in; }
+#screen { display: block; position: relative; padding: 0; width: 100%; border: none; border-radius: 0; cursor: zoom-in; }
 #screen img { display: block; width: 100%; height: auto; }
+#screen-status:not(:empty) { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: 7px 12px; border-radius: 8px; background: #101d36ed; color: white; font-size: 13px; }
+#screen:has(#screen-status:not(:empty)) { cursor: pointer; }
 .lightbox { width: min(97vw, 1570px); padding: 14px; max-height: 96dvh; }
 .lightbox .dialog-head { margin-bottom: 12px; }
 .zoom { overflow: auto; max-height: 81dvh; }
@@ -494,7 +496,10 @@ main { padding-bottom: 48px; }
 <div class="gallery">
 <div class="gallery-head"><h2>原平台界面</h2><span>虚构数据 · 点击截图可放大</span></div>
 <div aria-label="切换原平台截图" id="screens" role="group"></div>
-<button aria-label="放大当前截图" data-action="enlarge" id="screen"></button>
+<button aria-label="放大当前截图" data-action="enlarge" id="screen">
+
+<span id="screen-status" role="status"></span>
+</button>
 <div class="gallery-caption"><p aria-live="polite" id="caption"></p><div class="actions"><button class="primary" hidden="" id="try-screen">在线体验</button><button data-action="enlarge">放大查看 <span data-icon="external"></span></button></div></div>
 </div>
 </section>
@@ -900,8 +905,9 @@ const select = selector => document.querySelector(selector);
 const panel = select('#panel');
 const dialog = select('dialog');
 const tabs = {dashboard: '数据看板', folder: '项目管理', people: '学员管理', calendar: '考试日程', monthly: '月度报表', award: '成绩管理', send: '开班通知', file: '开班统计'};
+const cover = select('#screen img');
 const screens = [
-  ['数据看板', 'screens/dashboard.webp', '汇总项目进度、学员人数、考试通过率和认证类型分布。'],
+  ['数据看板', cover?.src, '汇总项目进度、学员人数、考试通过率和认证类型分布。'],
   ['项目管理', 'screens/projects.webp', '按客户、认证类型和项目状态筛选班次，查看预计人数、培训周期和开班安排。'],
   ['学员管理', 'screens/students.webp', '从 Excel 导入报名信息，按项目查看学员单位、考试城市及通过情况。'],
   ['成绩比对', 'screens/score_compare.webp', '对照 CISP 通过名单，区分本班通过人员、未匹配学员和非本班人员。', 'compare'],
@@ -910,15 +916,64 @@ const screens = [
   ['考试日程', 'screens/cisp-exam_list.webp', '按城市和日期查看考场、报名截止日和各场次人数。', 'schedule'],
   ['月度报表', 'screens/cisp-exam_monthly.webp', '导入报名名单，核对各城市初考、补考人数，导出当月或单场考试名单。', 'registrations'],
 ];
-function displayScreen(index) {
-  const [label, path, caption, action] = screens[index];
+const screenImages = [cover];
+let selectedScreen = 0;
+function screenImage(index, priority) {
+  let image = screenImages[index];
+  if (!image || (image.complete && !image.naturalWidth)) {
+    const [label, path] = screens[index];
+    image = new Image(1536, 960);
+    image.alt = `${label} · 原平台截图`;
+    image.fetchPriority = priority;
+    image.src = path;
+    screenImages[index] = image;
+  } else if (priority === 'high') {
+    image.fetchPriority = priority;
+  }
+  return image;
+}
+function warmGallery() {
+  const connection = navigator.connection;
+  if (connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType) || !window.IntersectionObserver) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    screens.forEach(([, path], index) => {
+      if (index && !path.startsWith('data:')) screenImage(index, 'low');
+    });
+  }, {rootMargin: '160px'});
+  observer.observe(select('.gallery'));
+}
+async function displayScreen(index) {
+  selectedScreen = index;
+  const [label, , caption, action] = screens[index];
+  const status = select('#screen-status');
   select('#try-screen').hidden = !action;
   select('#try-screen').dataset.action = action || '';
-  select('#screens').innerHTML = screens.map(([name], position) => `<button data-screen="${position}" aria-pressed="${position === index}">${name}</button>`).join('');
-  select('#screen').innerHTML = `<img alt="${label} · 原平台截图" width="1536" height="960" src="${path}">`;
+  for (const button of select('#screens').children) button.setAttribute('aria-pressed', Number(button.dataset.screen) === index);
   select('#caption').textContent = caption;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const image = screenImage(index, 'high');
+    if (!image.complete || !image.naturalWidth) {
+      status.textContent = `正在加载${label}…`;
+      try {
+        await image.decode();
+      } catch {
+        if (selectedScreen !== index || screenImages[index] !== image) return;
+        screenImages[index] = null;
+        continue;
+      }
+    }
+    if (selectedScreen !== index || screenImages[index] !== image) return;
+    const previous = select('#screen img');
+    if (previous !== image) previous.replaceWith(image);
+    status.textContent = '';
+    return;
+  }
+  status.textContent = '图片加载失败，点击重试';
 }
 function enlarge() {
+  if (select('#screen-status').textContent) return displayScreen(selectedScreen);
   const image = select('#screen img');
   openDialog(image.alt, `<div class="zoom"><img src="${image.src}" alt="${image.alt}"></div>`, 'lightbox');
 }
@@ -1309,7 +1364,11 @@ function openExamLink() {
   if (location.hash === '#calendar' || location.hash === '#monthly') showView(location.hash.slice(1));
 }
 window.addEventListener('hashchange', openExamLink);
-displayScreen(0);
+if (cover) {
+  select('#screens').innerHTML = screens.map(([name], index) => `<button data-screen="${index}">${name}</button>`).join('');
+  displayScreen(0);
+  warmGallery();
+}
 render();
 openExamLink();
 updateNavigation();
